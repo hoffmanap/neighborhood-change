@@ -1,0 +1,7 @@
+city,tracts,income_fell,renters_up,multi_up,both,multi_given_both,avg_multi_gain_both,avg_renter_gain_both
+El Paso (El Paso Co.),45,91,67,71,30,97,21.9,25.3
+Austin (Travis Co.),23,78,48,57,10,90,21.5,22.0
+Houston (Harris Co.),204,83,64,54,126,77,25.2,30.5
+Minneapolis (Hennepin Co.),107,58,33,35,31,74,21.1,23.5
+Tucson (Pima Co.),74,81,76,66,49,86,24.6,29.4
+Albuquerque (Bernalillo Co.),67,58,43,49,24,96,33.4,30.7
