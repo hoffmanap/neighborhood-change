@@ -7,7 +7,7 @@ h1{font-size:28px;line-height:1.2;margin:8px 0}h2{font-size:21px;margin:40px 0 6
 figure{margin:14px 0}figcaption{font-size:13px;color:var(--mute);margin-top:4px}svg.c{width:100%;height:auto;display:block}svg text{fill:var(--ink);font:12px system-ui}svg .mu{fill:var(--mute)}
 .k{display:inline-flex;gap:6px;align-items:center;font-size:13px;margin-right:12px}.k i{width:12px;height:12px;border-radius:3px;display:inline-block}
 details{margin:6px 0;font-size:13px}summary{cursor:pointer;color:var(--mute)}table{border-collapse:collapse;width:100%;margin-top:6px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right}td:first-child,th:first-child{text-align:left}
-iframe{width:100%;height:880px;border:1px solid var(--line);border-radius:8px}.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:6px;font-size:12px;display:none;z-index:9}
+iframe{width:100%;height:1150px;border:1px solid var(--line);border-radius:8px}.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:6px;font-size:12px;display:none;z-index:9}
 .call{border-left:4px solid var(--b);padding:2px 12px;margin:14px 0;background:var(--na);border-radius:0 8px 8px 0}
 </style></head><body>
 <p class="m">Draft · neighborhood life cycles and zoning</p>
@@ -126,7 +126,7 @@ $(&#x27;view&#x27;).onchange=draw;city();draw();
 <figure><svg class="c" id="c4"></svg><figcaption>Housing units permitted in new buildings of 5+ units, by ZIP code. 2019+ covers 2019 through December 2026.</figcaption></figure>
 <figure><svg class="c" id="c5"></svg><figcaption>Census tracts, 1990 to 2015–19. Income is relative to the county.</figcaption></figure>
 <p>By current zoning, 5+ unit buildings built in these ZIPs through 2018 sit almost entirely on commercial, corridor or multifamily land (address match covers about 85% of permits). Only about 22 units were on single-family-zoned lots. The main new Montopolis project, at 2511 Montopolis Dr, followed a 2017 rezoning that Council approved after staff advised against a related land-use change.</p>
-<div class="call">El Paso's apartments come from conversion in zones that already allow them. Austin's came from rezoning, area by area and site by site.</div>
+<div class="call">In El Paso, homes with three or more units cluster where apartment zoning already exists. In Austin, much of the new apartment capacity came from rezoning, area by area and site by site.</div>
 
 <h2>Limits</h2>
 <ul><li>Meter records show units, not when they were added or whether they are legal.</li><li>Some apartment zoning may have been drawn around buildings already divided, which would overstate the El Paso gap.</li><li>Census years are a decade apart, which hides the order of fast changes.</li><li>Austin permits were matched to current zoning, not zoning at the time.</li><li>Deterioration was not tested across the city.</li></ul>
@@ -138,7 +138,7 @@ const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.s
 const COL=['var(--a)','var(--b)','var(--h)'];
 function bars(id,o){const s=$(id),W=800,L=o.left||190,R=60,rowH=o.rowH||34,gap=14,sers=o.series,n=o.cats.length,H=n*(sers.length*rowH*.62+gap)+60;
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);const max=o.max,x=v=>L+(W-L-R)*v/max;
- if(sers.length>1)sers.forEach((q,i)=>{el(s,'rect',{x:L+i*150,y:6,width:12,height:12,rx:3,fill:COL[i]});el(s,'text',{x:L+i*150+18,y:16},q.name)});
+ if(sers.length>1)sers.forEach((q,i)=>{el(s,'rect',{x:L+i*210,y:6,width:12,height:12,rx:3,fill:COL[i]});el(s,'text',{x:L+i*210+18,y:16},q.name)});
  for(let t=0;t<=4;t++){const v=max*t/4;el(s,'line',{x1:x(v),x2:x(v),y1:28,y2:H-24,stroke:'var(--line)'});el(s,'text',{x:x(v),y:H-8,'text-anchor':'middle',class:'mu'},v+(o.unit||''))}
  const bh=rowH*.5;o.cats.forEach((c,ci)=>{const y0=34+ci*(sers.length*(bh+3)+gap);el(s,'text',{x:L-8,y:y0+sers.length*(bh+3)/2,'text-anchor':'end','dominant-baseline':'middle'},c);
   sers.forEach((q,si)=>{const v=q.v[ci],y=y0+si*(bh+3),r=el(s,'rect',{x:L,y,width:Math.max(2,x(v)-L),height:bh,rx:3,fill:COL[si]});
@@ -148,7 +148,7 @@ bars('c1',{cats:['Relative income fell 10%+','Renter share up 10+ points','Multi
 bars('c2',{cats:['All older homes','Apartment side never rezoned','Homes built before 1950'],series:[{name:'Apartment zoning',v:[9,7,10.6]},{name:'Single-family and duplex zoning',v:[2,2,1.2]}],max:12,unit:'%',left:230});
 bars('c3',{cats:['El Paso','Dallas','Fort Worth','Austin'],series:[{name:'Filings',v:[0.9,1.6,2.2,9.3]}],max:10,left:120});
 function stack(id,o){const s=$(id),W=800,H=300,L=60,B=40,max=o.max,y=v=>H-B-(H-B-30)*v/max,gw=(W-L-20)/o.groups.length;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
- o.series.forEach((q,i)=>{el(s,'rect',{x:L+i*150,y:4,width:12,height:12,rx:3,fill:COL[i]});el(s,'text',{x:L+i*150+18,y:14},q.name)});
+ o.series.forEach((q,i)=>{el(s,'rect',{x:L+i*210,y:4,width:12,height:12,rx:3,fill:COL[i]});el(s,'text',{x:L+i*210+18,y:14},q.name)});
  for(let t=0;t<=4;t++){const v=max*t/4;el(s,'line',{x1:L,x2:W-10,y1:y(v),y2:y(v),stroke:'var(--line)'});el(s,'text',{x:L-6,y:y(v)+4,'text-anchor':'end',class:'mu'},v.toLocaleString())}
  o.groups.forEach((g,gi)=>{const bw=(gw-30)/o.series.length;el(s,'text',{x:L+gi*gw+gw/2,y:H-16,'text-anchor':'middle'},g);
   o.series.forEach((q,si)=>{const v=q.v[gi],r=el(s,'rect',{x:L+gi*gw+10+si*bw,y:y(v),width:bw-4,height:y(0)-y(v),rx:3,fill:COL[si]});
@@ -161,7 +161,7 @@ stack('c5',{groups:['Central East','Main Montopolis tract'],unit:'%',series:[{na
  st.forEach((a,i)=>{const x=10+i*158;el(s,'rect',{x,y:20,width:140,height:96,rx:10,fill:'var(--na)',stroke:'var(--line)'});el(s,'circle',{cx:x+20,cy:42,r:11,fill:i==4?'var(--b)':'var(--a)'});el(s,'text',{x:x+20,y:46,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},a[0]);
   el(s,'text',{x:x+70,y:80,'text-anchor':'middle',style:'font-weight:600'},a[1]);el(s,'text',{x:x+70,y:98,'text-anchor':'middle',class:'mu'},a[2]);
   if(i<4)el(s,'path',{d:`M${x+142} 68 l12 0 m-5 -5 l5 5 l-5 5`,stroke:'var(--mute)',fill:'none','stroke-width':2})});
- const ind=[['Early signal','relative income, home value',1],['Next','renter share, vacancy',2],['Then','multifamily share, units per building',3]];
+ const ind=[['Early signal','relative income',1],['Next','renter share',2],['Then','multifamily share',3]];
  ind.forEach((a,i)=>{const x=10+(a[2])*158;el(s,'text',{x:x+70,y:140,'text-anchor':'middle',style:'font-weight:600',fill:'var(--h)'},a[0]);el(s,'text',{x:x+70,y:156,'text-anchor':'middle',class:'mu'},a[1])});
  el(s,'text',{x:400,y:186,'text-anchor':'middle',style:'font-weight:600'},'Step 5 splits in two');
  el(s,'rect',{x:60,y:200,width:330,height:110,rx:10,fill:'none',stroke:'var(--h)','stroke-width':2});el(s,'text',{x:225,y:226,'text-anchor':'middle',style:'font-weight:600'},'Zoning allows it');
