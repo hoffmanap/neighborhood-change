@@ -424,6 +424,40 @@ function rings(sp){
 /* ===== stats ===== */
 function stats(sp){return `<div class="statgrid">${sp.items.map((s,i)=>`<div class="sb ${s.c} rise" style="animation-delay:${i*.1}s"><b>${s.b}</b><span>${s.s}</span></div>`).join('')}</div>`}
 
+/* ===== plan view: one street, a zoning line down its middle ===== */
+function zoneline(sp){
+ const m=10,cw=MOB?16:22,nb=3,per=8,lh=MOB?24:32,al=5,bw=(W-2*m-(nb-1)*cw)/nb,lw=bw/per,sh=MOB?28:34,top=MOB?44:40,sideH=2*lh+al;
+ const yN=top,yStreet=yN+sideH+4,yS=yStreet+sh+8+4,hl=!!sp.hl,H=yS+sideH+(hl?(MOB?84:76):(MOB?40:34));
+ let o='';
+ // zone tints
+ o+=`<rect x="${m}" y="${yN-4}" width="${W-2*m}" height="${sideH+8}" fill="${PA.green}" opacity=".55"/>`;
+ o+=`<rect x="${m}" y="${yS-4}" width="${W-2*m}" height="${sideH+8}" fill="${PA.orange}" opacity=".55"/>`;
+ // street and cross streets
+ o+=`<rect x="${m}" y="${yStreet}" width="${W-2*m}" height="${sh+8}" fill="#fbf9f3" stroke="#111" stroke-width="2"/>`;
+ for(let b=1;b<nb;b++){const x=m+b*bw+(b-1)*cw;o+=`<rect x="${x}" y="${yN-4}" width="${cw}" height="${sideH+8}" fill="#fbf9f3" stroke="#b9b3a5" stroke-width="1"/><rect x="${x}" y="${yS-4}" width="${cw}" height="${sideH+8}" fill="#fbf9f3" stroke="#b9b3a5" stroke-width="1"/>`}
+ o+=`<rect x="${m+1}" y="${yStreet+1}" width="${W-2*m-2}" height="${sh+6}" fill="#fbf9f3"/>`;
+ o+=T(m+6,yStreet+13,'STREET',{c:'tm'});
+ // boundary down the street centreline
+ const yb=yStreet+(sh+8)/2;
+ o+=`<line x1="${m-4}" y1="${yb}" x2="${W-m+4}" y2="${yb}" stroke="${CL.red}" stroke-width="3.5" stroke-dasharray="10 6"/>`;
+ o+=`<rect x="${W/2-(MOB?44:52)}" y="${yb-9}" width="${MOB?88:104}" height="18" fill="#fbf9f3" stroke="${CL.red}" stroke-width="2"/>`+T(W/2,yb+4,'ZONING LINE',{c:'tb',a:'middle',f:CL.red});
+ // lots
+ const hiN=new Set([4,17,29,41]),hiS=new Set([22]);let idN=0,idS=0;
+ const side=(y0,rev,hs,col)=>{let k=0,out='';
+  for(let r=0;r<2;r++){const row=rev?1-r:r;
+   for(let b=0;b<nb;b++)for(let i=0;i<per;i++){const x=m+b*(bw+cw)+i*lw,y=y0+row*(lh+al*(row?1:0))+(row?0:0),n=k++;
+    out+=`<rect x="${x}" y="${y}" width="${lw}" height="${lh}" fill="none" stroke="#b9b3a5" stroke-width=".8"/>`;
+    const on=hl&&hs.has(n),ins=on?1.5:3;
+    out+=`<rect${on?` class="pop" style="animation-delay:${.05*n/4}s"`:''} x="${x+ins}" y="${y+ins+1}" width="${lw-2*ins}" height="${lh-2*ins-1}" fill="${on?CL[col]:'#f0ebdd'}" stroke="${on?'#111':'#9b958a'}" stroke-width="${on?2:1}"/>`}}
+  return out};
+ o+=side(yN,false,hiN,'green')+side(yS,true,hiS,'orange');
+ // zone labels
+ o+=T(m,top-14,'APARTMENT ZONING',{c:'tb'})+T(m,yS+sideH+(MOB?16:18),'HOUSE OR DUPLEX ZONING',{c:'tb'});
+ if(hl){const y=yS+sideH+(MOB?44:46);
+  o+=`<text x="${m}" y="${y+14}" class="big" style="fill:${CL.green}">9</text>`+T(m+(MOB?26:30),y-2,'in 100 older homes\nhold 3+ units',{c:'tm',lh:12});
+  o+=`<text x="${W/2+4}" y="${y+14}" class="big" style="fill:${CL.orange}">2</text>`+T(W/2+4+(MOB?26:30),y-2,'in 100 older homes\nhold 3+ units',{c:'tm',lh:12})}
+ return svg(H,o)}
+
 /* ===== lifecycle street ===== */
 const H8=(own,ppl,cond=0,o={})=>({t:'house',own,ppl,cond,units:1,hid:0,...o});
 const AP=(units,ppl,cond=0)=>({t:'apt',own:false,ppl,cond,units});
@@ -507,7 +541,11 @@ steps:[
  {h:'The first steps happen almost everywhere',p:'<p>We started with 45 census tracts that were mostly owner-occupied houses in 1970. By 2015–19, <b>43 of them had lost income relative to the county</b>. The typical tract went from 116% of the county to 74%.</p>',v:EPslope,title:'Income relative to the county, each of 45 tracts',sub:'Gold dots show the typical tract. Hover over a line.'},
  {h:'Renting and multifamily rose together',p:'<p>In 25 of the 45 tracts, the renter share and the multifamily share each rose 10 points or more. These are also the tracts that lost the most income (median −42%). Twelve tracts barely changed on either; they lost less (median −16%).</p><p class="m">The census counts duplexes and new buildings as multifamily, so this shows the path, not the zoning.</p>',
   v:{t:'scatter',pts:ep_pts,xr:[-10,50],yr:[-10,50],xl:'Change in renter share, 1970 to 2015–19 (points)',yl:'Change in multifamily share (points)',diag:true,zones:[{x0:10,x1:50,y0:10,y1:50,c:'orange',l:'25 tracts: both rose 10+'},{x0:-10,x1:10,y0:-10,y1:10,c:'green',l:'12 tracts:\nlittle change'}]},title:'Each dot is one tract',sub:'Colour shows what happened to relative income.',leg:[['red','Income fell more than 30%'],['orange','Fell 0–30%'],['green','Rose']]},
- {h:'Then look at one zoning line',p:'<p>Zoning lines make a natural experiment. Homes on opposite sides of a straight boundary share a block and a street, but not their rules. We compared older houses (3,000 sq ft or less) within 500 feet of a straight line between apartment zoning and house-or-duplex zoning.</p><p>Electric-meter records show which houses hold three or more units.</p>',
+ {h:'Picture one street with a zoning line down the middle',p:'<p>Zoning lines often run along a street, so the houses on one side get one set of rules and the houses across the street get another.</p><p>Here is a made-up street. Every house is old and about the same size. The north side is zoned for apartments. The south side is zoned for houses and duplexes.</p><p class="m">Schematic only, not a real street. It stands for the straight zoning lines we measured in El Paso.</p>',
+  v:{t:'zoneline',hl:false},title:'Same street, same houses, different rules',sub:'Plan view. Each box is one older house on its own lot.'},
+ {h:'Then see which houses were split into three or more homes',p:'<p>We compared older houses (3,000 sq ft or less) within 500 feet of a straight zoning line like this one. Electric-meter records show which houses hold three or more units.</p><p>On the apartment side, 9 in 100 of those houses hold three or more homes. Across the line, 2 in 100 do.</p><p class="m">The street is drawn with 48 houses a side, so about 4 and 1 are highlighted. The real rates are 9 and 2 per 100.</p>',
+  v:{t:'zoneline',hl:true},title:'Houses with 3+ units, by zoning side',sub:'Highlighted houses hold three or more homes.'},
+ {h:'Out of every 100 older homes',p:'<p>Counted across all the straight zoning lines, the gap looks like this. Same age of house, same size, often the same block.</p>',
   v:{t:'houses',groups:[{l:'Apartment-zoned side',n:9,c:'green',s:'in 100 older homes hold 3+ units'},{l:'House or duplex side',n:2,c:'orange',s:'in 100 older homes hold 3+ units'}]},title:'Same blocks, different rules',sub:'Each house is 1 of 100 older homes.'},
  {h:'Older houses show it most',p:'<p>Among houses built before 1950, the ones most likely to be divided, the gap widens: about 11 in 100 on the apartment side and 1 in 100 on the other.</p><p class="m">Exact rates: 10.6% against 1.2%. At 250 feet from the line the first gap holds (about 7% against 2%).</p>',
   v:{t:'houses',groups:[{l:'Apartment-zoned side',n:10.6,c:'green',s:'in 100 pre-1950 homes'},{l:'House or duplex side',n:1.2,c:'orange',s:'in 100 pre-1950 homes'}]},title:'Pre-1950 homes holding 3+ units',sub:'Each house is 1 of 100 homes.'},
@@ -577,7 +615,7 @@ steps:[
   v:{t:'houses',cols:5,cell:46,total:10,groups:[{l:'Units from multi-unit permits in house zones, 2021–25',n:9,c:'green',s:'in 10 were accessory units (4,184 of 4,719)'}]},title:'What got built',sub:'Each house is 1 in 10 of those units.'}
  ]}
 ];
-const STAGE_FN={slope,scatter,houses,lolly,dumb,bubbles,squares,dotfield,conn,timeline,rings,line};
+const STAGE_FN={zoneline,slope,scatter,houses,lolly,dumb,bubbles,squares,dotfield,conn,timeline,rings,line};
 
 function lotfit(box,st){
  const LOTS=[[25,125],[50,100],[50,120],[50,140],[75,140]],NS=[3,6,12],HOUSE=1200,STALL=[18,9],FLOORS=2,UNIT=500;

@@ -142,3 +142,37 @@ function rings(sp){
 
 /* ===== stats ===== */
 function stats(sp){return `<div class="statgrid">${sp.items.map((s,i)=>`<div class="sb ${s.c} rise" style="animation-delay:${i*.1}s"><b>${s.b}</b><span>${s.s}</span></div>`).join('')}</div>`}
+
+/* ===== plan view: one street, a zoning line down its middle ===== */
+function zoneline(sp){
+ const m=10,cw=MOB?16:22,nb=3,per=8,lh=MOB?24:32,al=5,bw=(W-2*m-(nb-1)*cw)/nb,lw=bw/per,sh=MOB?28:34,top=MOB?44:40,sideH=2*lh+al;
+ const yN=top,yStreet=yN+sideH+4,yS=yStreet+sh+8+4,hl=!!sp.hl,H=yS+sideH+(hl?(MOB?84:76):(MOB?40:34));
+ let o='';
+ // zone tints
+ o+=`<rect x="${m}" y="${yN-4}" width="${W-2*m}" height="${sideH+8}" fill="${PA.green}" opacity=".55"/>`;
+ o+=`<rect x="${m}" y="${yS-4}" width="${W-2*m}" height="${sideH+8}" fill="${PA.orange}" opacity=".55"/>`;
+ // street and cross streets
+ o+=`<rect x="${m}" y="${yStreet}" width="${W-2*m}" height="${sh+8}" fill="#fbf9f3" stroke="#111" stroke-width="2"/>`;
+ for(let b=1;b<nb;b++){const x=m+b*bw+(b-1)*cw;o+=`<rect x="${x}" y="${yN-4}" width="${cw}" height="${sideH+8}" fill="#fbf9f3" stroke="#b9b3a5" stroke-width="1"/><rect x="${x}" y="${yS-4}" width="${cw}" height="${sideH+8}" fill="#fbf9f3" stroke="#b9b3a5" stroke-width="1"/>`}
+ o+=`<rect x="${m+1}" y="${yStreet+1}" width="${W-2*m-2}" height="${sh+6}" fill="#fbf9f3"/>`;
+ o+=T(m+6,yStreet+13,'STREET',{c:'tm'});
+ // boundary down the street centreline
+ const yb=yStreet+(sh+8)/2;
+ o+=`<line x1="${m-4}" y1="${yb}" x2="${W-m+4}" y2="${yb}" stroke="${CL.red}" stroke-width="3.5" stroke-dasharray="10 6"/>`;
+ o+=`<rect x="${W/2-(MOB?44:52)}" y="${yb-9}" width="${MOB?88:104}" height="18" fill="#fbf9f3" stroke="${CL.red}" stroke-width="2"/>`+T(W/2,yb+4,'ZONING LINE',{c:'tb',a:'middle',f:CL.red});
+ // lots
+ const hiN=new Set([4,17,29,41]),hiS=new Set([22]);let idN=0,idS=0;
+ const side=(y0,rev,hs,col)=>{let k=0,out='';
+  for(let r=0;r<2;r++){const row=rev?1-r:r;
+   for(let b=0;b<nb;b++)for(let i=0;i<per;i++){const x=m+b*(bw+cw)+i*lw,y=y0+row*(lh+al*(row?1:0))+(row?0:0),n=k++;
+    out+=`<rect x="${x}" y="${y}" width="${lw}" height="${lh}" fill="none" stroke="#b9b3a5" stroke-width=".8"/>`;
+    const on=hl&&hs.has(n),ins=on?1.5:3;
+    out+=`<rect${on?` class="pop" style="animation-delay:${.05*n/4}s"`:''} x="${x+ins}" y="${y+ins+1}" width="${lw-2*ins}" height="${lh-2*ins-1}" fill="${on?CL[col]:'#f0ebdd'}" stroke="${on?'#111':'#9b958a'}" stroke-width="${on?2:1}"/>`}}
+  return out};
+ o+=side(yN,false,hiN,'green')+side(yS,true,hiS,'orange');
+ // zone labels
+ o+=T(m,top-14,'APARTMENT ZONING',{c:'tb'})+T(m,yS+sideH+(MOB?16:18),'HOUSE OR DUPLEX ZONING',{c:'tb'});
+ if(hl){const y=yS+sideH+(MOB?44:46);
+  o+=`<text x="${m}" y="${y+14}" class="big" style="fill:${CL.green}">9</text>`+T(m+(MOB?26:30),y-2,'in 100 older homes\nhold 3+ units',{c:'tm',lh:12});
+  o+=`<text x="${W/2+4}" y="${y+14}" class="big" style="fill:${CL.orange}">2</text>`+T(W/2+4+(MOB?26:30),y-2,'in 100 older homes\nhold 3+ units',{c:'tm',lh:12})}
+ return svg(H,o)}
