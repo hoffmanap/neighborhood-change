@@ -113,3 +113,7 @@ footer{padding:30px 0 60px;font:400 13px 'IBM Plex Mono';color:var(--soft)}
 
 .lfctl .pills{min-width:0;overflow-x:auto;scrollbar-width:none}.checks li span{min-width:0}.stage{min-width:0}
 @media(max-width:900px){.lfctl{gap:6px;margin:2px 0 4px}.lfctl .pills{flex:1}.stage .legend.lfleg,.stage .note.lfnote,.stage:has(.lfctl) .sub{display:none}.checks{gap:3px;margin-top:4px}.checks li{padding:4px 6px;font-size:12px;line-height:1.3}.checks li i{width:18px;height:18px;font-size:12px}.verdict{font-size:13px;padding:7px 10px;margin-top:6px;box-shadow:3px 3px 0 var(--ink)}}
+
+.bmpanel{border:2.5px solid var(--ink);background:#fff;padding:7px 10px;margin-top:8px;font:12.5px/1.45 'IBM Plex Sans';min-height:62px;box-shadow:3px 3px 0 var(--ink)}.bmpanel b{font-weight:700}.bmnote{margin-top:8px}
+@media(max-width:900px){.stage .bmnote{font-size:11.5px;line-height:1.35;margin-top:6px}.bmpanel{font-size:11.5px;min-height:54px;padding:5px 8px;margin-top:6px}.stage:has(.bmpanel) .sub{font-size:11.5px}}
+@media(max-width:900px){.lfctl:has(#bmP)>span{display:none}#bmP button{padding:7px 7px;font-size:10px}}
