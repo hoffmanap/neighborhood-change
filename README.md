@@ -24,3 +24,5 @@ Tract sets: A = 17, 18, 19, 20, 21; B = 28, 29, 30, 32; C = 36.01, 36.02; D = 39
 ## Block tables, 1990 to 2020
 
 `blocks/el_paso_blocks_YYYY.csv.gz` holds El Paso County block counts for 1990, 2000, 2010 and 2020 (NHGIS 1990_STF1, 2000_SF1b, 2010_SF1a, 2020_DHCa): housing units, occupancy, vacancy, tenure and household size (1990 also has persons per room, units in structure, median rent and value). Codebooks sit beside them. Boundaries are not included yet.
+
+`arizona_rio_grande_blocks_2000_2010.csv`: the 99 (2000) and 100 (2010) census blocks inside an approximate outline of the Arizona-Rio Grande plan area (Missouri Ave on the south, Campbell St on the west, Cotton St on the east, institutions to the north; the outline is drawn by eye from street positions), with each block's majority zoning today. Zoning is as of 2026, not as of 2000 or 2010.
