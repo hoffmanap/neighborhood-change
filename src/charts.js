@@ -187,7 +187,8 @@ const BM_M=[
  {l:'Rent',k:'rn',bins:[45,52,60,70],lab:['<45','45-52','52-60','60-70','70+'],t:'Average monthly rent, dollars (1950).',n:'Rents were lowest in the south: about $50 a month there against $57 in the middle and north. Renters in the most rented blocks paid the least.'},
  {l:'Value',k:'va',bins:[8000,10000,13000,20000],lab:['<8','8-10','10-13','13-20','20+'],t:'Owner-estimated value of single-family houses, thousand dollars (1950).',n:'Houses were worth more to the north. The median block value was about $8,400 in the south, $10,100 in the middle and $12,800 in the north.'},
  {l:'Houses',k:'sf',bins:[25,45,65,85],lab:['<25','25-45','45-65','65-85','85+'],t:'Percent of homes that were single-family detached houses.',n:'Single-family houses are the mirror image of renting: about 32 in 100 homes in the south, 60 in the middle and 67 in the north.'},
- {l:'Zone',k:'z',t:'Zoning today. The 1950 rules were the 1930 ordinance.',n:'Apartment zoning today sits on the blocks that were already most rented in 1950. In the north, apartment-zoned blocks were 27% rented (7 blocks). In the south they were 75% (21 blocks). Within the same zone, location still mattered more: renting was heavy in the south and light in the north.'}];
+ {l:'Density',k:'da',bins:[3,6,9,15],lab:['<3','3-6','6-9','9-15','15+'],t:'Homes per acre (gross, including streets).',n:'The densest blocks are the same ones that were most rented, mostly along the south edge. Density and renting move together, so the map cannot say which one zoning follows.'},
+ {l:'Zone',k:'z',t:'Zoning today. The 1950 rules were the 1930 ordinance.',n:'Apartment zoning today sits on blocks that were both denser and more rented in 1950: 9.9 homes an acre and 59% rented, against 6.1 and 39% for house-zoned blocks. The two overlap so much that these blocks cannot tell them apart. Location also mattered: north-side apartment blocks were 27% rented, south-side ones 75%.'}];
 let bmM=0,bmSel=-1;
 function blockmap(box,st){
  const d=BLK50,k=(W-20)/d.w,gap=MOB?54:46,Hh=Math.round(d.h*k)+gap,M=BM_M[bmM],none='#f1ede2',zf={a:PA.green,r:PA.orange,c:PA.gray,n:none};
@@ -206,6 +207,7 @@ function blockmap(box,st){
   if(i<0){P.innerHTML='<span class="m">Tap or hover a block to see its 1950 numbers.</span>';return}
   const b=d.b[i];P.innerHTML=`<b>Block ${b.n}</b> · ${BM_ZN[b.z]} today<br>${b.u} homes${b.oc>=5?` · ${b.rs}% rented (${b.rt} of ${b.oc} occupied)`:''}<br>${b.bp==null?'Condition: too few homes':b.bp+'% run-down ('+b.bd+' of '+b.rp+')'} · rent ${b.rn==null?'n/a':'$'+b.rn} · value ${b.va==null?'n/a':'$'+b.va.toLocaleString('en-US')}`};
  show(bmSel);
+ {const pl=box.querySelector('#bmP'),ab=pl.querySelector('.on');pl.scrollLeft=Math.max(0,ab.offsetLeft-30)}
  g.querySelectorAll('path').forEach(p=>{p.onclick=()=>show(+p.dataset.i);p.onmouseenter=()=>{if(!MOB)show(+p.dataset.i)}});
  box.querySelectorAll('#bmP button').forEach(b=>b.onclick=()=>{bmM=+b.dataset.i;blockmap(box,st)})}
 
