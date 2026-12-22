@@ -563,7 +563,7 @@ function lotfit(box,st){
  const LOTS=[[25,125],[50,100],[50,120],[50,140],[75,140]],NS=[3,6,12],HOUSE=1200,STALL=[18,9];
  let li=2,ni=1,md=0;
  const go=()=>{
-  const [w,d]=LOTS[li],n=NS[ni],A=w*d,s=(W-52)/140,lx=26,ly=14,op=md?.4:.5,dz=d*(1-op),stalls=Math.ceil(1.5*n);
+  const [w,d]=LOTS[li],n=NS[ni],A=w*d,s=(W-52)/140,lx=26,ly=14,op=md?.4:.5,dz=d*(1-op),ppu=md?1:1.5,stalls=Math.ceil(ppu*n);
   const per=Math.max(1,Math.floor(w/STALL[1])),rows=Math.ceil(stalls/per),pd=rows*STALL[0],hd=HOUSE/w,cover=HOUSE+pd*w;
   const okSite=A>=6000&&w>=50&&d>=100,cap=md?Math.floor(A*145/43560):Math.floor(A/1750),okDen=cap>=n,okOpen=cover<=A*(1-op),bad=[okSite,okDen,okOpen].filter(x=>!x).length;
   let o=`<rect x="${lx}" y="${ly}" width="${dz*s}" height="${w*s}" fill="${PA.gold}" stroke="none"/><rect x="${lx+dz*s}" y="${ly}" width="${(d-dz)*s}" height="${w*s}" fill="${PA.green}" stroke="none"/>`;
@@ -583,7 +583,7 @@ function lotfit(box,st){
   <div class="legend lfleg"><span><i style="background:${CL.blue}"></i>Existing house</span><span><i style="background:${CL.orange}"></i>Required parking</span><span><i style="background:${PA.gold}"></i>Room left</span><span><i style="background:${PA.green}"></i>Must stay open</span></div>
   <ul class="checks">${row(okSite,`<b>Site:</b> needs 6,000 sq ft, 50 ft wide, 100 ft deep. This lot: ${A.toLocaleString('en-US')} sq ft, ${w} × ${d}.`)}${row(okDen,dens)}${row(okOpen,`<b>Open space:</b> ${pc}% of the lot stays unpaved. House plus ${stalls} parking spaces cover ${Math.round(cover).toLocaleString('en-US')} of the ${Math.round(A*(1-op)).toLocaleString('en-US')} sq ft allowed.`)}</ul>
   <div class="verdict ${bad?'no':'ok'}">${bad?`Zoned for apartments, but ${bad} of 3 tests fail. Conversion blocked.`:'Passes all three tests: conversion possible.'}</div>
-  <p class="note lfnote">Open space can't be paved, so house and parking all come out of the rest of the lot. Drawn to scale, ignoring driveways and aisles, so real lots are tighter. House: a 1,200 sq ft footprint (illustrative). Parking: 1.5 spaces per apartment. 1979: City zoning ordinance, A-2 district, 50% open space. Today: Appendix B density table, A-2 apartments, 145 per acre; 40% open space used for an interior lot.</p>`;
+  <p class="note lfnote">Open space can't be paved, so house and parking all come out of the rest of the lot. Drawn to scale, ignoring driveways and aisles, so real lots are tighter. House: a 1,200 sq ft footprint (illustrative). Parking: 1.5 spaces per apartment in 1979, 1 per apartment today (SB840). 1979: City zoning ordinance, A-2 district, 50% open space. Today: Appendix B density table, A-2 apartments, 145 per acre; 40% open space used for an interior lot.</p>`;
   box.innerHTML=html;
   [['#lfM',v=>md=v],['#lfL',v=>li=v],['#lfN',v=>ni=v]].forEach(([q,f])=>box.querySelectorAll(q+' button').forEach(b=>b.onclick=()=>{f(+b.dataset.i);go()}));
  };go()}
