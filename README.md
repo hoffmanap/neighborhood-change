@@ -20,3 +20,7 @@ Tract sets: A = 17, 18, 19, 20, 21; B = 28, 29, 30, 32; C = 36.01, 36.02; D = 39
 
 - `el_paso_1970_blocks.csv`: 3,612 El Paso County blocks from the 1970 census block statistics (NHGIS dataset 1970_Cnt3): units, tenure, vacancy, structure type, units at address, persons per room, toilet and plumbing facilities, value and rent bins, race by sex. A value of -1 or blank means the cell was not published. Column names are explained in `el_paso_1970_blocks_codebook.txt`.
 - NHGIS has no 1970 block boundaries for El Paso (its 1970 release covers 38 metros, not El Paso), so these blocks can be summarized by tract but not yet mapped.
+
+## Block tables, 1990 to 2020
+
+`blocks/el_paso_blocks_YYYY.csv.gz` holds El Paso County block counts for 1990, 2000, 2010 and 2020 (NHGIS 1990_STF1, 2000_SF1b, 2010_SF1a, 2020_DHCa): housing units, occupancy, vacancy, tenure and household size (1990 also has persons per room, units in structure, median rent and value). Codebooks sit beside them. Boundaries are not included yet.
