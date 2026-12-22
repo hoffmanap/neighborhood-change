@@ -52,8 +52,8 @@ function renderLife(){
  const worn=L.filter(l=>l.cond>0).length,empty=L.filter(l=>l.t=='vac'||l.cond==2).length;
  const inc=IN[lM][lS],rs=Math.round(100*rentU/Math.max(1,resU)),pph=pp/Math.max(1,occU);
  const M=(l,v,b,c)=>`<div class="mt"><div><span>${l}</span><b>${v}</b></div><i><u style="width:${Math.max(0,Math.min(100,b))}%;background:${c}"></u></i></div>`;
- $('m_occ').innerHTML=M('Income vs. city',inc,inc/1.4,CL.blue)+M('Homes that are rentals',rs+'%',rs,CL.orange)+M('People per home',pph.toFixed(1),pph*12,CL.lav);
- $('m_house').innerHTML=M('Homes people live in',occU,occU/36*100,CL.green)+M('Worn or boarded',worn+' of 8',worn/8*100,CL.gray)+M('Empty or vacant',empty,empty/8*100,CL.red);
+ $('m_occ').innerHTML=M('Income vs. city',inc,inc/1.4,CL.blue)+M('Rentals',rs+'%',rs,CL.orange)+M('People per home',pph.toFixed(1),pph*12,CL.lav);
+ $('m_house').innerHTML=M('Homes in use',occU,occU/36*100,CL.green)+M('Worn/boarded',worn+' of 8',worn/8*100,CL.gray)+M('Empty',empty,empty/8*100,CL.red);
  $('lifettl').textContent=`${lS+1}/5 · ${ls.n}`;
  document.querySelectorAll('#zsw button').forEach(b=>b.classList.toggle('on',b.dataset.z==lM));
 }
@@ -62,7 +62,7 @@ function buildLife(){
  LIFE.forEach((s,i)=>{const d=document.createElement('div');d.className='step'+(i==0?' on':'');d.dataset.i=i;d.innerHTML=`<div class="card"><span class="no">STEP ${i+1} · ${s.y}</span><h3>${s.n}</h3><div class="body"></div></div>`;box.appendChild(d)});
  const txt=()=>{box.querySelectorAll('.step').forEach((d,i)=>{let p=LIFE[i].p;if(i==3)p=[PRS[lM]];if(i==4)p=[END[lM],'<span class="m">'+(lM=='allow'?'Seattle and Minneapolis, below, show what builders did when rules loosened.':'This is the pattern the El Paso stop looks for: older areas where the rules never moved.')+'</span>'];d.querySelector('.body').innerHTML=p.map(x=>x.startsWith('<span')?`<p class="m">${x.replace(/<\/?span[^>]*>/g,'')}</p>`:`<p>${x}</p>`).join('')})};
  txt();renderLife();
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lS=+e.target.dataset.i;box.querySelectorAll('.step').forEach(d=>d.classList.toggle('on',d===e.target));renderLife()}}),{rootMargin:'-40% 0px -45% 0px'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lS=+e.target.dataset.i;box.querySelectorAll('.step').forEach(d=>d.classList.toggle('on',d===e.target));renderLife()}}),{rootMargin:MOB?'-72% 0px -8% 0px':'-40% 0px -45% 0px'});
  box.querySelectorAll('.step').forEach(d=>io.observe(d));
  document.querySelectorAll('#zsw button').forEach(b=>b.onclick=()=>{lM=b.dataset.z;txt();renderLife()});
 }
@@ -133,12 +133,12 @@ steps:[
  {h:'The big buildings are elsewhere',p:'<p>About 25,000 of the roughly 27,100 housing units permitted since 2016 were in buildings of 10 or more units, mostly in mixed-use, corridor and downtown districts.</p>',
   v:{t:'squares',cols:10,cell:21,groups:[{l:'All units permitted since 2016',total:100,parts:[{n:92,c:'blue'},{n:8,c:'orange'}],big:'92 in 100',s:'are in buildings of 10+ units\n(24,900 of ~27,100)',c:'blue'}]},title:'Where Minneapolis added homes',sub:'Each square is 1 in 100 units permitted.'},
  {h:'Could rental licenses reveal hidden conversions?',p:'<p>We matched 23,332 active rental licenses to assessor parcels. Licenses and the assessor agree: they do not reveal hidden extra units. Only 0.05% of older single-unit houses are licensed for 2+ rental units (56,775 houses), and 0.6% of older duplexes for 3+.</p><p class="m">About 71% of licenses matched a parcel by address; owner details were left out.</p>',
-  v:{t:'dotfield',cols:60,n:2271,hl:[1503],hlabel:'about 1 dot = the ~28 older houses\nlicensed for 2+ rental units',cap:'Each dot = 25 older single-unit houses in Minneapolis (56,775 houses).'},title:'Hidden conversions would show up here. Almost none do.'}
+  v:{t:'dotfield',cols:60,n:2271,hl:[1503],hlabel:'about 1 dot =\nthe ~28 older houses\nlicensed for 2+ rental units',cap:'Each dot = 25 older single-unit houses\n(56,775 houses in Minneapolis).'},title:'Hidden conversions would show up here. Almost none do.'}
  ]},
 {id:'sea',n:'06',col:'green',tag:'The fastest response',place:'Seattle, Washington',q:'How fast do builders respond when the rule changes? In July 2019 Seattle let owners in its house zones build two accessory units per lot, such as backyard cottages and basement apartments.',
 steps:[
  {h:'Multi-unit permits take over the house zones',p:'<p>Before 2019, the permits that added several units supplied a small share of the new homes in house-zoned areas. After the rule took effect, they supplied most of them.</p><p class="m">Seattle adopted the reform on July 1, 2019; it took effect August 8, 2019.</p>',
-  v:{t:'line',x:['2010–14','2015–18','2019','2020','2021–25'],ymax:80,step:20,unit:'%',area:true,R:150,marks:[{i:2,l:'REFORM 2019'}],series:[{n:'Multi-unit permits',c:'green',v:[8,17,23,39,63]}]},title:'Share of new units from multi-unit permits, house zones'},
+  v:{t:'line',x:['2010–14','2015–18','2019','2020','2021–25'],ymax:80,step:20,unit:'%',area:true,R:150,marks:[{i:2,l:'REFORM 2019'}],series:[{n:'Multi-unit',c:'green',v:[8,17,23,39,63]}]},title:'Share of new units from multi-unit permits, house zones'},
  {h:'Mostly accessory units',p:'<p>About 9 in 10 of those units were accessory dwelling units: backyard cottages and basement or in-law apartments added to lots that already had a house.</p><p class="m">Zoning is as recorded in the permit file, and many recent permits have no zoning recorded, so this covers only permits with a house zone. 2025 is a partial year.</p>',
   v:{t:'houses',cols:5,cell:46,total:10,groups:[{l:'Units from multi-unit permits in house zones, 2021–25',n:9,c:'green',s:'in 10 were accessory units (4,184 of 4,719)'}]},title:'What got built',sub:'Each house is 1 in 10 of those units.'}
  ]}
@@ -160,7 +160,7 @@ function buildStop(S){
  $('stops').appendChild(sec);
  let cur=-1;const set=i=>{if(i==cur)return;cur=i;steps.querySelectorAll('.step').forEach((d,k)=>d.classList.toggle('on',k==i));drawV(S.steps[i],stage)};
  set(0);
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set([...steps.children].indexOf(e.target))}),{rootMargin:matchMedia('(max-width:900px)').matches?'-62% 0px -12% 0px':'-40% 0px -45% 0px'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set([...steps.children].indexOf(e.target))}),{rootMargin:MOB?'-72% 0px -8% 0px':'-40% 0px -45% 0px'});
  [...steps.children].forEach(d=>io.observe(d));
  if(S.after)sec.querySelector('.wrap').appendChild(S.after());
 }
@@ -192,3 +192,5 @@ buildLife();
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=e.target.id;let hit=false;chips.forEach(c=>{const on=c.dataset.k==k;c.classList.toggle('on',on);if(on){hit=true;c.scrollIntoView({block:'nearest',inline:'center'})}else c.classList.toggle('seen',!hit&&false)});}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&io.observe(s))})();
 const tip=$('tip');document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(innerWidth-250,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}else tip.style.opacity=0});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-open-map]');if(a){e.preventDefault();const m=$('map');m.scrollIntoView();const b=m.querySelector('button');b&&b.click()}});
+
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t&&MOB){tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left='12px';tip.style.top=(Math.max(70,e.clientY-60))+'px';clearTimeout(window._tt);window._tt=setTimeout(()=>tip.style.opacity=0,2200)}});

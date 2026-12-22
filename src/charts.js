@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const CL={blue:'#4361ee',orange:'#f0653a',green:'#0e8f5e',gold:'#f2b705',gray:'#8a857a',lav:'#8f6fd6',ink:'#111',red:'#c2331a'};
 const PA={blue:'#dde3ff',orange:'#f5b4a6',green:'#bfe8d8',gold:'#fce083',gray:'#e6e0d0',lav:'#d8c7f0'};
-const W=620;
+const MOB=innerWidth<=900,W=MOB?400:620;
 const ea=s=>String(s).replace(/"/g,'&quot;');
 const fmt=v=>Math.abs(v)>=1000?v.toLocaleString('en-US'):(Math.round(v*10)/10).toString();
 function T(x,y,s,o={}){const ls=String(s).split('\n');return `<text x="${x}" y="${y}" class="${o.c||'tl'}"${o.a?` text-anchor="${o.a}"`:''}${o.f?` fill="${o.f}"`:''}${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${ls.map((l,i)=>i?`<tspan x="${x}" dy="${o.lh||13}">${l}</tspan>`:l).join('')}</text>`}
@@ -14,7 +14,7 @@ function spread(items,gap,lo,hi){ // items: [{y,...}] -> adjusted y with min gap
 
 /* ===== line / area ===== */
 function line(sp){
-  const H=sp.h||330,L=50,R=sp.R||132,Tp=30,B=38,n=sp.x.length,y0=sp.ymin||0,y1=sp.ymax,u=sp.unit||'';
+  const H=sp.h||(MOB?300:330),L=MOB?42:50,R=MOB?Math.min(sp.R||132,112):(sp.R||132),Tp=30,B=38,n=sp.x.length,y0=sp.ymin||0,y1=sp.ymax,u=sp.unit||'';
   const px=i=>L+(W-L-R)*i/(n-1),py=v=>Tp+(H-Tp-B)*(1-(v-y0)/(y1-y0));let o='';
   (sp.bands||[]).forEach(b=>{o+=`<rect x="${px(b.a)-10}" y="${Tp}" width="${px(b.b)-px(b.a)+20}" height="${H-Tp-B}" fill="${PA[b.c]}" opacity=".6"/>`+T(px(b.a)-4,Tp+14,b.l,{c:'tm'})});
   const st=sp.step||(y1-y0)/4;for(let v=y0;v<=y1+1e-9;v+=st)o+=`<line class="gr" x1="${L}" x2="${W-R}" y1="${py(v)}" y2="${py(v)}"/>`+T(L-8,py(v)+4,fmt(v)+u,{a:'end'});
@@ -36,7 +36,7 @@ function line(sp){
 
 /* ===== slope (tract spaghetti) ===== */
 function slope(sp){
-  const H=sp.h||380,xa=140,xb=W-200,Tp=46,B=34,lo=sp.lo,hi=sp.hi,py=v=>Tp+(H-Tp-B)*(1-(v-lo)/(hi-lo));let o='';
+  const H=(sp.h||380)+(MOB?64:0),xa=MOB?96:140,xb=MOB?W-70:W-200,Tp=46,B=MOB?98:34,lo=sp.lo,hi=sp.hi,py=v=>Tp+(H-Tp-B)*(1-(v-lo)/(hi-lo));let o='';
   [lo,100,hi].forEach(v=>{if(v>=lo&&v<=hi)o+=`<line class="gr" x1="${xa-30}" x2="${xb+30}" y1="${py(v)}" y2="${py(v)}" ${v==100?'style="stroke:#111;stroke-dasharray:5 4"':''}/>`});
   o+=T(xa-34,py(100)+4,'100',{a:'end'})+T(xa-34,py(100)+17,'county',{a:'end',c:'tm'});
   o+=T(xa,Tp-24,sp.la,{a:'middle',c:'tb'})+T(xb,Tp-24,sp.lb,{a:'middle',c:'tb'});
@@ -44,7 +44,8 @@ function slope(sp){
   sp.items.forEach((it,i)=>{const dn=it.b<it.a;o+=`<line class="fadein" style="animation-delay:${i*.02}s" x1="${xa}" y1="${py(it.a)}" x2="${xb}" y2="${py(it.b)}" stroke="${dn?CL.orange:CL.green}" stroke-width="2.5" opacity=".55" data-tip="${ea(`${Math.round(it.a)} → ${Math.round(it.b)} (county = 100)`)}"/>`});
   const m=sp.med;o+=`<line class="draw" pathLength="1" x1="${xa}" y1="${py(m[0])}" x2="${xb}" y2="${py(m[1])}" stroke="#111" stroke-width="6"/><circle cx="${xa}" cy="${py(m[0])}" r="7" fill="${CL.gold}" stroke="#111" stroke-width="3"/><circle cx="${xb}" cy="${py(m[1])}" r="7" fill="${CL.gold}" stroke="#111" stroke-width="3"/>`;
   o+=T(xa-14,py(m[0])-12,Math.round(m[0]),{a:'end',c:'tb'})+T(xb+16,py(m[1])+4,Math.round(m[1])+'  median',{c:'tb'});
-  o+=`<rect x="${xb+36}" y="${Tp+6}" width="${W-xb-40}" height="76" fill="${PA.orange}" stroke="#111" stroke-width="2.5"/>`+T(xb+46,Tp+38,sp.k1,{c:'big'}).replace('class="big"','class="big" style="font-size:21px"')+T(xb+46,Tp+58,sp.k2,{c:'tm',lh:12});
+  if(MOB)o+=`<rect x="${W/2-120}" y="${H-80}" width="240" height="62" fill="${PA.orange}" stroke="#111" stroke-width="2.5"/>`+T(W/2,H-48,sp.k1,{c:'big',a:'middle'}).replace('class="big"','class="big" style="font-size:26px"')+T(W/2,H-30,sp.k2,{c:'tm',a:'middle'});
+  else o+=`<rect x="${xb+36}" y="${Tp+6}" width="${W-xb-40}" height="76" fill="${PA.orange}" stroke="#111" stroke-width="2.5"/>`+T(xb+46,Tp+38,sp.k1,{c:'big'}).replace('class="big"','class="big" style="font-size:21px"')+T(xb+46,Tp+58,sp.k2,{c:'tm',lh:12});
   return svg(H,o)}
 
 /* ===== scatter ===== */
@@ -61,7 +62,7 @@ function scatter(sp){
 
 /* ===== house-icon grid ===== */
 function houses(sp){
-  const cols=sp.cols||10,cell=sp.cell||25,tot=sp.total||100,rows=Math.ceil(tot/cols),gw=cols*cell,gap=50,n=sp.groups.length,x0=(W-(n*gw+(n-1)*gap))/2;let o='',id=0;
+  const cols=sp.cols||10,cell=Math.round((sp.cell||25)*(MOB?.7:1)),tot=sp.total||100,rows=Math.ceil(tot/cols),gw=cols*cell,gap=MOB?30:50,n=sp.groups.length,x0=(W-(n*gw+(n-1)*gap))/2;let o='',id=0;
   const gl=(x,y,s,f,st)=>`<path d="M${x+s*.1} ${y+s*.5}L${x+s*.5} ${y+s*.08}L${x+s*.9} ${y+s*.5}V${y+s*.92}H${x+s*.1}Z" fill="${f}" stroke="${st}" stroke-width="2" stroke-linejoin="round"/>`;
   sp.groups.forEach((g,gi)=>{const gx=x0+gi*(gw+gap);o+=T(gx,16,g.l,{c:'tb'});
     for(let k=0;k<tot;k++){const c=k%cols,r=Math.floor(k/cols),x=gx+c*cell,y=28+r*cell,s=cell-4;
@@ -73,17 +74,17 @@ function houses(sp){
 
 /* ===== lollipop (horizontal) ===== */
 function lolly(sp){
-  const rh=sp.rh||54,L=sp.L||170,R=70,Tp=14,H=Tp+sp.rows.length*rh+34,px=v=>L+(W-L-R)*v/sp.max;let o='';
+  const rh=sp.rh||54,L=MOB?Math.min(sp.L||170,150):(sp.L||170),R=MOB?56:70,Tp=14,H=Tp+sp.rows.length*rh+34,px=v=>L+(W-L-R)*v/sp.max;let o='';
   for(let v=0;v<=sp.max;v+=sp.step)o+=`<line class="gr" x1="${px(v)}" x2="${px(v)}" y1="${Tp}" y2="${H-26}"/>`+T(px(v),H-10,v+(sp.unit||''),{a:'middle'});
   sp.rows.forEach((r,i)=>{const y=Tp+i*rh+rh/2;o+=T(L-12,y+4,r.l,{a:'end',c:'tx',lh:14}).replace(/y="[\d.]+"/,`y="${y+(r.l.includes('\n')?-2:4)}"`)+`<line class="draw" pathLength="1" x1="${px(0)}" x2="${px(r.v)}" y1="${y}" y2="${y}" stroke="#111" stroke-width="3" style="animation-delay:${i*.12}s"/><circle class="pop" style="animation-delay:${.5+i*.12}s" cx="${px(r.v)}" cy="${y}" r="13" fill="${CL[r.c]}" stroke="#111" stroke-width="3"${tipA(r.l.replace('\n',' ')+': '+r.v+(sp.unit||''))}/>`+T(px(r.v)+22,y+5,r.v+(sp.unit||''),{c:'tb'})});
   return svg(H,o)}
 
 /* ===== dumbbell ===== */
 function dumb(sp){ // rows:[{l,a,b}] a->b; or rows:[{l,a,b}] with sp.names
-  const rh=sp.rh||56,L=sp.L||160,R=30,Tp=34,H=Tp+sp.rows.length*rh+30,[x0,x1]=sp.xr,px=v=>L+(W-L-R)*(v-x0)/(x1-x0);let o='';
+  const rh=sp.rh||56,L=MOB?Math.min(sp.L||160,130):(sp.L||160),R=MOB?36:30,Tp=MOB?16+sp.names.length*20:34,H=Tp+sp.rows.length*rh+30,[x0,x1]=sp.xr,px=v=>L+(W-L-R)*(v-x0)/(x1-x0);let o='';
   const st=sp.step||10;for(let v=Math.ceil(x0/st)*st;v<=x1;v+=st)o+=`<line class="gr" x1="${px(v)}" x2="${px(v)}" y1="${Tp-8}" y2="${H-24}"/>`+T(px(v),H-8,v+(sp.unit||''),{a:'middle'});
   if(x0<0)o+=`<line class="ax" x1="${px(0)}" x2="${px(0)}" y1="${Tp-8}" y2="${H-24}"/>`;
-  o+=`<g>${sp.names.map((n,i)=>`<circle cx="${L+i*(sp.lw||150)+6}" cy="12" r="7" fill="${CL[n.c]}" stroke="#111" stroke-width="2.5"/>`+T(L+i*(sp.lw||150)+18,16,n.n,{c:'tb'})).join('')}</g>`;
+  o+=`<g>${sp.names.map((n,i)=>{const x=MOB?14:L+i*(sp.lw||150)+6,y=MOB?12+i*20:12;return `<circle cx="${x}" cy="${y}" r="7" fill="${CL[n.c]}" stroke="#111" stroke-width="2.5"/>`+T(x+12,y+4,n.n,{c:'tb'})}).join('')}</g>`;
   sp.rows.forEach((r,i)=>{const y=Tp+i*rh+rh/2,a=px(r.a),b=px(r.b);o+=T(L-12,y+(r.l.includes('\n')?-2:4),r.l,{a:'end',c:'tx',lh:14})+`<line class="draw" pathLength="1" x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="#111" stroke-width="5" style="animation-delay:${i*.1}s"/>`+
    `<circle class="pop" style="animation-delay:${.3+i*.1}s" cx="${a}" cy="${y}" r="11" fill="${CL[sp.names[0].c]}" stroke="#111" stroke-width="3"${tipA(`${r.l.replace('\n',' ')}, ${sp.names[0].n}: ${r.a}${sp.unit||''}`)}/><circle class="pop" style="animation-delay:${.5+i*.1}s" cx="${b}" cy="${y}" r="11" fill="${CL[sp.names[1].c]}" stroke="#111" stroke-width="3"${tipA(`${r.l.replace('\n',' ')}, ${sp.names[1].n}: ${r.b}${sp.unit||''}`)}/>`+
    T(Math.min(a,b)-16,y+4,r.a<=r.b?r.a:r.b,{a:'end',c:'tm'}).replace('class="tm"','class="tm" style="display:none"')+T(a+(a<b?-16:16),y-16,r.a+(sp.unit||''),{a:a<b?'end':'start',c:'tb'})+T(b+(a<b?16:-16),y-16,r.b+(sp.unit||''),{a:a<b?'start':'end',c:'tb'})});
@@ -91,7 +92,7 @@ function dumb(sp){ // rows:[{l,a,b}] a->b; or rows:[{l,a,b}] with sp.names
 
 /* ===== bubble matrix ===== */
 function bubbles(sp){
-  const L=170,Tp=44,rh=sp.rh||100,H=Tp+sp.rows.length*rh+14,cw=(W-L-20)/sp.cols.length,mx=Math.max(...sp.rows.flatMap(r=>r.v)),rmax=Math.min(rh/2-6,cw/2-6);let o='';
+  const L=MOB?128:170,Tp=44,rh=sp.rh||(MOB?84:100),H=Tp+sp.rows.length*rh+14,cw=(W-L-20)/sp.cols.length,mx=Math.max(...sp.rows.flatMap(r=>r.v)),rmax=Math.min(rh/2-6,cw/2-6);let o='';
   sp.cols.forEach((c,j)=>o+=T(L+cw*(j+.5),22,c,{a:'middle',c:'tb'}));
   sp.rows.forEach((r,i)=>{const y=Tp+i*rh+rh/2;o+=`<line class="gr" x1="14" x2="${W-6}" y1="${Tp+i*rh}" y2="${Tp+i*rh}"/>`+T(L-14,y-2,r.l,{a:'end',c:'tx',lh:14});
     r.v.forEach((v,j)=>{const rad=Math.max(3,rmax*Math.sqrt(v/mx));o+=`<circle class="pop" style="animation-delay:${(i*3+j)*.08}s" cx="${L+cw*(j+.5)}" cy="${y}" r="${rad}" fill="${CL[r.c]}" fill-opacity=".9" stroke="#111" stroke-width="2.5"${tipA(`${r.l.replace('\n',' ')}, ${sp.cols[j]}: ${v.toLocaleString('en-US')} units`)}/>`+T(L+cw*(j+.5),y+(rad>26?5:-rad-5)+(rad>26?0:0),v.toLocaleString('en-US'),{a:'middle',c:'tb',f:rad>26?'#fff':'#111'})})});
@@ -99,7 +100,7 @@ function bubbles(sp){
 
 /* ===== unit squares ===== */
 function squares(sp){
-  const cols=sp.cols||10,cell=sp.cell||16,n=sp.groups.length,gap=44;const gw=cols*cell;let x0=(W-(n*gw+(n-1)*gap))/2,o='',maxH=0;
+  const cols=sp.cols||10,cell=Math.round((sp.cell||16)*(MOB&&sp.groups.length>1?.72:MOB?.9:1)),n=sp.groups.length,gap=MOB?30:44;const gw=cols*cell;let x0=(W-(n*gw+(n-1)*gap))/2,o='',maxH=0;
   sp.groups.forEach((g,gi)=>{const gx=x0+gi*(gw+gap);o+=T(gx,14,g.l,{c:'tb'});let idx=0;const rows=Math.ceil(g.total/cols);maxH=Math.max(maxH,rows*cell);
     g.parts.forEach(p=>{for(let k=0;k<p.n;k++){const c=idx%cols,r=Math.floor(idx/cols);o+=`<rect class="pop" style="animation-delay:${idx*.006}s" x="${gx+c*cell}" y="${26+r*cell}" width="${cell-3}" height="${cell-3}" fill="${CL[p.c]}" stroke="#111" stroke-width="1.5"/>`;idx++}});
     for(;idx<g.total;idx++){const c=idx%cols,r=Math.floor(idx/cols);o+=`<rect x="${gx+c*cell}" y="${26+r*cell}" width="${cell-3}" height="${cell-3}" fill="#f0ebdd" stroke="#cfc9b9" stroke-width="1"/>`}
@@ -108,10 +109,10 @@ function squares(sp){
 
 /* ===== dot field ===== */
 function dotfield(sp){
-  const cols=sp.cols,n=sp.n,cell=(W-40)/cols,rows=Math.ceil(n/cols),H=rows*cell+60;let o='';
+  const cols=sp.cols,n=sp.n,cell=(W-40)/cols,rows=Math.ceil(n/cols),H=rows*cell+80;let o='';
   for(let k=0;k<n;k++){const c=k%cols,r=Math.floor(k/cols);o+=`<circle cx="${20+c*cell+cell/2}" cy="${14+r*cell+cell/2}" r="${cell*.34}" fill="${sp.hl.includes(k)?CL.orange:'#cfc9b9'}"/>`}
   sp.hl.forEach(k=>{const c=k%cols,r=Math.floor(k/cols),x=20+c*cell+cell/2,y=14+r*cell+cell/2;o+=`<circle class="pop" cx="${x}" cy="${y}" r="${cell*.9}" fill="${CL.orange}" stroke="#111" stroke-width="3"/><line x1="${x}" y1="${y+cell}" x2="${x+40}" y2="${y+cell+30}" stroke="#111" stroke-width="2"/>`+T(x+44,y+cell+36,sp.hlabel,{c:'tb',lh:13})});
-  o+=T(20,H-16,sp.cap,{c:'tm'});return svg(H,o)}
+  o+=T(20,H-24,sp.cap,{c:'tm',lh:13});return svg(H+10,o)}
 
 /* ===== connected scatter ===== */
 function conn(sp){

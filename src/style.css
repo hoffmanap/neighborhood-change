@@ -79,7 +79,7 @@ section.stop{scroll-margin-top:var(--nh)}
 .lifebox{padding:14px 16px 16px}
 .lifebox .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .street{width:100%;display:block;overflow:visible}
-.street text{font-family:'IBM Plex Mono',monospace}
+.street .pop{transform-box:fill-box;transform-origin:center bottom}.street text{font-family:'IBM Plex Mono',monospace}
 .meters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 .mgrp{border:2.5px solid var(--ink);padding:9px 11px 6px}
 .mgrp h4{margin:0 0 6px;font:700 11px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.05em}
