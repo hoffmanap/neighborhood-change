@@ -15,3 +15,8 @@ Draft. Zoning-line and meter-record estimates are extrapolations; see "What we c
 - `el_paso_1970_survey_areas_then_now.csv`: the same four areas matched to 2010 census tracts (by eye from the report's Figure 2), with census change from 1970 to 2015-19, 2020s code-violation and crowding measures, and 2026 parcel land use and zoning.
 
 Tract sets: A = 17, 18, 19, 20, 21; B = 28, 29, 30, 32; C = 36.01, 36.02; D = 39.01, 39.02, 39.03. The match is approximate and was checked against the survey's household counts and renter shares.
+
+## 1970 block data
+
+- `el_paso_1970_blocks.csv`: 3,612 El Paso County blocks from the 1970 census block statistics (NHGIS dataset 1970_Cnt3): units, tenure, vacancy, structure type, units at address, persons per room, toilet and plumbing facilities, value and rent bins, race by sex. A value of -1 or blank means the cell was not published. Column names are explained in `el_paso_1970_blocks_codebook.txt`.
+- NHGIS has no 1970 block boundaries for El Paso (its 1970 release covers 38 metros, not El Paso), so these blocks can be summarized by tract but not yet mapped.

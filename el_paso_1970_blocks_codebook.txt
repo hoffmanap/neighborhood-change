@@ -1,0 +1,294 @@
+--------------------------------------------------------------------------------
+Codebook for NHGIS data file 'nhgis0047_ds96_1970_block'
+--------------------------------------------------------------------------------
+ 
+Contents
+    - Data Summary
+    - Data Dictionary
+    - Citation and Use
+ 
+Additional documentation on NHGIS data sources is available at: 
+    https://www.nhgis.org/documentation/tabular-data 
+ 
+--------------------------------------------------------------------------------
+Data Summary
+--------------------------------------------------------------------------------
+ 
+Year:             1970
+Geographic level: Block (by State--County--Census Tract)
+Extent:           Texas
+Dataset:          1970 Census: Count 3 - 100% Data [Blocks & Tracts: Restricted to Areas with Block Statistics]
+   NHGIS code:    1970_Cnt3
+   NHGIS ID:      ds96
+ 
+Tables:
+ 
+1. Race by Sex
+   Universe:    Non-White Persons
+   Source code: NT5B
+   NHGIS code:  CM6
+ 
+2. All Housing Units
+   Universe:    Housing Units
+   Source code: NT10
+   NHGIS code:  CK0
+ 
+3. Occupancy/Vacancy Status of Occupied and Vacant Units
+   Universe:    Year-Round Housing Units
+   Source code: NT11
+   NHGIS code:  CK1
+ 
+4. Tenure in Occupied Units
+   Universe:    Occupied Units
+   Source code: NT12A
+   NHGIS code:  CK2
+ 
+5. Type of Structure in Occupied and Vacant Units
+   Universe:    Year-Round Housing Units
+   Source code: NT13
+   NHGIS code:  CK5
+ 
+6. Number of Persons in Unit
+   Universe:    Occupied Units
+   Source code: NT15A
+   NHGIS code:  CLC
+ 
+7. Number of Persons per Room in Occupied Units
+   Universe:    Occupied Units
+   Source code: NT16A
+   NHGIS code:  CLH
+ 
+8. Tenure by Number of Persons per Room in Occupied Units
+   Universe:    Occupied Units
+   Source code: NT16B
+   NHGIS code:  CLI
+ 
+9. Number of Units at Address in Multi-Unit Structures
+   Universe:    Year-Round Housing Units in Multi-Unit Structures
+   Source code: NT17
+   NHGIS code:  CLL
+ 
+10. Toilet Facilities in Occupied and Vacant Housing Units
+    Universe:    Year-Round Housing Units
+    Source code: NT18
+    NHGIS code:  CLM
+ 
+11. Value of Occupied Units
+    Universe:    Owner-Occupied Units for Which Value is Tabulated
+    Source code: NT22A
+    NHGIS code:  CLT
+ 
+12. Monthly Contract Rent for Occupied Units
+    Universe:    Renter-Occupied Units for Which Rent is Tabulated
+    Source code: NT23A
+    NHGIS code:  CLX
+ 
+13. Occupied Units with Roomers, Boarders or Lodgers
+    Universe:    Occupied Units with Roomers, Boarders or Lodgers
+    Source code: NT28
+    NHGIS code:  CL5
+ 
+14. Plumbing Facilities for Occupied and Vacant Units
+    Universe:    Year-Round Housing Units
+    Source code: NT29A
+    NHGIS code:  CL6
+ 
+15. Persons in Occupied Units with 1.01 or More Persons per Room
+    Universe:    Persons in Occupied Units with 1.01 or More Persons per Room
+    Source code: NT34A
+    NHGIS code:  CMR
+ 
+--------------------------------------------------------------------------------
+Data Dictionary
+--------------------------------------------------------------------------------
+ 
+Context Fields 
+    GISJOIN:     GIS Join Match Code
+    YEAR:        Data File Year
+    STATE:       State Name
+    STATEA:      State Code
+    COUNTY:      County Name
+    COUNTYA:     County Code
+    TRACTA:      Census Tract Code
+    BLOCKA:      Block Code
+    AREANAME:    Area Name
+    CBD:         Central Business District
+ 
+Table 1:     Race by Sex
+Universe:    Non-White Persons
+Source code: NT5B
+NHGIS code:  CM6
+    CM6001:      Negro >> Male
+    CM6002:      Negro >> Female
+    CM6003:      Other >> Male
+    CM6004:      Other >> Female
+ 
+Table 2:     All Housing Units
+Universe:    Housing Units
+Source code: NT10
+NHGIS code:  CK0
+    CK0001:      Total
+ 
+Table 3:     Occupancy/Vacancy Status of Occupied and Vacant Units
+Universe:    Year-Round Housing Units
+Source code: NT11
+NHGIS code:  CK1
+    CK1001:      Occupied
+    CK1002:      Vacant year-round: For rent
+    CK1003:      Vacant year-round: For sale only
+    CK1004:      Vacant year-round: Other vacant (includes rented or sold, not occupied; occasional use; and other vacant)
+ 
+Table 4:     Tenure in Occupied Units
+Universe:    Occupied Units
+Source code: NT12A
+NHGIS code:  CK2
+    CK2001:      Owner occupied
+    CK2002:      Renter occupied
+ 
+Table 5:     Type of Structure in Occupied and Vacant Units
+Universe:    Year-Round Housing Units
+Source code: NT13
+NHGIS code:  CK5
+    CK5001:      In 1-unit structure
+    CK5002:      In 2-or-more-unit structure
+    CK5003:      Mobile homes or trailers
+ 
+Table 6:     Number of Persons in Unit
+Universe:    Occupied Units
+Source code: NT15A
+NHGIS code:  CLC
+    CLC001:      1 person in unit
+    CLC002:      2 persons in unit
+    CLC003:      3 persons in unit
+    CLC004:      4 persons in unit
+    CLC005:      5 persons in unit
+    CLC006:      6 or more persons
+ 
+Table 7:     Number of Persons per Room in Occupied Units
+Universe:    Occupied Units
+Source code: NT16A
+NHGIS code:  CLH
+    CLH001:      1.00 or less persons per room
+    CLH002:      1.01-1.50
+    CLH003:      1.51 or more
+ 
+Table 8:     Tenure by Number of Persons per Room in Occupied Units
+Universe:    Occupied Units
+Source code: NT16B
+NHGIS code:  CLI
+    CLI001:      Owner occupied >> 1.00 or less persons per room
+    CLI002:      Owner occupied >> 1.01-1.50
+    CLI003:      Owner occupied >> 1.51 or more
+    CLI004:      Renter occupied >> 1.00 or less persons per room
+    CLI005:      Renter occupied >> 1.01-1.50
+    CLI006:      Renter occupied >> 1.51 or more
+ 
+Table 9:     Number of Units at Address in Multi-Unit Structures
+Universe:    Year-Round Housing Units in Multi-Unit Structures
+Source code: NT17
+NHGIS code:  CLL
+    CLL001:      2-4 units
+    CLL002:      5-9 units
+    CLL003:      10 or more units
+ 
+Table 10:    Toilet Facilities in Occupied and Vacant Housing Units
+Universe:    Year-Round Housing Units
+Source code: NT18
+NHGIS code:  CLM
+    CLM001:      Flush toilet for this household only
+    CLM002:      Flush toilet but also used by another household
+    CLM003:      No flush toilet
+ 
+Table 11:    Value of Occupied Units
+Universe:    Owner-Occupied Units for Which Value is Tabulated
+Source code: NT22A
+NHGIS code:  CLT
+    CLT001:      Less than $5000
+    CLT002:      $5000-$9999
+    CLT003:      $10000-$14999
+    CLT004:      $15000-$19999
+    CLT005:      $20000-$24999
+    CLT006:      $25000-$34999
+    CLT007:      $35000-$49999
+    CLT008:      $50000 or more
+ 
+Table 12:    Monthly Contract Rent for Occupied Units
+Universe:    Renter-Occupied Units for Which Rent is Tabulated
+Source code: NT23A
+NHGIS code:  CLX
+    CLX001:      With cash rent: Less than $40
+    CLX002:      With cash rent: $40-$59
+    CLX003:      With cash rent: $60-$79
+    CLX004:      With cash rent: $80-$99
+    CLX005:      With cash rent: $100-$119
+    CLX006:      With cash rent: $120-$149
+    CLX007:      With cash rent: $150-$199
+    CLX008:      With cash rent: $200 or more
+    CLX009:      Without payment of cash rent
+ 
+Table 13:    Occupied Units with Roomers, Boarders or Lodgers
+Universe:    Occupied Units with Roomers, Boarders or Lodgers
+Source code: NT28
+NHGIS code:  CL5
+    CL5001:      Total
+ 
+Table 14:    Plumbing Facilities for Occupied and Vacant Units
+Universe:    Year-Round Housing Units
+Source code: NT29A
+NHGIS code:  CL6
+    CL6001:      With all plumbing facilities
+    CL6002:      Lacking one or more plumbing facilities
+ 
+Table 15:    Persons in Occupied Units with 1.01 or More Persons per Room
+Universe:    Persons in Occupied Units with 1.01 or More Persons per Room
+Source code: NT34A
+NHGIS code:  CMR
+    CMR001:      Total
+ 
+--------------------------------------------------------------------------------
+Citation and Use of NHGIS Data
+--------------------------------------------------------------------------------
+ 
+All persons are granted a limited license to use this documentation and the
+accompanying data, subject to the following conditions:
+
+* REDISTRIBUTION: You will not redistribute the data without permission.
+
+  You may publish a subset of the data to meet journal requirements for accessing 
+  data related to a particular publication. Contact us for permission for any other 
+  redistribution; we will consider requests for free and commercial redistribution.
+
+* CITATION: You will cite NHGIS appropriately.
+
+    * Publications and research reports employing NHGIS data (either tabular or GIS) 
+      should include the following citation:
+
+        Jonathan Schroeder, David Van Riper, Steven Manson, Grace Cooper, Zachary Krause, Tracy Kugler, Tsu Zhu, and Steven Ruggles. 
+        IPUMS National Historical Geographic Information System: Version 21.0 
+        [dataset]. Minneapolis, MN: IPUMS. 2026. 
+        http://doi.org/10.18128/D050.V21.0
+
+    * For policy briefs, online resources, or articles in the popular press, we 
+      recommend that you cite the use of NHGIS data as follows:
+
+        IPUMS NHGIS, University of Minnesota, www.nhgis.org.
+
+These terms of use are a legally binding agreement. You can use the data only in 
+accordance with these terms, and any other use is a violation of the agreement. 
+Violations may result in revocation of the agreement and prohibition from using other 
+IPUMS data. If IPUMS or our partners are harmed from your violation, you are 
+responsible for all damages, including reasonable attorney's fees and expenses.
+        
+In addition, we request that users send us a copy of any publications, research
+reports, or educational material making use of the data or documentation.
+
+Send electronic material to: nhgis@umn.edu
+
+Printed matter should be sent to:
+
+    IPUMS NHGIS
+    Institute for Social Research and Data Innovation
+    University of Minnesota
+    50 Willey Hall
+    225 19th Ave S
+    Minneapolis, MN 55455
