@@ -1,134 +1,174 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The life of a neighborhood: a tour of six places</title>
-<style>
-:root{--bg:#f6f1e8;--card:#fffdf8;--ink:#1c2430;--mute:#5d6673;--line:#ddd5c6;--soft:#ece5d6;--teal:#12857a;--orange:#d9552b;--blue:#2c6bb3;--gold:#c8921a;--gray:#b9b2a3;--rh:128px}
-@media(prefers-color-scheme:dark){:root{--bg:#14181f;--card:#1b212b;--ink:#eee9df;--mute:#a3abb7;--line:#303846;--soft:#242c38;--teal:#2bb3a3;--orange:#f2744a;--blue:#5a9be0;--gold:#e1b043;--gray:#4a5262}}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The life of a neighborhood, and what the rules do to it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#f7f4ec;--paper2:#efe9d9;--ink:#111;--soft:#5c584f;--hair:#d9d4c4;--mint:#bfe8d8;--gold:#fce083;--salmon:#f5b4a6;--lav:#d8c7f0;--sky:#dde3ff;--blue:#4361ee;--orange:#f0653a;--green:#0e8f5e;--yellow:#f2b705;--gray:#8a857a;--nh:60px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;margin:0}
-a{color:var(--blue)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.hero{padding:44px 0 26px}
-.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:700}
-.hero h1{font-size:clamp(34px,6vw,60px);margin:10px 0 14px}
-.hero p.lede{font-size:clamp(18px,2.4vw,22px);color:var(--mute);max-width:760px;margin:0 0 18px}
-.btn{display:inline-block;border:0;border-radius:999px;background:var(--ink);color:var(--bg);padding:11px 20px;font:600 15px system-ui;cursor:pointer;text-decoration:none}
-.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.pill{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px system-ui;cursor:pointer}
-.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
-.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 0}
-.glance div{padding:14px 16px}.glance b{display:block;font-family:Georgia,serif;font-size:26px}
-.sec{padding:54px 0 10px}
-.sec h2{font-size:clamp(26px,4vw,38px);margin:6px 0 10px}
-.sec .intro{color:var(--mute);max-width:720px;font-size:18px}
-.life{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:18px}
-.life .scene{padding:14px}
-.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
-.stages button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 4px;font:600 12px system-ui;cursor:pointer;line-height:1.25}
-.stages button b{display:block;font-size:17px;font-family:Georgia,serif}
-.stages button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.meter{margin:10px 0}.meter span{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
-.meter i{display:block;height:12px;border-radius:7px;background:var(--soft);overflow:hidden}.meter i u{display:block;height:100%;border-radius:7px;transition:width .7s cubic-bezier(.2,.8,.2,1);text-decoration:none}
-.note{font-size:13px;color:var(--mute)}
-.route{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);height:var(--rh)}
-.route .rin{display:flex;height:100%;gap:14px;align-items:center;max-width:1080px;margin:0 auto;padding:0 18px}.rmap{height:100%;aspect-ratio:640/250;flex:none;padding:4px 0}.rmap svg{height:100%;width:100%;display:block}.rchips{display:flex;gap:6px;overflow-x:auto;flex:1;padding:4px 0;scrollbar-width:none}.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 12.5px system-ui;cursor:pointer;white-space:nowrap}.chip.seen{border-color:var(--ink)}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.stop{padding:50px 0 20px;scroll-margin-top:var(--rh)}
-.stophead{max-width:760px}.stophead .num{font:700 12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
-.stophead h2{font-size:clamp(30px,5vw,48px);margin:4px 0 8px}.stophead p{color:var(--mute);font-size:19px;margin:0}
-.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px;margin-top:22px;align-items:start}
-.steps{order:-1}
-.step{min-height:78vh;display:flex;align-items:center;opacity:.35;transition:opacity .4s}
-.step.on{opacity:1}
-.step>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
-.step h3{font-size:21px;margin-bottom:6px}.step p{margin:6px 0}.step .m{font-size:13.5px;color:var(--mute)}
-.stage{position:sticky;top:calc(var(--rh) + 14px);padding:14px 14px 10px;min-height:420px}
-.stage .ttl{font:700 14px system-ui;margin:2px 4px 2px}.stage .sub{font-size:12.5px;color:var(--mute);margin:0 4px 6px}
-svg.ch{width:100%;height:auto;display:block;overflow:visible}svg text{fill:var(--ink);font:12.5px system-ui}svg .mu{fill:var(--mute)}svg .big{font:700 22px Georgia,serif}
-.grow{transform-origin:left center;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes grow{from{transform:scaleX(0)}}
-.rise{transform-origin:center bottom;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{transform:scaleY(0)}}
-.fade{animation:fade .7s both}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
-.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 4px 4px;font-size:12.5px;color:var(--mute)}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.tabs{margin:2px 4px 8px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 4px}.stats div{background:var(--soft);border-radius:14px;padding:14px}.stats b{display:block;font:700 34px/1.05 Georgia,serif}.stats span{font-size:13px;color:var(--mute)}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:5px 9px;border-radius:7px;font-size:12px;display:none;z-index:99;max-width:240px}
-.syn{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.syn .card{padding:16px}
-.take{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.take div{padding:16px}.take svg{width:44px;height:44px}.take b{display:block;margin:6px 0 4px;font-family:Georgia,serif;font-size:18px}.take p{font-size:14.5px;color:var(--mute);margin:0}
-details{margin:8px 0}summary{cursor:pointer;font-weight:600}ul.lim li{margin:6px 0}
-iframe{width:100%;height:78vh;min-height:520px;border:1px solid var(--line);border-radius:14px;background:#fff}
-footer{padding:30px 0 70px;color:var(--mute);font-size:14px}
-@media(max-width:820px){:root{--rh:92px}.route .rin{padding:0 10px;gap:8px}.glance,.take{grid-template-columns:1fr 1fr}.life,.syn{grid-template-columns:1fr}
-.scrolly{grid-template-columns:1fr;gap:0}.steps{order:0}.stage{top:calc(var(--rh) + 4px);z-index:5;min-height:0;margin:0 -6px}
-.step{min-height:72vh;align-items:flex-end;padding-bottom:6vh}.stats b{font-size:28px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
-</style></head><body>
-<header class="hero"><div class="wrap">
-<div class="eyebrow">A field guide to neighborhood change</div>
-<h1>The life of a neighborhood, and what the rules do to it</h1>
-<p class="lede">Older neighborhoods tend to follow a path: incomes slip, homes become rentals, and apartments follow. Sometimes zoning stops that last step. No single place can show the whole story, so we visit six, each with the best evidence for one part of it.</p>
-<div class="row"><a class="btn" href="#life">Start the tour ↓</a><a class="btn alt" href="#adds-up">Skip to what it adds up to</a></div>
-<div class="glance">
-<div class="card"><b>96%</b>of 45 El Paso tracts that began as owner-occupied single-family areas lost income relative to the county. Renting rose in 73%, multifamily share in 84%.</div>
-<div class="card"><b>9 vs 2</b>Homes with 3+ units per 100 older houses, on the apartment-zoned versus the house-zoned side of the same zoning line.</div>
-<div class="card"><b>8% → 63%</b>Seattle's share of new units from multi-unit permits in house zones, after backyard-cottage rules changed in 2019.</div>
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}button{font-family:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{font-family:'Archivo Black','Arial Black',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08;margin:0}
+.hl{background:var(--gold);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl.m{background:var(--mint)}.hl.s{background:var(--salmon)}.hl.l{background:var(--lav)}
+.eyebrow{font:600 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.sticker{display:inline-block;font:700 11px 'IBM Plex Sans';text-transform:uppercase;letter-spacing:.04em;background:var(--gold);border:2px solid var(--ink);border-radius:50px;padding:3px 12px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.pills{display:inline-flex;border:2.5px solid var(--ink);border-radius:50px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 var(--ink);max-width:100%}
+.pills button{font:700 12px 'IBM Plex Sans';text-transform:uppercase;letter-spacing:.02em;border:0;background:transparent;color:var(--ink);padding:8px 15px;cursor:pointer;white-space:nowrap}
+.pills button+button{border-left:2px solid var(--ink)}
+.pills button.on{background:var(--blue);color:#fff}
+.pills button:hover:not(.on){background:var(--paper2)}
+.btn{display:inline-block;font:700 13px 'IBM Plex Sans';text-transform:uppercase;letter-spacing:.03em;text-decoration:none;color:var(--ink);background:var(--gold);border:3px solid var(--ink);padding:10px 18px;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.btn.w{background:#fff}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:3px solid var(--ink)}
+.nav .in{display:flex;gap:10px;align-items:center;height:calc(var(--nh) - 3px);max-width:1180px;margin:0 auto;padding:0 22px;overflow-x:auto;scrollbar-width:none}
+.nav .logo{font:400 14px 'Archivo Black';text-transform:uppercase;white-space:nowrap;margin-right:6px}
+.nav a.chip{flex:none;font:700 11.5px 'IBM Plex Mono';text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);background:#fff;padding:5px 11px;border-radius:50px;white-space:nowrap}
+.nav a.chip.on{background:var(--ink);color:var(--paper)}.nav a.chip.seen{background:var(--mint)}
+/* hero */
+.hero{padding:44px 0 36px;border-bottom:3px solid var(--ink)}
+.hero h1{font-size:clamp(2.2rem,6.2vw,4.4rem);max-width:15ch}
+.hero .lede{font:400 1.2rem/1.5 'Fraunces',Georgia,serif;max-width:60ch;margin:20px 0 0}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.mapcard{padding:12px 12px 6px}
+.mapcard svg{width:100%;display:block}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.sb{border:3px solid var(--ink);padding:16px 18px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.sb b{font:400 2.2rem/1 'Archivo Black';display:block}
+.sb span{font:500 12px/1.4 'IBM Plex Mono';text-transform:uppercase;display:block;margin-top:8px}
+.sb.m{background:var(--mint)}.sb.g{background:var(--gold)}.sb.s{background:var(--salmon)}.sb.l{background:var(--lav)}.sb.k{background:var(--sky)}
+section.sec{padding:54px 0;border-bottom:3px solid var(--ink)}
+.sec h2{font-size:clamp(1.6rem,3.6vw,2.6rem);margin:8px 0 12px}
+.dek{font:400 1.08rem/1.55 'Fraunces',Georgia,serif;color:var(--soft);max-width:66ch;margin:0 0 22px}
+/* scrolly */
+.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;align-items:start}
+.steps{padding-bottom:20vh}
+.step{min-height:72vh;display:flex;align-items:center;padding:10px 0}
+.step .card{padding:18px 20px;opacity:.38;transition:opacity .25s,transform .25s,background .25s;box-shadow:4px 4px 0 var(--ink)}
+.step.on .card{opacity:1;background:var(--gold);transform:translateX(4px)}
+.step h3{font-size:1.15rem;margin-bottom:8px}.step p{margin:0 0 8px}.step p:last-child{margin:0}
+.step .m{font:400 13px/1.5 'IBM Plex Sans';color:var(--soft)}.step.on .m{color:#3b372f}
+.step .no{font:700 11px 'IBM Plex Mono';display:block;margin-bottom:6px}
+.stage{position:sticky;top:calc(var(--nh) + 16px);padding:16px 16px 14px;min-height:430px;background:#fff}
+.stage .ttl{font:700 15px 'IBM Plex Sans'}.stage .sub{font:400 12.5px 'IBM Plex Sans';color:var(--soft);margin:2px 0 8px}
+.stage .tabs{margin:8px 0 6px}
+.ch{width:100%;height:auto;display:block;overflow:visible}
+.ch text{font-family:'IBM Plex Mono',monospace;fill:var(--ink)}
+.ch .tl{font-size:11px}.ch .tm{font-size:10.5px;fill:var(--soft)}.ch .tb{font-size:12px;font-weight:700}.ch .tx{font-size:12.5px;font-family:'IBM Plex Sans',sans-serif;font-weight:600}
+.ch .big{font-family:'Archivo Black',sans-serif;font-size:34px}
+.ch .gr{stroke:var(--hair);stroke-width:1}.ch .ax{stroke:var(--ink);stroke-width:2}
+.ch .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.4,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pop{animation:pop .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s ease both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fadein{animation:fadein .5s ease both}@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ch .pop,.ch .rise{transform-box:fill-box;transform-origin:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 11.5px 'IBM Plex Mono';margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:5px;vertical-align:-2px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:10px}
+.statgrid .sb{box-shadow:4px 4px 0 var(--ink);padding:14px 14px}.statgrid .sb b{font-size:1.7rem}
+.note{font:400 12.5px/1.5 'IBM Plex Sans';color:var(--soft);margin:8px 0 0}
+/* stop header */
+.stopbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:22px}
+.stopbar .num{font:400 clamp(3.4rem,8vw,6rem)/.8 'Archivo Black';-webkit-text-stroke:3px var(--ink);color:transparent}
+.stopbar h2{margin:6px 0 4px}
+.stopbar .q{font:400 1.05rem/1.4 'Fraunces',serif;max-width:60ch;margin:0}
+section.stop{scroll-margin-top:var(--nh)}
+.stop .band{height:14px;border:3px solid var(--ink);margin-bottom:34px}
+/* life */
+.lifebox{padding:14px 16px 16px}
+.lifebox .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.street{width:100%;display:block;overflow:visible}
+.street text{font-family:'IBM Plex Mono',monospace}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.mgrp{border:2.5px solid var(--ink);padding:9px 11px 6px}
+.mgrp h4{margin:0 0 6px;font:700 11px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.05em}
+.mt{margin:0 0 7px}.mt div{display:flex;justify-content:space-between;font:500 11.5px 'IBM Plex Mono'}.mt b{font:700 13px 'IBM Plex Mono'}
+.mt i{display:block;height:11px;border:2px solid var(--ink);background:var(--paper);margin-top:2px}.mt u{display:block;height:100%;transition:width .7s cubic-bezier(.3,1,.4,1)}
+.tip{position:fixed;z-index:99;pointer-events:none;background:var(--ink);color:var(--paper);font:500 12px/1.4 'IBM Plex Mono';padding:6px 9px;max-width:240px;opacity:0;transition:opacity .1s}
+.take{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.take .card{padding:16px}.take svg{width:54px;height:54px;display:block;margin-bottom:8px}.take b{font:400 1.02rem 'Archivo Black';text-transform:uppercase;display:block;margin-bottom:6px}.take p{font-size:14px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
+.two .card{padding:16px 18px}
+.lim{margin:10px 0 0;padding-left:20px}.lim li{margin:7px 0}
+details{border:3px solid var(--ink);background:#fff;padding:10px 16px;margin-top:22px}summary{font:700 13px 'IBM Plex Mono';text-transform:uppercase;cursor:pointer}
+footer{padding:30px 0 60px;font:400 13px 'IBM Plex Mono';color:var(--soft)}
+.mapframe{width:100%;height:560px;border:3px solid var(--ink);display:block;margin-top:12px;background:#fff}
+@media(max-width:900px){
+ :root{--nh:56px}
+ .hero .grid,.scrolly,.two{grid-template-columns:1fr}.stats3{grid-template-columns:1fr}.take{grid-template-columns:1fr 1fr}
+ .stage{top:calc(var(--nh) + 6px);z-index:5;min-height:0;padding:12px 10px 10px;box-shadow:4px 4px 0 var(--ink)}
+ .steps{order:2}.step{min-height:58vh;align-items:flex-end}
+ .lifebox .legend,.lifebox .note{display:none}.lifebox .top{margin-bottom:2px}.meters{grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.mgrp{padding:5px 8px 2px}.mgrp h4{margin-bottom:3px;font-size:10px}.mt{margin:0 0 4px}.mt div{font-size:10.5px}.mt b{font-size:11.5px}.mt i{height:8px}.pills button{padding:7px 10px;font-size:11px}
+}
+#moneyChart{max-width:780px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ch .draw{stroke-dashoffset:0}}
+</style></head><body><nav class="nav" id="nav"><div class="in"><span class="logo">Neighborhood life cycles</span><a class="chip" href="#life" data-k="life">The story</a><a class="chip" href="#elpaso" data-k="elpaso">1 El Paso</a><a class="chip" href="#austin" data-k="austin">2 Austin</a><a class="chip" href="#otr" data-k="otr">3 Cincinnati</a><a class="chip" href="#phl" data-k="phl">4 Philadelphia</a><a class="chip" href="#mpls" data-k="mpls">5 Minneapolis</a><a class="chip" href="#sea" data-k="sea">6 Seattle</a><a class="chip" href="#money" data-k="money">Prices</a><a class="chip" href="#adds-up" data-k="adds-up">Takeaways</a></div></nav>
+
+<header class="hero"><div class="wrap"><div class="grid"><div>
+<span class="sticker">A field guide</span>
+<h1 style="margin-top:14px">The life of a <span class="hl">neighborhood</span> and what the rules do to it</h1>
+<p class="lede">Older neighborhoods tend to follow a path. Incomes slip, homes turn into rentals, and apartments follow, unless zoning says no. No single city shows the whole story, so we fly to six, each with the best evidence for one part of it.</p>
+<p style="margin-top:22px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#life">Start with one street ↓</a><a class="btn w" href="#adds-up">Skip to the takeaways</a></p></div>
+<div class="card mapcard"><svg id="heromap" viewBox="0 0 640 300" role="img" aria-label="Flight path across six US cities"></svg><div class="eyebrow" style="padding:2px 6px 8px">Flight plan · tap a stop</div></div></div>
+<div class="stats3">
+<div class="sb m"><b>43 of 45</b><span>El Paso tracts that began as mostly owner-occupied houses lost income relative to the county</span></div>
+<div class="sb g"><b>9 vs 2</b><span>older houses per 100 holding 3+ units, on either side of the same El Paso zoning line</span></div>
+<div class="sb s"><b>8% → 63%</b><span>Seattle: share of new homes in house zones coming from multi-unit permits after the 2019 reform</span></div>
 </div></div></header>
 
 <section class="sec" id="life"><div class="wrap">
-<div class="eyebrow">The theory</div><h2>One street, five steps</h2>
-<p class="intro">Urban researchers have described this path since the 1930s. Press each step, then flip the switch to see what changes when zoning allows or blocks the last step. The picture is an illustration, not data.</p>
-<div class="life"><div class="card scene">
-<div class="stages" id="stages"></div>
-<svg class="ch" id="street" viewBox="0 0 600 215" role="img" aria-label="A street of ten lots changing across five stages"></svg>
-<div class="row" style="margin:6px 4px 2px"><span class="note">At step 4 and 5, zoning…</span><button class="pill on" data-z="allow">allows more homes</button><button class="pill" data-z="block">blocks more homes</button></div>
-<div class="legend" style="margin-top:8px"><span><i style="background:var(--teal)"></i>Owner-occupied</span><span><i style="background:var(--orange)"></i>Rental</span><span><i style="background:var(--blue)"></i>Apartments</span><span><i style="background:var(--gray)"></i>Worn (a hypothesis)</span><span>● one household</span></div>
-</div>
-<div class="card" style="padding:16px 18px"><h3 id="lifeT" style="font-size:22px"></h3><p id="lifeP" style="margin:8px 0"></p>
-<div class="meter"><span>Income vs. county <b id="mi"></b></span><i><u id="bi" style="background:var(--blue)"></u></i></div>
-<div class="meter"><span>Share who rent <b id="mr"></b></span><i><u id="br" style="background:var(--orange)"></u></i></div>
-<div class="meter"><span>Share in multifamily <b id="mm"></b></span><i><u id="bm" style="background:var(--teal)"></u></i></div>
-<p class="note" style="margin-top:12px">Why these three? Income moves first because older homes pass to lower-income buyers and renters. Renting follows as owners sell to landlords. Multifamily housing rises only if the rules let houses be divided or apartments be built.</p>
-</div></div></div></section>
+<div class="eyebrow">The story, in one street</div>
+<h2>Who lives here <span class="hl l">changes first.</span> The buildings change later, if they're allowed to.</h2>
+<p class="dek">Researchers have described this path since the 1930s. Scroll through five steps on one imaginary block, and watch both the people and the buildings. Then flip the switch: what if the rules block change?</p>
+<div class="scrolly"><div class="steps" id="lifesteps"></div>
+<div class="card stage lifebox"><div class="top"><span class="ttl" id="lifettl"></span>
+<div class="pills" id="zsw"><button class="on" data-z="allow">Rules allow change</button><button data-z="block">Rules block change</button></div></div>
+<svg class="street" id="street" viewBox="0 0 960 330" role="img" aria-label="Eight lots on a street changing over five stages"></svg>
+<div class="legend"><span><i style="background:var(--mint)"></i>Owner lives here</span><span><i style="background:var(--lav)"></i>Rented</span><span><i style="background:var(--sky)"></i>Apartments</span><span><i style="background:var(--gold)"></i>Shop</span><span>● = one person</span></div>
+<div class="meters"><div class="mgrp"><h4>Who lives here</h4><div id="m_occ"></div></div><div class="mgrp"><h4>What's built</h4><div id="m_house"></div></div></div>
+<p class="note">Illustration: the numbers are invented to show the logic. The rest of the page tests it with real data.</p></div></div>
+</div></section>
 
-<nav class="route" id="route" aria-label="Tour progress"></nav>
-<main id="stops"></main>
+<div id="stops"></div>
 
 <section class="sec" id="across"><div class="wrap">
-<div class="eyebrow">Zooming out</div><h2>The pattern is common. Zoning is the variable.</h2>
-<p class="intro">Using one rule in each county (tracts that were mostly owner-occupied single-family in 1970), we asked what happened where income fell and renting rose. Census data alone cannot separate zoning from demand, but it shows how widespread the path is.</p>
-<div class="syn"><div class="card" style="padding:14px"><div class="ttl" style="font:700 14px system-ui">Where income fell and renting rose, how often did multifamily rise too?</div><div id="across1"></div></div>
-<div class="card" style="padding:14px"><div class="ttl" style="font:700 14px system-ui">How much did households shrink?</div><div class="note" style="margin:2px 0 6px">Fall in persons per household, 1970 to 2015–19, in tracts that changed. If people keep arriving but units are not added, households should shrink less.</div><div id="across2"></div></div></div>
+<div class="eyebrow">Zooming out</div><h2>The path is <span class="hl m">common.</span> Zoning is the variable.</h2>
+<p class="dek">Using one rule in six metro counties (tracts that were mostly owner-occupied houses in 1970), we asked: where income fell and renting rose, did multifamily housing rise too? Census data cannot separate zoning from demand, but it shows how widespread the path is.</p>
+<div class="two"><div class="card"><div class="ttl" style="font:700 15px 'IBM Plex Sans'">Where income fell and renting rose, how often did multifamily rise too?</div><div id="across1"></div></div>
+<div class="card"><div class="ttl" style="font:700 15px 'IBM Plex Sans'">How much did households shrink?</div><div class="note" style="margin:2px 0 4px">Fall in persons per household, 1970 to 2015–19, in tracts that changed. If people keep arriving but homes are not added, households should shrink less.</div><div id="across2"></div></div></div>
 </div></section>
 
 <section class="sec" id="money"><div class="wrap">
-<div class="eyebrow">One last signal</div><h2>Do rents and home values tell the story?</h2>
-<p class="intro">Partly. In both places we could test, rents and home values moved with income, and they marked the turn. They did not forecast whether apartments would follow.</p>
-<div class="card stage" style="position:relative;top:0;margin-top:18px;min-height:0"><div class="tabs row" id="moneyTabs"></div><div class="legend" id="moneyLeg"></div><div id="moneyChart"></div></div>
-<div class="syn">
-<div class="card" style="padding:16px"><b>What the prices add</b><p style="margin:6px 0 0">In El Paso's changed tracts, home values slid from 94% to 70% of the county's and rents from 165% to 88% as income slid. In Over-the-Rhine, rents bottomed in 1990 along with income, and by 2008–12 home values had reached the county level while resident incomes were still about a third of it.</p></div>
-<div class="card" style="padding:16px"><b>What they do not</b><p style="margin:6px 0 0">Across 45 El Paso tracts, a tract's 1970 rent or value level barely related to how much its renting or multifamily share rose later (rank correlations 0.1 to 0.2). Pricier tracts did lose more relative income (−0.5 to −0.6), which may simply be regression to the middle. Over-the-Rhine's home values rest on very few owners per tract.</p></div></div>
+<div class="eyebrow">One last signal</div><h2>Do rents and home values <span class="hl">tell the story?</span></h2>
+<p class="dek">Partly. In both places we could test, rents and home values moved with income and marked the turn. They did not forecast whether apartments would follow.</p>
+<div class="card stage" style="position:relative;top:0;min-height:0;margin-top:14px"><div class="pills" id="moneyTabs"></div><div id="moneyChart" style="margin-top:6px"></div></div>
+<div class="two">
+<div class="card" style="background:var(--mint)"><h3 style="font-size:1.05rem;margin-bottom:6px">What prices add</h3><p style="margin:0">In El Paso's changed tracts, home values slid from 94% to 70% of the county's and rents from 165% to 88% as income slid. In Over-the-Rhine, rents bottomed in 1990 along with income, and by 2008–12 home values had reached the county level while resident incomes were still about a third of it.</p></div>
+<div class="card" style="background:var(--salmon)"><h3 style="font-size:1.05rem;margin-bottom:6px">What they do not</h3><p style="margin:0">Across 45 El Paso tracts, a tract's 1970 rent or value level barely related to how much its renting or multifamily share rose later (rank correlations 0.1 to 0.2). Pricier tracts did lose more relative income (−0.5 to −0.6), which may be regression to the middle. Over-the-Rhine's home values rest on very few owners per tract.</p></div></div>
 </div></section>
 
 <section class="sec" id="adds-up"><div class="wrap">
-<div class="eyebrow">Putting it together</div><h2>What the tour adds up to</h2>
+<div class="eyebrow">Putting it together</div><h2>What the tour <span class="hl l">adds up to</span></h2>
 <div class="take">
-<div class="card"><svg viewBox="0 0 48 48"><path d="M6 40h36M10 40V22l10-8 10 8v18M26 40V26h12v14" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/></svg><b>The path is real</b><p>Falling relative income, then more renting, then more multifamily housing shows up in El Paso, Austin, Houston, Tucson, Albuquerque and Minneapolis.</p></div>
-<div class="card"><svg viewBox="0 0 48 48"><path d="M8 40V14h14v26M26 40V24h14v16M12 20h6M12 26h6M12 32h6M30 30h6M30 36h6" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/></svg><b>Rules shape the last step</b><p>On El Paso's zoning lines, 3+ unit homes are several times as common on the apartment side. Austin's large apartment buildings sit almost entirely on commercial, corridor or multifamily land.</p></div>
-<div class="card"><svg viewBox="0 0 48 48"><path d="M6 36c8 0 6-18 14-18s6 18 14 18M34 36h8M38 32v8" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/></svg><b>When rules move, buildings follow</b><p>Seattle's cottage reform and Minneapolis's end of single-family-only zoning both produced more small multi-unit permits, quickly in one case and modestly in the other.</p></div>
-<div class="card"><svg viewBox="0 0 48 48"><path d="M6 36 18 24l8 8 16-18M34 14h8v8" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Cycles can reverse</b><p>Over-the-Rhine went from crowded rentals to emptiness to reinvestment. Prices and rents confirm a turn but do not predict the building types.</p></div>
+<div class="card" style="background:var(--mint)"><svg viewBox="0 0 48 48"><path d="M6 40h36M10 40V22l10-8 10 8v18M26 40V26h12v14" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg><b>The path is real</b><p>Falling relative income, then more renting, then more multifamily housing shows up across El Paso, Austin, Houston, Tucson, Albuquerque and Minneapolis.</p></div>
+<div class="card" style="background:var(--sky)"><svg viewBox="0 0 48 48"><path d="M8 40V14h14v26M26 40V24h14v16M12 20h6M12 26h6M12 32h6M30 30h6M30 36h6" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg><b>Rules shape the last step</b><p>On El Paso's zoning lines, 3+ unit homes are several times as common on the apartment side. Austin's large apartment buildings sit almost entirely on commercial, corridor or multifamily land.</p></div>
+<div class="card" style="background:var(--gold)"><svg viewBox="0 0 48 48"><path d="M6 36c8 0 6-18 14-18s6 18 14 18M34 36h8M38 32v8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg><b>When rules move, buildings follow</b><p>Seattle's cottage reform and Minneapolis's end of single-family-only zoning both produced more small multi-unit permits, quickly in one case and modestly in the other.</p></div>
+<div class="card" style="background:var(--salmon)"><svg viewBox="0 0 48 48"><path d="M6 36 18 24l8 8 16-18M34 14h8v8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Cycles can reverse</b><p>Over-the-Rhine went from crowded rentals to emptiness to reinvestment. Prices and rents confirm a turn but do not predict the building types.</p></div>
 </div>
-<h2 style="font-size:26px;margin-top:34px">What we cannot say</h2>
+<h2 style="font-size:1.5rem;margin-top:44px">What we <span class="hl s">cannot say</span></h2>
 <ul class="lim"><li>The census counts duplexes with apartments and cannot separate zoning from demand. The zoning-line and permit work is what points to zoning.</li>
 <li>El Paso's electric-meter records show units, not when they were added or whether they are legal. Some apartment zoning may have been drawn around buildings that were already divided, which would overstate the gap.</li>
 <li>The estimate of 380 to 500 El Paso houses is an extrapolation from zoning lines, not a count of blocked projects.</li>
 <li>Austin permits are matched to today's zoning, not zoning at the time. Seattle's file leaves zoning blank for many recent permits. Minneapolis's permit file starts in 2016.</li>
-<li>That blocked change leads to deterioration is a hypothesis. Philadelphia's data show condition tracking neighborhood poverty more than zoning.</li>
-<li>Census years are a decade apart, which hides the order of fast changes. Tract boundaries are fitted to 2010 and old tracts are allocated by area.</li></ul>
-<details><summary>Data and method notes</summary><p class="note">Census: Brown University Longitudinal Tract Database (1970 to 2015–19, 2010 boundaries); IPUMS NHGIS (1960 El Paso tracts). El Paso: EPCAD 2026 parcels and improvement records, El Paso Electric meter classes matched by address (about 77% of residential parcels), City zoning layer with history field, Legistar rezoning records 2020–2026. Zoning-line method follows Kulka, Sood and Chiumenti's Boston study. Austin: City of Austin issued construction permits and zoning by address (about 85% matched). Philadelphia: Office of Property Assessment parcels and zoning. Minneapolis: assessor parcels, permits, planning zoning and active rental licenses (owner details excluded). Seattle: building permits recording units added and zone. Cincinnati: 1950 Sanborn map addresses linked to IPUMS census households, 1900–1940, and Hamilton County tracts 1970 onward. Theory: Hoover and Vernon (1959), Hoyt (1939); critique by Metzger (2000). Seattle ADU reform: Council Bill 119544, adopted July 1, 2019, effective August 8, 2019.</p></details>
+<li>That blocked change leads to deterioration is a hypothesis. In Philadelphia, condition tracks neighborhood poverty more than zoning, and census "substandard housing" measures did not track El Paso code violations.</li>
+<li>Census years are a decade apart, which hides the order of fast changes. Tract boundaries are fitted to 2010 and older tracts are allocated by area.</li></ul>
+<details><summary>Data and method notes</summary><p class="note">Census: Brown University Longitudinal Tract Database (1970 to 2015–19, 2010 boundaries); IPUMS NHGIS (1960 El Paso tracts). El Paso: EPCAD 2026 parcels and improvement records, El Paso Electric meter classes matched by address (about 77% of residential parcels), City zoning layer with history field, Legistar rezoning records 2020–2026. Zoning-line method follows Kulka, Sood and Chiumenti's Boston study. Austin: City of Austin issued construction permits and zoning by address (about 85% matched). Philadelphia: Office of Property Assessment parcels with zoning, category and exterior condition. Minneapolis: permits, assessor parcels, zoning and active rental licenses (owner details excluded). Seattle: issued permits with units added since 2000. Over-the-Rhine: Sanborn map addresses linked to census households, 1900–1940; four census tracts for 1970–2019. Illustrations are schematic. Stage theory: Hoyt (1939); Hoover and Vernon (1959); Metzger (2000) for the critique. Data tables are in this repository.</p></details>
 </div></section>
-<footer><div class="wrap">Data tables and code for every chart are in this repository. An interactive El Paso tract map is embedded in stop 1.</div></footer>
+<footer><div class="wrap">Every number on this page has a data table in the repository. The El Paso tract map is embedded in stop 1.</div></footer>
 <div class="tip" id="tip"></div>
 <script type="text/plain" id="mapdata"><!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Paso Neighborhood Change</title>
@@ -215,185 +255,342 @@ window.onpointerup=window.onpointercancel=()=>last=null;
 $('view').onchange=draw;city();draw();
 <\/script></body></html>
 </script>
-<script>const NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i),tip=$('tip');
-const C={teal:'var(--teal)',orange:'var(--orange)',blue:'var(--blue)',gold:'var(--gold)',gray:'var(--gray)'};
-const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e};
-const h=(t,a,html)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(html!=null)e.innerHTML=html;return e};
-const mk=(w,hh)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${w} ${hh}`);s.setAttribute('class','ch');return s};
-document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-250)+'px';tip.style.top=e.clientY+14+'px';tip.textContent=t.getAttribute('data-tip')}else tip.style.display='none'});
-const fmt=v=>Math.abs(v)>=1000?v.toLocaleString():(Math.round(v*10)/10).toString();
-/* ---------- chart renderers ---------- */
-function lines(l,t){const parts=l.split('\n');parts.forEach((p,i)=>el(t,'tspan',{x:t.getAttribute('x'),dy:i?14:-(parts.length-1)*7},p))}
-function bars(sp){const rows=sp.rows,W=600,L=sp.left||170,R=64,rh=sp.rh||48,H=rows.length*rh+14,vs=rows.map(r=>r.v),lo=Math.min(0,...vs),hi=sp.max||Math.max(...vs),x=v=>L+(W-L-R)*(v-lo)/(hi-lo),z=x(0),s=mk(W,H);
- rows.forEach((r,i)=>{const y=8+i*rh,w=Math.abs(x(r.v)-z),x0=Math.min(x(r.v),z);const t=el(s,'text',{x:L-10,y:y+rh/2-4,'text-anchor':'end'});lines(r.l,t);
-  el(s,'rect',{x:L,y:y+4,width:W-L-R,height:rh-14,rx:7,fill:'var(--soft)',opacity:.55});
-  el(s,'rect',{class:'grow',x:x0,y:y+4,width:Math.max(3,w),height:rh-14,rx:7,fill:C[r.c||'teal'],style:`animation-delay:${i*90}ms;transform-box:fill-box;transform-origin:${r.v<0?'right':'left'} center`,'data-tip':`${r.l.replace('\n',' ')}: ${fmt(r.v)}${sp.unit||''}`});
-  el(s,'text',{class:'fade',x:(r.v<0?x0-6:x0+w+7),y:y+rh/2-1,'text-anchor':r.v<0?'end':'start','dominant-baseline':'middle',style:`font-weight:700;animation-delay:${i*90+500}ms`},(r.v>0&&sp.plus?'+':'')+fmt(r.v)+(sp.unit||''))});
- if(lo<0)el(s,'line',{x1:z,x2:z,y1:2,y2:H-6,stroke:'var(--ink)','stroke-width':1.2});return s}
-function gbars(sp){const cats=sp.cats,ser=sp.series,W=600,L=sp.left||150,R=64,sh=sp.sh||19,gap=18,gh=ser.length*(sh+3),H=cats.length*(gh+gap)+8,vs=ser.flatMap(q=>q.v),lo=Math.min(0,...vs),hi=sp.max||Math.max(...vs),x=v=>L+(W-L-R)*(v-lo)/(hi-lo),z=x(0),s=mk(W,H);
- cats.forEach((c,ci)=>{const y0=6+ci*(gh+gap),t=el(s,'text',{x:L-10,y:y0+gh/2,'text-anchor':'end','dominant-baseline':'middle'});lines(c,t);
-  ser.forEach((q,si)=>{const v=q.v[ci],y=y0+si*(sh+3),w=Math.abs(x(v)-z),x0=Math.min(x(v),z);
-   el(s,'rect',{class:'grow',x:x0,y,width:Math.max(3,w),height:sh,rx:5,fill:C[q.c],style:`animation-delay:${(ci*ser.length+si)*70}ms;transform-box:fill-box;transform-origin:${v<0?'right':'left'} center`,'data-tip':`${c.replace('\n',' ')} · ${q.n}: ${fmt(v)}${sp.unit||''}`});
-   el(s,'text',{class:'fade',x:v<0?x0-5:x0+w+6,y:y+sh/2,'text-anchor':v<0?'end':'start','dominant-baseline':'middle',style:`font-weight:700;font-size:12px;animation-delay:${(ci*ser.length+si)*70+450}ms`},(v>0&&sp.plus?'+':'')+fmt(v)+(sp.unit||''))})});
- if(lo<0)el(s,'line',{x1:z,x2:z,y1:0,y2:H,stroke:'var(--ink)','stroke-width':1.2});return s}
-function line(sp){const W=600,H=sp.h||330,L=44,R=sp.R||126,T=14,B=36,X=sp.x,n=X.length,s=mk(W,H),lo=sp.ymin??0,hi=sp.ymax,xx=i=>L+(W-L-R)*i/(n-1),yy=v=>H-B-(H-B-T)*(v-lo)/(hi-lo);
- for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;el(s,'line',{x1:L,x2:W-R,y1:yy(v),y2:yy(v),stroke:'var(--line)'});el(s,'text',{x:L-7,y:yy(v)+4,'text-anchor':'end',class:'mu'},fmt(v)+(sp.unit||''))}
- X.forEach((q,i)=>el(s,'text',{x:xx(i),y:H-14,'text-anchor':'middle',class:'mu'},q));
- (sp.bands||[]).forEach(b=>{el(s,'rect',{x:xx(b.a),y:T,width:xx(b.b)-xx(b.a),height:H-B-T,fill:b.c?C[b.c]:'var(--soft)',opacity:.16});el(s,'text',{x:(xx(b.a)+xx(b.b))/2,y:T+12,'text-anchor':'middle',class:'mu',style:'font-size:11px;font-weight:600'},b.l)});
- if(sp.ref!=null){el(s,'line',{x1:L,x2:W-R,y1:yy(sp.ref),y2:yy(sp.ref),stroke:'var(--ink)','stroke-dasharray':'4 4',opacity:.55});el(s,'text',{x:W-R+6,y:yy(sp.ref)+4,class:'mu',style:'font-size:11px'},sp.refl||'County')}
- (sp.marks||[]).forEach(m=>{el(s,'line',{x1:xx(m.i),x2:xx(m.i),y1:T,y2:H-B,stroke:'var(--ink)','stroke-dasharray':'3 3'});el(s,'text',{x:xx(m.i)+5,y:T+(m.dy||12),style:'font-size:11px;font-weight:700'},m.l)});
- const ends=[];sp.series.forEach((q,si)=>{const pts=q.v.map((v,i)=>v==null?null:[xx(i),yy(v),v]),ok=pts.filter(Boolean);let d='',pen=false;pts.forEach(p=>{if(!p){pen=false;return}d+=(pen?'L':'M')+p[0]+' '+p[1];pen=true});
-  const path=el(s,'path',{class:'draw',d,fill:'none',stroke:C[q.c],'stroke-width':3.2,'stroke-linecap':'round','stroke-linejoin':'round',style:`--len:1200;animation-delay:${si*160}ms`,'stroke-dasharray':q.dash?'7 6':'1200'});
-  if(q.dash){path.classList.remove('draw');path.removeAttribute('style');path.setAttribute('class','fade')}
-  ok.forEach(p=>el(s,'circle',{class:'fade',cx:p[0],cy:p[1],r:4.6,fill:'var(--card)',stroke:C[q.c],'stroke-width':2.4,style:`animation-delay:${600+si*160}ms`,'data-tip':`${q.n} · ${X[Math.round((p[0]-L)/((W-L-R)/(n-1)))]}: ${fmt(p[2])}${sp.unit||''}`}));
-  const last=ok[ok.length-1];ends.push({y:last[1],n:q.n,c:q.c,v:last[2]})});
- ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
- ends.forEach((e,i)=>{el(s,'rect',{class:'fade',x:W-R+6,y:e.y-5,width:10,height:10,rx:3,fill:C[e.c],style:`animation-delay:${900+i*80}ms`});const t=el(s,'text',{class:'fade',x:W-R+21,y:e.y+4,style:`font-size:11.5px;font-weight:600;animation-delay:${900+i*80}ms`});t.textContent=e.n})
- return s}
-function cols(sp){const W=600,H=320,L=40,R=16,T=26,B=40,n=sp.x.length,s=mk(W,H),bw=(W-L-R)/n,yy=v=>H-B-(H-B-T)*v/sp.ymax;
- for(let k=0;k<=4;k++){const v=sp.ymax*k/4;el(s,'line',{x1:L,x2:W-R,y1:yy(v),y2:yy(v),stroke:'var(--line)'});el(s,'text',{x:L-6,y:yy(v)+4,'text-anchor':'end',class:'mu'},v+(sp.unit||''))}
- sp.x.forEach((q,i)=>{const x0=L+i*bw+bw*.16,w=bw*.68,v=sp.v[i];el(s,'text',{x:L+i*bw+bw/2,y:H-18,'text-anchor':'middle',class:'mu'},q);
-  el(s,'rect',{class:'rise',x:x0,y:yy(v),width:w,height:yy(0)-yy(v),rx:7,fill:C[(sp.cs&&sp.cs[i])||'teal'],style:`animation-delay:${i*110}ms;transform-box:fill-box`,'data-tip':`${q}: ${v}${sp.unit||''}`});
-  el(s,'text',{class:'fade',x:x0+w/2,y:yy(v)-7,'text-anchor':'middle',style:`font-weight:700;animation-delay:${i*110+500}ms`},v+(sp.unit||''))});
- if(sp.mark!=null){const mx=L+sp.mark*bw;el(s,'line',{x1:mx,x2:mx,y1:T-10,y2:H-B,stroke:'var(--ink)','stroke-dasharray':'4 4'});el(s,'text',{x:mx+6,y:T-2,style:'font-size:11px;font-weight:700'},sp.markl)}return s}
-function picto(sp){const W=600,gs=sp.gs||15,pad=3,gw=10*(gs+pad),n=sp.groups.length,H=gw+112,s=mk(W,H),cw=W/n;
- sp.groups.forEach((g,gi)=>{const ox=gi*cw+(cw-gw)/2,filled=g.n>0?Math.max(1,Math.round(g.n)):0;el(s,'text',{x:ox,y:16,style:'font-weight:700;font-size:13.5px'},g.l);
-  for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10,on=i<filled;el(s,'rect',{class:on?'fade':'',x:ox+c*(gs+pad),y:30+r*(gs+pad),width:gs,height:gs,rx:3.5,fill:on?C[g.c]:'var(--soft)',style:on?`animation-delay:${i*28+gi*300}ms`:''})}
-  el(s,'text',{class:'big',x:ox,y:gw+58},g.big||(fmt(g.n)));el(s,'text',{class:'mu',x:ox,y:gw+78,style:'font-size:12.5px'},g.s||'per 100 older homes')});return s}
-function stats(sp){const d=h('div',{class:'stats'});sp.items.forEach((q,i)=>{const b=h('div',{class:'fade',style:`animation-delay:${i*120}ms${sp.items.length%2&&i==sp.items.length-1?';grid-column:1/-1':''}`},`<b style="color:${C[q.c||'teal']}">${q.b}</b><span>${q.s}</span>`);d.appendChild(b)});return d}
-/* ---------- stage engine ---------- */
-function show(st,spec){const f=()=>{st.body.innerHTML='';st.ttl.textContent=spec.title||'';st.sub.innerHTML=spec.sub||'';st.leg.innerHTML=(spec.leg||[]).map(l=>`<span><i style="background:${C[l[1]]}"></i>${l[0]}</span>`).join('');
- st.tabs.innerHTML='';let tabs=spec.tabs,cur=tabs?tabs.findIndex(t=>t.d):0;if(cur<0)cur=0;
- const draw=sp=>{st.body.innerHTML='';const fn={bars,gbars,line,cols,picto,stats}[sp.t];st.body.appendChild(fn(sp));if(sp.note){st.body.appendChild(h('p',{class:'note',style:'margin:4px 6px 2px'},sp.note))}};
- if(tabs){tabs.forEach((t,i)=>{const b=h('button',{class:'pill'+(i==cur?' on':''),type:'button'},t.l);b.onclick=()=>{[...st.tabs.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');if(t.leg)st.leg.innerHTML=t.leg.map(l=>`<span><i style="background:${C[l[1]]}"></i>${l[0]}</span>`).join('');draw(t.s)};st.tabs.appendChild(b)});const t0=tabs[cur];if(t0.leg)st.leg.innerHTML=t0.leg.map(l=>`<span><i style="background:${C[l[1]]}"></i>${l[0]}</span>`).join('');draw(t0.s)}else draw(spec)};f()}
-function buildStop(S,idx){const sec=h('section',{class:'stop',id:S.id});const w=h('div',{class:'wrap'});
- w.appendChild(h('div',{class:'stophead'},`<div class="num">Stop ${idx+1} of ${STOPS.length} · ${S.tag}</div><h2>${S.place}</h2><p>${S.lead}</p>`));
- const sc=h('div',{class:'scrolly'}),steps=h('div',{class:'steps'}),card=h('div',{class:'card stage'});
- const st={ttl:h('div',{class:'ttl'}),sub:h('div',{class:'sub'}),leg:h('div',{class:'legend'}),tabs:h('div',{class:'tabs row'}),body:h('div',{})};
- [st.ttl,st.sub,st.tabs,st.leg,st.body].forEach(e=>card.appendChild(e));
- S.steps.forEach((p,i)=>{steps.appendChild(h('div',{class:'step','data-i':i},`<div><h3>${p.h}</h3>${p.p}</div>`))});
- sc.appendChild(card);sc.appendChild(steps);w.appendChild(sc);if(S.after)w.appendChild(S.after());sec.appendChild(w);$('stops').appendChild(sec);
- let cur=-1;const go=i=>{if(i===cur)return;cur=i;show(st,S.steps[i].v)};
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;steps.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s===e.target));go(i)}}),{rootMargin:'-42% 0px -42% 0px'});
- steps.querySelectorAll('.step').forEach(s=>io.observe(s));
- const first=new IntersectionObserver(es=>{if(es[0].isIntersecting){go(0);steps.firstChild.classList.add('on');first.disconnect()}},{rootMargin:'200px'});first.observe(sec)}
-/* ---------- tour content ---------- */
-const OTR70=['1970','1980','1990','2000','2008–12','2015–19'];
+<script>/* ===== helpers ===== */
+const $=id=>document.getElementById(id);
+const CL={blue:'#4361ee',orange:'#f0653a',green:'#0e8f5e',gold:'#f2b705',gray:'#8a857a',lav:'#8f6fd6',ink:'#111',red:'#c2331a'};
+const PA={blue:'#dde3ff',orange:'#f5b4a6',green:'#bfe8d8',gold:'#fce083',gray:'#e6e0d0',lav:'#d8c7f0'};
+const W=620;
+const ea=s=>String(s).replace(/"/g,'&quot;');
+const fmt=v=>Math.abs(v)>=1000?v.toLocaleString('en-US'):(Math.round(v*10)/10).toString();
+function T(x,y,s,o={}){const ls=String(s).split('\n');return `<text x="${x}" y="${y}" class="${o.c||'tl'}"${o.a?` text-anchor="${o.a}"`:''}${o.f?` fill="${o.f}"`:''}${o.r?` transform="rotate(${o.r} ${x} ${y})"`:''}>${ls.map((l,i)=>i?`<tspan x="${x}" dy="${o.lh||13}">${l}</tspan>`:l).join('')}</text>`}
+const svg=(h,inner)=>`<svg class="ch" viewBox="0 0 ${W} ${h}" role="img">${inner}</svg>`;
+const tipA=s=>s?` data-tip="${ea(s)}"`:'';
+function spread(items,gap,lo,hi){ // items: [{y,...}] -> adjusted y with min gap
+  const a=items.slice().sort((p,q)=>p.y-q.y);for(let i=1;i<a.length;i++)if(a[i].y-a[i-1].y<gap)a[i].y=a[i-1].y+gap;
+  const ov=a.length&&a[a.length-1].y-hi;if(ov>0)a.forEach(o=>o.y-=ov);return a}
+
+/* ===== line / area ===== */
+function line(sp){
+  const H=sp.h||330,L=50,R=sp.R||132,Tp=30,B=38,n=sp.x.length,y0=sp.ymin||0,y1=sp.ymax,u=sp.unit||'';
+  const px=i=>L+(W-L-R)*i/(n-1),py=v=>Tp+(H-Tp-B)*(1-(v-y0)/(y1-y0));let o='';
+  (sp.bands||[]).forEach(b=>{o+=`<rect x="${px(b.a)-10}" y="${Tp}" width="${px(b.b)-px(b.a)+20}" height="${H-Tp-B}" fill="${PA[b.c]}" opacity=".6"/>`+T(px(b.a)-4,Tp+14,b.l,{c:'tm'})});
+  const st=sp.step||(y1-y0)/4;for(let v=y0;v<=y1+1e-9;v+=st)o+=`<line class="gr" x1="${L}" x2="${W-R}" y1="${py(v)}" y2="${py(v)}"/>`+T(L-8,py(v)+4,fmt(v)+u,{a:'end'});
+  o+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${py(y0)}" y2="${py(y0)}"/>`;
+  sp.x.forEach((l,i)=>o+=T(px(i),H-14,l,{a:'middle'}));
+  if(sp.ref!=null)o+=`<line x1="${L}" x2="${W-R+8}" y1="${py(sp.ref)}" y2="${py(sp.ref)}" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>`+T(W-R+12,py(sp.ref)+4,sp.refl||'',{c:'tm'});
+  (sp.marks||[]).forEach(m=>{const x=px(m.i);o+=`<line x1="${x}" x2="${x}" y1="${Tp}" y2="${py(y0)}" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="${x-4}" y="${Tp-16}" width="${m.l.length*6.6+10}" height="17" fill="#111"/>`+T(x+1,Tp-3,m.l,{f:'#fff',c:'tb'}).replace('class="tb"','class="tm" style="fill:#fff"')});
+  if(sp.between){const [a,b]=sp.between.map(k=>sp.series[k]);const idx=a.v.map((_,i)=>i).filter(i=>a.v[i]!=null&&b.v[i]!=null);
+    o+=`<polygon class="fadein" points="${idx.map(i=>px(i)+','+py(a.v[i])).join(' ')} ${idx.slice().reverse().map(i=>px(i)+','+py(b.v[i])).join(' ')}" fill="${PA[sp.betweenC||'gold']}" opacity=".7"/>`}
+  const labs=[];
+  sp.series.forEach((s,k)=>{let d='',pen=false,first=null,last=null;
+    s.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+px(i)+' '+py(v);pen=true;if(first==null)first=i;last=i});
+    if(sp.area&&k==0){o+=`<path class="fadein" d="${d}L${px(last)} ${py(y0)}L${px(first)} ${py(y0)}Z" fill="${PA[s.c]}" opacity=".85"/>`}
+    o+=`<path class="draw" pathLength="1" d="${d}" fill="none" stroke="${CL[s.c]}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" style="animation-delay:${k*.15}s"/>`;
+    s.v.forEach((v,i)=>{if(v!=null)o+=`<circle class="pop" style="animation-delay:${.5+i*.08}s" cx="${px(i)}" cy="${py(v)}" r="6.5" fill="#fff" stroke="#111" stroke-width="2.5"${tipA(`${s.n}, ${sp.x[i]}: ${fmt(v)}${u}`)}/>`});
+    labs.push({y:py(s.v[last]),s,v:s.v[last]})});
+  spread(labs,sp.series.length>1?17:0,Tp+8,H-B).forEach(l=>{o+=`<rect x="${W-R+14}" y="${l.y-9}" width="11" height="11" fill="${CL[l.s.c]}" stroke="#111" stroke-width="2"/>`+T(W-R+30,l.y+1,l.s.n.replace(/ \(.*\)/,''),{c:'tb'}).replace(/<tspan/g,'<tspan')});
+  return svg(H,o)}
+
+/* ===== slope (tract spaghetti) ===== */
+function slope(sp){
+  const H=sp.h||380,xa=140,xb=W-200,Tp=46,B=34,lo=sp.lo,hi=sp.hi,py=v=>Tp+(H-Tp-B)*(1-(v-lo)/(hi-lo));let o='';
+  [lo,100,hi].forEach(v=>{if(v>=lo&&v<=hi)o+=`<line class="gr" x1="${xa-30}" x2="${xb+30}" y1="${py(v)}" y2="${py(v)}" ${v==100?'style="stroke:#111;stroke-dasharray:5 4"':''}/>`});
+  o+=T(xa-34,py(100)+4,'100',{a:'end'})+T(xa-34,py(100)+17,'county',{a:'end',c:'tm'});
+  o+=T(xa,Tp-24,sp.la,{a:'middle',c:'tb'})+T(xb,Tp-24,sp.lb,{a:'middle',c:'tb'});
+  o+=`<line class="ax" x1="${xa}" x2="${xa}" y1="${Tp-10}" y2="${H-B}"/><line class="ax" x1="${xb}" x2="${xb}" y1="${Tp-10}" y2="${H-B}"/>`;
+  sp.items.forEach((it,i)=>{const dn=it.b<it.a;o+=`<line class="fadein" style="animation-delay:${i*.02}s" x1="${xa}" y1="${py(it.a)}" x2="${xb}" y2="${py(it.b)}" stroke="${dn?CL.orange:CL.green}" stroke-width="2.5" opacity=".55" data-tip="${ea(`${Math.round(it.a)} → ${Math.round(it.b)} (county = 100)`)}"/>`});
+  const m=sp.med;o+=`<line class="draw" pathLength="1" x1="${xa}" y1="${py(m[0])}" x2="${xb}" y2="${py(m[1])}" stroke="#111" stroke-width="6"/><circle cx="${xa}" cy="${py(m[0])}" r="7" fill="${CL.gold}" stroke="#111" stroke-width="3"/><circle cx="${xb}" cy="${py(m[1])}" r="7" fill="${CL.gold}" stroke="#111" stroke-width="3"/>`;
+  o+=T(xa-14,py(m[0])-12,Math.round(m[0]),{a:'end',c:'tb'})+T(xb+16,py(m[1])+4,Math.round(m[1])+'  median',{c:'tb'});
+  o+=`<rect x="${xb+36}" y="${Tp+6}" width="${W-xb-40}" height="76" fill="${PA.orange}" stroke="#111" stroke-width="2.5"/>`+T(xb+46,Tp+38,sp.k1,{c:'big'}).replace('class="big"','class="big" style="font-size:21px"')+T(xb+46,Tp+58,sp.k2,{c:'tm',lh:12});
+  return svg(H,o)}
+
+/* ===== scatter ===== */
+function scatter(sp){
+  const H=sp.h||390,L=56,R=20,Tp=18,B=50,[x0,x1]=sp.xr,[y0,y1]=sp.yr,px=v=>L+(W-L-R)*(v-x0)/(x1-x0),py=v=>Tp+(H-Tp-B)*(1-(v-y0)/(y1-y0));let o='';
+  (sp.zones||[]).forEach(z=>{o+=`<rect x="${px(z.x0)}" y="${py(z.y1)}" width="${px(z.x1)-px(z.x0)}" height="${py(z.y0)-py(z.y1)}" fill="${PA[z.c]}" opacity=".75"/>`+T(px(z.x0)+6,py(z.y1)+14,z.l,{c:'tm',lh:12})});
+  for(let v=Math.ceil(x0/10)*10;v<=x1;v+=10)o+=`<line class="gr" x1="${px(v)}" x2="${px(v)}" y1="${Tp}" y2="${H-B}"/>`+T(px(v),H-B+16,v,{a:'middle'});
+  for(let v=Math.ceil(y0/10)*10;v<=y1;v+=10)o+=`<line class="gr" x1="${L}" x2="${W-R}" y1="${py(v)}" y2="${py(v)}"/>`+T(L-8,py(v)+4,v,{a:'end'});
+  o+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${py(0)}" y2="${py(0)}"/><line class="ax" x1="${px(0)}" x2="${px(0)}" y1="${Tp}" y2="${H-B}"/>`;
+  o+=T((L+W-R)/2,H-8,sp.xl,{a:'middle',c:'tb'})+T(14,(Tp+H-B)/2,sp.yl,{a:'middle',c:'tb',r:-90});
+  if(sp.diag)o+=`<line x1="${px(Math.max(x0,y0))}" y1="${py(Math.max(x0,y0))}" x2="${px(Math.min(x1,y1))}" y2="${py(Math.min(x1,y1))}" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>`+T(px(Math.min(x1,y1))-4,py(Math.min(x1,y1))+18,'equal change',{a:'end',c:'tm'});
+  sp.pts.forEach((p,i)=>{o+=`<circle class="pop" style="animation-delay:${i*.015}s" cx="${px(p.x)}" cy="${py(p.y)}" r="7" fill="${CL[p.c]}" stroke="#111" stroke-width="2"${tipA(p.t)}/>`});
+  return svg(H,o)}
+
+/* ===== house-icon grid ===== */
+function houses(sp){
+  const cols=sp.cols||10,cell=sp.cell||25,tot=sp.total||100,rows=Math.ceil(tot/cols),gw=cols*cell,gap=50,n=sp.groups.length,x0=(W-(n*gw+(n-1)*gap))/2;let o='',id=0;
+  const gl=(x,y,s,f,st)=>`<path d="M${x+s*.1} ${y+s*.5}L${x+s*.5} ${y+s*.08}L${x+s*.9} ${y+s*.5}V${y+s*.92}H${x+s*.1}Z" fill="${f}" stroke="${st}" stroke-width="2" stroke-linejoin="round"/>`;
+  sp.groups.forEach((g,gi)=>{const gx=x0+gi*(gw+gap);o+=T(gx,16,g.l,{c:'tb'});
+    for(let k=0;k<tot;k++){const c=k%cols,r=Math.floor(k/cols),x=gx+c*cell,y=28+r*cell,s=cell-4;
+      if(k+1<=Math.floor(g.n))o+=`<g class="pop" style="animation-delay:${k*.012}s">${gl(x,y,s,CL[g.c],'#111')}</g>`;
+      else if(k<g.n){const f=g.n-k;id++;o+=gl(x,y,s,PA.gray,'#9b958a')+`<clipPath id="hc${id}${gi}"><rect x="${x}" y="${y}" width="${s*f}" height="${s}"/></clipPath><g clip-path="url(#hc${id}${gi})">${gl(x,y,s,CL[g.c],'#111')}</g>`}
+      else o+=gl(x,y,s,'#f0ebdd','#b9b3a5')}
+    const yy=28+rows*cell+34;o+=`<text x="${gx}" y="${yy}" class="big" style="fill:${CL[g.c]==CL.gold?'#111':CL[g.c]}">${g.n}</text>`+T(gx,yy+16,g.s,{c:'tm'})});
+  return svg(28+rows*cell+62,o)}
+
+/* ===== lollipop (horizontal) ===== */
+function lolly(sp){
+  const rh=sp.rh||54,L=sp.L||170,R=70,Tp=14,H=Tp+sp.rows.length*rh+34,px=v=>L+(W-L-R)*v/sp.max;let o='';
+  for(let v=0;v<=sp.max;v+=sp.step)o+=`<line class="gr" x1="${px(v)}" x2="${px(v)}" y1="${Tp}" y2="${H-26}"/>`+T(px(v),H-10,v+(sp.unit||''),{a:'middle'});
+  sp.rows.forEach((r,i)=>{const y=Tp+i*rh+rh/2;o+=T(L-12,y+4,r.l,{a:'end',c:'tx',lh:14}).replace(/y="[\d.]+"/,`y="${y+(r.l.includes('\n')?-2:4)}"`)+`<line class="draw" pathLength="1" x1="${px(0)}" x2="${px(r.v)}" y1="${y}" y2="${y}" stroke="#111" stroke-width="3" style="animation-delay:${i*.12}s"/><circle class="pop" style="animation-delay:${.5+i*.12}s" cx="${px(r.v)}" cy="${y}" r="13" fill="${CL[r.c]}" stroke="#111" stroke-width="3"${tipA(r.l.replace('\n',' ')+': '+r.v+(sp.unit||''))}/>`+T(px(r.v)+22,y+5,r.v+(sp.unit||''),{c:'tb'})});
+  return svg(H,o)}
+
+/* ===== dumbbell ===== */
+function dumb(sp){ // rows:[{l,a,b}] a->b; or rows:[{l,a,b}] with sp.names
+  const rh=sp.rh||56,L=sp.L||160,R=30,Tp=34,H=Tp+sp.rows.length*rh+30,[x0,x1]=sp.xr,px=v=>L+(W-L-R)*(v-x0)/(x1-x0);let o='';
+  const st=sp.step||10;for(let v=Math.ceil(x0/st)*st;v<=x1;v+=st)o+=`<line class="gr" x1="${px(v)}" x2="${px(v)}" y1="${Tp-8}" y2="${H-24}"/>`+T(px(v),H-8,v+(sp.unit||''),{a:'middle'});
+  if(x0<0)o+=`<line class="ax" x1="${px(0)}" x2="${px(0)}" y1="${Tp-8}" y2="${H-24}"/>`;
+  o+=`<g>${sp.names.map((n,i)=>`<circle cx="${L+i*(sp.lw||150)+6}" cy="12" r="7" fill="${CL[n.c]}" stroke="#111" stroke-width="2.5"/>`+T(L+i*(sp.lw||150)+18,16,n.n,{c:'tb'})).join('')}</g>`;
+  sp.rows.forEach((r,i)=>{const y=Tp+i*rh+rh/2,a=px(r.a),b=px(r.b);o+=T(L-12,y+(r.l.includes('\n')?-2:4),r.l,{a:'end',c:'tx',lh:14})+`<line class="draw" pathLength="1" x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="#111" stroke-width="5" style="animation-delay:${i*.1}s"/>`+
+   `<circle class="pop" style="animation-delay:${.3+i*.1}s" cx="${a}" cy="${y}" r="11" fill="${CL[sp.names[0].c]}" stroke="#111" stroke-width="3"${tipA(`${r.l.replace('\n',' ')}, ${sp.names[0].n}: ${r.a}${sp.unit||''}`)}/><circle class="pop" style="animation-delay:${.5+i*.1}s" cx="${b}" cy="${y}" r="11" fill="${CL[sp.names[1].c]}" stroke="#111" stroke-width="3"${tipA(`${r.l.replace('\n',' ')}, ${sp.names[1].n}: ${r.b}${sp.unit||''}`)}/>`+
+   T(Math.min(a,b)-16,y+4,r.a<=r.b?r.a:r.b,{a:'end',c:'tm'}).replace('class="tm"','class="tm" style="display:none"')+T(a+(a<b?-16:16),y-16,r.a+(sp.unit||''),{a:a<b?'end':'start',c:'tb'})+T(b+(a<b?16:-16),y-16,r.b+(sp.unit||''),{a:a<b?'start':'end',c:'tb'})});
+  return svg(H,o)}
+
+/* ===== bubble matrix ===== */
+function bubbles(sp){
+  const L=170,Tp=44,rh=sp.rh||100,H=Tp+sp.rows.length*rh+14,cw=(W-L-20)/sp.cols.length,mx=Math.max(...sp.rows.flatMap(r=>r.v)),rmax=Math.min(rh/2-6,cw/2-6);let o='';
+  sp.cols.forEach((c,j)=>o+=T(L+cw*(j+.5),22,c,{a:'middle',c:'tb'}));
+  sp.rows.forEach((r,i)=>{const y=Tp+i*rh+rh/2;o+=`<line class="gr" x1="14" x2="${W-6}" y1="${Tp+i*rh}" y2="${Tp+i*rh}"/>`+T(L-14,y-2,r.l,{a:'end',c:'tx',lh:14});
+    r.v.forEach((v,j)=>{const rad=Math.max(3,rmax*Math.sqrt(v/mx));o+=`<circle class="pop" style="animation-delay:${(i*3+j)*.08}s" cx="${L+cw*(j+.5)}" cy="${y}" r="${rad}" fill="${CL[r.c]}" fill-opacity=".9" stroke="#111" stroke-width="2.5"${tipA(`${r.l.replace('\n',' ')}, ${sp.cols[j]}: ${v.toLocaleString('en-US')} units`)}/>`+T(L+cw*(j+.5),y+(rad>26?5:-rad-5)+(rad>26?0:0),v.toLocaleString('en-US'),{a:'middle',c:'tb',f:rad>26?'#fff':'#111'})})});
+  return svg(H,o)}
+
+/* ===== unit squares ===== */
+function squares(sp){
+  const cols=sp.cols||10,cell=sp.cell||16,n=sp.groups.length,gap=44;const gw=cols*cell;let x0=(W-(n*gw+(n-1)*gap))/2,o='',maxH=0;
+  sp.groups.forEach((g,gi)=>{const gx=x0+gi*(gw+gap);o+=T(gx,14,g.l,{c:'tb'});let idx=0;const rows=Math.ceil(g.total/cols);maxH=Math.max(maxH,rows*cell);
+    g.parts.forEach(p=>{for(let k=0;k<p.n;k++){const c=idx%cols,r=Math.floor(idx/cols);o+=`<rect class="pop" style="animation-delay:${idx*.006}s" x="${gx+c*cell}" y="${26+r*cell}" width="${cell-3}" height="${cell-3}" fill="${CL[p.c]}" stroke="#111" stroke-width="1.5"/>`;idx++}});
+    for(;idx<g.total;idx++){const c=idx%cols,r=Math.floor(idx/cols);o+=`<rect x="${gx+c*cell}" y="${26+r*cell}" width="${cell-3}" height="${cell-3}" fill="#f0ebdd" stroke="#cfc9b9" stroke-width="1"/>`}
+    const yy=26+rows*cell+30;o+=`<text x="${gx}" y="${yy}" class="big" style="fill:${CL[g.c]==CL.gold?'#111':CL[g.c]}">${g.big}</text>`+T(gx,yy+16,g.s,{c:'tm',lh:12})});
+  return svg(26+maxH+74,o)}
+
+/* ===== dot field ===== */
+function dotfield(sp){
+  const cols=sp.cols,n=sp.n,cell=(W-40)/cols,rows=Math.ceil(n/cols),H=rows*cell+60;let o='';
+  for(let k=0;k<n;k++){const c=k%cols,r=Math.floor(k/cols);o+=`<circle cx="${20+c*cell+cell/2}" cy="${14+r*cell+cell/2}" r="${cell*.34}" fill="${sp.hl.includes(k)?CL.orange:'#cfc9b9'}"/>`}
+  sp.hl.forEach(k=>{const c=k%cols,r=Math.floor(k/cols),x=20+c*cell+cell/2,y=14+r*cell+cell/2;o+=`<circle class="pop" cx="${x}" cy="${y}" r="${cell*.9}" fill="${CL.orange}" stroke="#111" stroke-width="3"/><line x1="${x}" y1="${y+cell}" x2="${x+40}" y2="${y+cell+30}" stroke="#111" stroke-width="2"/>`+T(x+44,y+cell+36,sp.hlabel,{c:'tb',lh:13})});
+  o+=T(20,H-16,sp.cap,{c:'tm'});return svg(H,o)}
+
+/* ===== connected scatter ===== */
+function conn(sp){
+  const H=sp.h||380,L=56,R=28,Tp=20,B=52,[x0,x1]=sp.xr,[y0,y1]=sp.yr,px=v=>L+(W-L-R)*(v-x0)/(x1-x0),py=v=>Tp+(H-Tp-B)*(1-(v-y0)/(y1-y0));let o='';
+  for(let v=x0;v<=x1;v+=sp.xs)o+=`<line class="gr" x1="${px(v)}" x2="${px(v)}" y1="${Tp}" y2="${H-B}"/>`+T(px(v),H-B+16,v+(sp.xu||''),{a:'middle'});
+  for(let v=y0;v<=y1;v+=sp.ys)o+=`<line class="gr" x1="${L}" x2="${W-R}" y1="${py(v)}" y2="${py(v)}"/>`+T(L-8,py(v)+4,v+(sp.yu||''),{a:'end'});
+  o+=T((L+W-R)/2,H-8,sp.xl,{a:'middle',c:'tb'})+T(14,(Tp+H-B)/2,sp.yl,{a:'middle',c:'tb',r:-90});
+  (sp.zones||[]).forEach(z=>o+=T(px(z.x),py(z.y),z.l,{a:'middle',c:'tm',lh:12,f:'#8a857a'}));
+  sp.pts.forEach((p,i)=>{if(!i)return;const a=sp.pts[i-1];const ax=px(a.x),ay=py(a.y),bx=px(p.x),by=py(p.y),d=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/d,uy=(by-ay)/d;
+    o+=`<line class="draw" pathLength="1" x1="${ax}" y1="${ay}" x2="${bx-ux*10}" y2="${by-uy*10}" stroke="${CL[p.c||'blue']}" stroke-width="4.5" style="animation-delay:${i*.35}s"/><path class="fadein" style="animation-delay:${i*.35+.9}s" d="M${bx} ${by}L${bx-ux*16-uy*7} ${by-uy*16+ux*7}L${bx-ux*16+uy*7} ${by-uy*16-ux*7}Z" fill="#111"/>`});
+  sp.pts.forEach((p,i)=>{o+=`<circle class="pop" style="animation-delay:${i*.35}s" cx="${px(p.x)}" cy="${py(p.y)}" r="${i==0||i==sp.pts.length-1?9:7}" fill="${i==sp.pts.length-1?CL.gold:'#fff'}" stroke="#111" stroke-width="3"${tipA(p.t)}/>`+T(px(p.x)+(p.dx??12),py(p.y)+(p.dy??-12),p.l,{c:'tb',a:p.a||'start'})});
+  return svg(H,o)}
+
+/* ===== timeline ===== */
+function timeline(sp){
+  const H=sp.h||200,L=40,R=40,px=v=>L+(W-L-R)*(v-sp.y0)/(sp.y1-sp.y0);let o=`<line x1="${L}" x2="${W-R}" y1="100" y2="100" stroke="#111" stroke-width="5"/>`;
+  for(let y=sp.y0;y<=sp.y1;y++)o+=`<line x1="${px(y)}" x2="${px(y)}" y1="94" y2="106" stroke="#111" stroke-width="2"/>`+T(px(y),124,y,{a:'middle'});
+  sp.ev.forEach((e,i)=>{const x=px(e.y),up=i%2==0;o+=`<g class="pop" style="animation-delay:${i*.3}s"><line x1="${x}" x2="${x}" y1="100" y2="${up?52:148}" stroke="#111" stroke-width="3"/><circle cx="${x}" cy="100" r="11" fill="${CL[e.c]}" stroke="#111" stroke-width="3"/><rect x="${x-82}" y="${up?4:148}" width="164" height="48" fill="${PA[e.c]}" stroke="#111" stroke-width="2.5"/>${T(x,up?22:166,e.l,{a:'middle',c:'tb',lh:13})}</g>`});
+  return svg(H,o)}
+
+/* ===== rings ===== */
+function rings(sp){
+  const n=sp.items.length,cols=3,cw=W/cols,rh=150,H=Math.ceil(n/cols)*rh+10;let o='';
+  sp.items.forEach((it,i)=>{const cx=cw*(i%cols+.5),cy=Math.floor(i/cols)*rh+58,r=38,C=2*Math.PI*r;
+    o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#e6e0d0" stroke-width="16"/><circle class="draw" pathLength="1" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${CL[it.c||'green']}" stroke-width="16" transform="rotate(-90 ${cx} ${cy})" style="animation-delay:${i*.12}s;stroke-dasharray:${it.v/100} 1;stroke-dashoffset:0;animation:none"${tipA(it.l+': '+it.v+'%')}/><circle cx="${cx}" cy="${cy}" r="${r+8}" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${r-8}" fill="none" stroke="#111" stroke-width="2.5"/>`+T(cx,cy+7,it.v+'%',{a:'middle',c:'tb'}).replace('class="tb"','class="tb" style="font-size:17px"')+T(cx,cy+r+28,it.l,{a:'middle',c:'tx',lh:13})});
+  return svg(H+20,o)}
+
+/* ===== stats ===== */
+function stats(sp){return `<div class="statgrid">${sp.items.map((s,i)=>`<div class="sb ${s.c} rise" style="animation-delay:${i*.1}s"><b>${s.b}</b><span>${s.s}</span></div>`).join('')}</div>`}
+
+/* ===== lifecycle street ===== */
+const H8=(own,ppl,cond=0,o={})=>({t:'house',own,ppl,cond,units:1,hid:0,...o});
+const AP=(units,ppl,cond=0)=>({t:'apt',own:false,ppl,cond,units});
+const SHOP={t:'shop',own:false,ppl:0,cond:0,units:0};
+const VAC={t:'vac',own:false,ppl:0,cond:2,units:0};
+const LIFE=[
+ {y:'1960s',n:'A stable block',inc:118,p:['<b>Eight houses, eight families.</b> Each is owned by the people who live in it. Incomes here match the rest of the city.']},
+ {y:'1970s',n:'Incomes shift',inc:98,p:['<b>The people change first.</b> As the houses age, newer suburbs pull away higher-income buyers. Some homes pass to lower-income families and investors.','<span class="m">Same houses, same lots. Income relative to the city slips, and a few homes turn into rentals.</span>']},
+ {y:'1980s',n:'Renting spreads',inc:82,p:['<b>More households rent.</b> Owners become landlords or sell to them. Relatives and roommates double up to afford rent. Upkeep slips where rents are low.']},
+ {y:'1990s',n:'Pressure builds',inc:null,p:['<b>Demand for housing does not go away.</b> More people want to live here than the eight houses hold. What happens next depends on whether the rules let buildings change.']},
+ {y:'Today',n:'Where it ends up',inc:null,p:['<b>The rules decide the ending.</b>']}
+];
+const IN={allow:[118,98,82,76,88],block:[118,98,82,70,58]};
+const END={allow:'<b>Buildings catch up with demand.</b> Old houses are divided, apartments and a corner shop are added, repairs get paid for. Fewer people crowd into each home, and the block has more homes than it started with.',block:'<b>Nothing can be added, so the buildings wear out.</b> Rooms fill, repairs go unpaid because rents cannot support them, and houses empty out. This is the hypothesis the real data below tests.'};
+const PRS={allow:'<b>Demand does not go away.</b> Here the rules allow houses to be divided and apartments built, so owners start to convert.',block:'<b>Demand does not go away.</b> Here the rules allow only one home per lot. People crowd into the same houses and some add unofficial units.'};
+function lots(s,m){
+ if(s==0)return Array(8).fill(0).map(()=>H8(true,4));
+ if(s==1)return [H8(true,4),H8(false,3),H8(true,2),H8(true,4),H8(false,3),H8(true,2),H8(true,4),H8(false,3)];
+ if(s==2)return [H8(true,4),H8(false,5,1),H8(true,2),H8(false,5,1),H8(false,5,1),H8(false,4),H8(false,5,1),H8(true,3)];
+ if(s==3)return m=='allow'?[H8(true,3),H8(false,7,1,{units:3}),H8(true,2),H8(false,8,1,{units:3}),AP(12,22),H8(false,4,1),H8(false,5,1),H8(true,3)]
+                          :[H8(true,3),H8(false,7,1,{hid:2}),H8(true,2),H8(false,8,1,{hid:2}),H8(false,7,1,{hid:1}),H8(false,6,1),H8(false,7,1,{hid:1}),H8(true,3)];
+ return m=='allow'?[H8(true,3),AP(10,18),H8(true,2),AP(8,15),AP(12,22),H8(false,4),SHOP,H8(false,4)]
+                  :[H8(true,3,1),{...H8(false,0,2)},H8(true,2),{...H8(false,0,2)},{...H8(false,0,2)},H8(false,4,1),VAC,H8(true,3,1)];
+}
+let lS=0,lM='allow';
+function house(L,x,i){const c=L.cond,f=L.own?PA.green:PA.lav,w=106,y0=262;let o=`<g class="pop" style="animation-delay:${i*.05}s">`;
+ if(L.t=='vac')return o+`<rect x="${x+6}" y="${y0-30}" width="${w-12}" height="30" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M${x+30} ${y0}l4-22M${x+40} ${y0}l-2-16M${x+70} ${y0}l4-20M${x+80} ${y0}l-3-14" stroke="${CL.green}" stroke-width="3"/>`+T(x+w/2,y0-40,'vacant',{a:'middle',c:'tm'})+'</g>';
+ if(L.t=='shop'){o+=`<rect x="${x+8}" y="${y0-96}" width="${w-16}" height="96" fill="${PA.gold}" stroke="#111" stroke-width="3"/>`;for(let k=0;k<6;k++)o+=`<path d="M${x+8+k*15} ${y0-96}h15v26h-15z" fill="${k%2?'#fff':CL.orange}" stroke="#111" stroke-width="2"/>`;o+=`<rect x="${x+18}" y="${y0-56}" width="34" height="34" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="${x+62}" y="${y0-56}" width="26" height="56" fill="#111"/>`+T(x+w/2,y0-104,'SHOP',{a:'middle',c:'tb'});return o+'</g>'}
+ if(L.t=='apt'){const hh=Math.min(200,70+L.units*10);o+=`<rect x="${x+4}" y="${y0-hh}" width="${w-8}" height="${hh}" fill="${PA.blue}" stroke="#111" stroke-width="3"/><rect x="${x}" y="${y0-hh-8}" width="${w}" height="10" fill="#111"/>`;const rows=Math.floor((hh-20)/30);for(let r=0;r<rows;r++)for(let k=0;k<3;k++)o+=`<rect x="${x+16+k*28}" y="${y0-hh+12+r*30}" width="16" height="18" fill="${(r+k)%3==0?CL.gold:'#fff'}" stroke="#111" stroke-width="2"/>`;o+=`<rect x="${x+w/2-9}" y="${y0-26}" width="18" height="26" fill="#111"/>`+T(x+w/2,y0-hh-16,L.units+' homes',{a:'middle',c:'tb'});return o+'</g>'}
+ /* house */
+ const wh=cc=>cc==2?'#8a857a':'#fff';
+ o+=`<rect x="${x+90}" y="${y0-132}" width="10" height="30" fill="#fff" stroke="#111" stroke-width="2.5"/>`;
+ o+=`<rect x="${x+12}" y="${y0-92}" width="${w-24}" height="92" fill="${c==2?'#cfc9b9':f}" stroke="#111" stroke-width="3"/><path d="M${x+4} ${y0-92}L${x+w/2} ${y0-136}L${x+w-4} ${y0-92}Z" fill="${c==2?'#8a857a':'#fff'}" stroke="#111" stroke-width="3" stroke-linejoin="round"/>`;
+ if(c==1)o+=`<path d="M${x+14} ${y0-70}l14 -14M${x+14} ${y0-50}l30 -30M${x+34} ${y0-4}l34 -34M${x+60} ${y0-2}l28 -28" stroke="#111" stroke-opacity=".35" stroke-width="2"/><path d="M${x+w/2-10} ${y0-120}l6 12M${x+w/2+14} ${y0-114}l4 8" stroke="#111" stroke-width="2.5"/>`;
+ [[x+22],[x+66]].forEach(([wx])=>{o+=`<rect x="${wx}" y="${y0-78}" width="20" height="22" fill="${wh(c)}" stroke="#111" stroke-width="2.5"/>`;if(c==2)o+=`<path d="M${wx} ${y0-78}l20 22M${wx+20} ${y0-78}l-20 22" stroke="#111" stroke-width="2.5"/>`});
+ o+=`<rect x="${x+w/2-9}" y="${y0-40}" width="18" height="40" fill="${c==2?'#555':'#111'}"/>`;
+ for(let k=0;k<(L.units+L.hid);k++)o+=`<rect x="${x+w-16}" y="${y0-34+k*11}" width="8" height="8" fill="${k>=L.units?'#fff':CL.gold}" stroke="#111" stroke-width="2"${k>=L.units?' stroke-dasharray="2 2"':''}/>`;
+ if(!L.own&&c<2)o+=`<line x1="${x+4}" y1="${y0}" x2="${x+4}" y2="${y0-30}" stroke="#111" stroke-width="3"/><rect x="${x-14}" y="${y0-40}" width="30" height="14" fill="${CL.orange}" stroke="#111" stroke-width="2"/>`+T(x+1,y0-30,'RENT',{a:'middle',c:'tm',f:'#fff'}).replace('class="tm"','class="tm" style="fill:#fff;font-size:8px;font-weight:700"');
+ return o+'</g>'}
+function people(L,x){const n=L.ppl;if(!n)return '';const shown=Math.min(n,12),per=6;let o='';for(let k=0;k<shown;k++){const r=Math.floor(k/per),c=k%per;o+=`<circle class="pop" style="animation-delay:${.3+k*.03}s" cx="${x+14+c*15}" cy="${284+r*15}" r="5.5" fill="#111"/>`}
+ if(n>12)o+=T(x+14+6*15,297,'+'+(n-12),{c:'tm'});return o}
+function renderLife(){
+ const L=lots(lS,lM),ls=LIFE[lS];let o=`<rect x="0" y="0" width="960" height="262" fill="#fff"/><rect x="0" y="262" width="960" height="68" fill="#efe9d9"/><line x1="0" y1="262" x2="960" y2="262" stroke="#111" stroke-width="4"/>`;
+ o+=`<text x="12" y="38" style="font:400 30px 'Archivo Black';fill:none;stroke:#111;stroke-width:1.5">${ls.y}</text>`;
+ L.forEach((l,i)=>{const x=6+i*119;o+=house(l,x,i)+people(l,x)});
+ if(lS==4&&lM=='block')o+=T(480,86,'Boarded-up houses: nobody can afford to fix them, and nothing else is allowed.',{a:'middle',c:'tb'});
+ if(lS==3&&lM=='block')o+=T(480,86,'Extra meters with dashed outlines: unofficial units added to houses.',{a:'middle',c:'tb'});
+ $('street').innerHTML=o;
+ // meters
+ const res=L.filter(l=>l.t=='house'||l.t=='apt'),occL=res.filter(l=>l.ppl>0);
+ const resU=res.reduce((s,l)=>s+l.units,0),rentU=res.filter(l=>!l.own).reduce((s,l)=>s+l.units,0),occU=occL.reduce((s,l)=>s+l.units,0),pp=L.reduce((s,l)=>s+l.ppl,0);
+ const worn=L.filter(l=>l.cond>0).length,empty=L.filter(l=>l.t=='vac'||l.cond==2).length;
+ const inc=IN[lM][lS],rs=Math.round(100*rentU/Math.max(1,resU)),pph=pp/Math.max(1,occU);
+ const M=(l,v,b,c)=>`<div class="mt"><div><span>${l}</span><b>${v}</b></div><i><u style="width:${Math.max(0,Math.min(100,b))}%;background:${c}"></u></i></div>`;
+ $('m_occ').innerHTML=M('Income vs. city',inc,inc/1.4,CL.blue)+M('Homes that are rentals',rs+'%',rs,CL.orange)+M('People per home',pph.toFixed(1),pph*12,CL.lav);
+ $('m_house').innerHTML=M('Homes people live in',occU,occU/36*100,CL.green)+M('Worn or boarded',worn+' of 8',worn/8*100,CL.gray)+M('Empty or vacant',empty,empty/8*100,CL.red);
+ $('lifettl').textContent=`${lS+1}/5 · ${ls.n}`;
+ document.querySelectorAll('#zsw button').forEach(b=>b.classList.toggle('on',b.dataset.z==lM));
+}
+function buildLife(){
+ const box=$('lifesteps');
+ LIFE.forEach((s,i)=>{const d=document.createElement('div');d.className='step'+(i==0?' on':'');d.dataset.i=i;d.innerHTML=`<div class="card"><span class="no">STEP ${i+1} · ${s.y}</span><h3>${s.n}</h3><div class="body"></div></div>`;box.appendChild(d)});
+ const txt=()=>{box.querySelectorAll('.step').forEach((d,i)=>{let p=LIFE[i].p;if(i==3)p=[PRS[lM]];if(i==4)p=[END[lM],'<span class="m">'+(lM=='allow'?'Seattle and Minneapolis, below, show what builders did when rules loosened.':'This is the pattern the El Paso stop looks for: older areas where the rules never moved.')+'</span>'];d.querySelector('.body').innerHTML=p.map(x=>x.startsWith('<span')?`<p class="m">${x.replace(/<\/?span[^>]*>/g,'')}</p>`:`<p>${x}</p>`).join('')})};
+ txt();renderLife();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lS=+e.target.dataset.i;box.querySelectorAll('.step').forEach(d=>d.classList.toggle('on',d===e.target));renderLife()}}),{rootMargin:'-40% 0px -45% 0px'});
+ box.querySelectorAll('.step').forEach(d=>io.observe(d));
+ document.querySelectorAll('#zsw button').forEach(b=>b.onclick=()=>{lM=b.dataset.z;txt();renderLife()});
+}
+
+/* ===== data ===== */
+const EP=[[167.1, 88.8, 21.0, 38.6, 1.6, 25.8], [117.9, 137.4, 18.2, 12.6, 0.4, 1.6], [118.0, 73.8, 18.1, 32.7, 0.3, 6.9], [118.0, 72.5, 18.1, 50.7, 0.3, 21.4], [115.9, 93.0, 27.9, 21.5, 6.4, 2.6], [115.9, 78.1, 27.9, 61.0, 6.4, 49.8], [130.2, 94.2, 19.8, 41.8, 0.6, 17.1], [120.1, 55.8, 35.4, 69.1, 13.1, 52.4], [120.1, 79.3, 35.4, 25.6, 13.1, 5.9], [130.2, 69.3, 19.8, 38.2, 0.6, 16.7], [130.2, 81.9, 19.8, 32.6, 0.6, 1.3], [100.2, 47.4, 40.0, 61.6, 15.7, 35.9], [96.8, 57.9, 36.9, 44.0, 7.4, 15.5], [204.0, 131.2, 16.9, 38.9, 3.6, 26.3], [198.1, 115.4, 17.2, 57.7, 10.4, 55.1], [195.5, 160.3, 17.5, 32.7, 10.4, 17.0], [198.2, 175.0, 17.2, 10.3, 10.4, 5.5], [198.2, 89.4, 17.2, 64.8, 10.4, 47.8], [160.4, 185.5, 12.4, 9.3, 3.5, 0.0], [86.1, 84.3, 36.3, 36.5, 18.5, 20.1], [97.5, 64.2, 26.9, 36.9, 11.8, 9.5], [108.4, 56.9, 16.1, 37.3, 10.8, 17.7], [72.7, 56.1, 39.7, 44.3, 19.2, 20.7], [113.9, 70.8, 28.6, 31.3, 14.7, 28.1], [116.8, 67.4, 29.1, 59.1, 15.4, 56.5], [185.6, 92.2, 21.0, 67.5, 18.8, 53.2], [184.3, 119.7, 20.7, 31.1, 18.1, 32.2], [102.9, 73.7, 20.5, 44.9, 9.3, 21.1], [102.9, 50.3, 20.5, 36.7, 9.3, 22.0], [100.3, 64.6, 18.3, 34.0, 4.6, 20.5], [100.3, 71.6, 18.3, 35.7, 4.6, 21.9], [100.3, 60.9, 18.3, 47.5, 4.6, 26.5], [71.9, 47.9, 33.7, 54.8, 12.5, 21.3], [71.4, 63.1, 33.4, 27.4, 12.3, 8.4], [71.4, 47.7, 34.0, 60.9, 12.6, 37.1], [109.6, 57.6, 20.9, 44.4, 5.7, 35.2], [109.5, 87.3, 21.1, 28.1, 5.8, 15.9], [115.6, 57.4, 13.4, 55.7, 2.4, 39.2], [115.3, 63.8, 13.7, 40.0, 2.6, 19.3], [115.6, 106.9, 13.4, 15.3, 2.4, 0.0], [93.5, 53.4, 11.5, 27.2, 1.0, 17.2], [165.3, 111.9, 17.8, 23.2, 7.6, 4.9], [165.1, 90.0, 15.6, 48.7, 9.1, 36.3], [165.1, 97.3, 15.4, 43.4, 8.8, 31.7], [84.5, 62.8, 34.3, 30.4, 12.5, 11.5]];
+const OTR=['1970','1980','1990','2000','2008–12','2015–19'];
+const ep_pts=EP.map(r=>{const dr=r[3]-r[2],dm=r[5]-r[4],di=(r[1]/r[0]-1)*100;return {x:dr,y:dm,c:di<-30?'red':di<0?'orange':'green',t:`Renter share ${dr>=0?'+':''}${dr.toFixed(0)} pts, multifamily ${dm>=0?'+':''}${dm.toFixed(0)} pts, income vs. county ${di>=0?'+':''}${di.toFixed(0)}%`}});
+const med=a=>{const s=a.slice().sort((p,q)=>p-q),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const EPslope={t:'slope',items:EP.map(r=>({a:r[0],b:r[1]})),med:[med(EP.map(r=>r[0])),med(EP.map(r=>r[1]))],la:'1970',lb:'2015–19',lo:40,hi:210,k1:'43 of 45',k2:'tracts slope down'};
+
+/* ===== stops ===== */
 const STOPS=[
-{id:'elpaso',tag:'The deep dive',place:'El Paso, Texas',lead:'A border city whose zoning for older neighborhoods is almost unchanged since 1930. The households changed. The rules did not.',
- steps:[
- {h:'The first two steps happen almost everywhere',p:'<p>We started with 45 census tracts that were mostly owner-occupied single-family areas in 1970. By 2015–19, income relative to the county had fallen at least 10% in nearly all of them, and renting and multifamily share had risen in most.</p><p class="m">The census counts duplexes and new buildings as multifamily, so this shows the path, not the zoning.</p>',
-  v:{t:'bars',title:'Share of the 45 tracts, 1970 to 2015–19',rows:[{l:'Income vs. county fell 10%+',v:96,c:'blue'},{l:'Renter share rose 10+ points',v:73,c:'orange'},{l:'Multifamily share rose 5+ points',v:84,c:'teal'}],max:100,unit:'%',left:200}},
+{id:'elpaso',n:'01',col:'mint',tag:'The deep dive',place:'El Paso, Texas',q:'Do the households change first, and do the rules block the last step? A border city whose rules for older neighborhoods are almost unchanged since 1930.',
+steps:[
+ {h:'The first steps happen almost everywhere',p:'<p>We started with 45 census tracts that were mostly owner-occupied houses in 1970. By 2015–19, <b>43 of them had lost income relative to the county</b>. The typical tract went from 116% of the county to 74%.</p>',v:EPslope,title:'Income relative to the county, each of 45 tracts',sub:'Gold dots show the typical tract. Hover over a line.'},
+ {h:'Renting and multifamily rose together',p:'<p>In 25 of the 45 tracts, the renter share and the multifamily share each rose 10 points or more. These are also the tracts that lost the most income (median −42%). Twelve tracts barely changed on either; they lost less (median −16%).</p><p class="m">The census counts duplexes and new buildings as multifamily, so this shows the path, not the zoning.</p>',
+  v:{t:'scatter',pts:ep_pts,xr:[-10,50],yr:[-10,50],xl:'Change in renter share, 1970 to 2015–19 (points)',yl:'Change in multifamily share (points)',diag:true,zones:[{x0:10,x1:50,y0:10,y1:50,c:'orange',l:'25 tracts: both rose 10+'},{x0:-10,x1:10,y0:-10,y1:10,c:'green',l:'12 tracts:\nlittle change'}]},title:'Each dot is one tract',sub:'Colour shows what happened to relative income.',leg:[['red','Income fell more than 30%'],['orange','Fell 0–30%'],['green','Rose']]},
  {h:'Then look at one zoning line',p:'<p>Zoning lines make a natural experiment. Homes on opposite sides of a straight boundary share a block and a street, but not their rules. We compared older houses (3,000 sq ft or less) within 500 feet of a straight line between apartment zoning and house-or-duplex zoning.</p><p>Electric-meter records show which houses hold three or more units.</p>',
-  v:{t:'picto',title:'Older homes holding 3+ units',sub:'Same blocks, different rules. Each square is 1 of 100 older homes.',groups:[{l:'Apartment-zoned side',n:9,c:'teal',s:'in 100 older homes'},{l:'House or duplex side',n:2,c:'orange',s:'in 100 older homes'}]}},
- {h:'Older houses show it most',p:'<p>Among houses built before 1950, the ones most likely to be divided, the gap widens: roughly 11 in 100 on the apartment side and about 1 in 100 on the other.</p><p class="m">Exact rates: 10.6% against 1.2%. At 250 feet from the line the first gap holds (about 7% against 2%).</p>',
-  v:{t:'picto',title:'Pre-1950 homes holding 3+ units',sub:'Each square is 1 of 100 homes.',groups:[{l:'Apartment-zoned side',n:10.6,c:'teal',s:'in 100 pre-1950 homes'},{l:'House or duplex side',n:1.2,c:'orange',s:'in 100 pre-1950 homes'}]}},
- {h:'So where is the multifamily housing that did not appear?',p:'<p>In the 54 tracts that changed most, roughly <b>380 to 500</b> pre-1950 houses in house-and-duplex zones might hold three or more homes if they were zoned like their apartment-zoned neighbors.</p><p class="m">An extrapolation from the zoning lines, not a count of blocked projects. <a href="#map" data-open-map>Open the interactive tract map ↓</a></p>',
-  v:{t:'stats',title:'The gap, estimated',items:[{b:'54',s:'tracts where renting rose 10+ points or relative income fell 15%+',c:'blue'},{b:'380–500',s:'pre-1950 houses that might hold 3+ homes under nearby apartment zoning',c:'orange'},{b:'0.4% vs 2.0%',s:'older homes with 3+ units in changed tracts: house-zoned vs. more apartment zoning',c:'teal'}]}},
- {h:'Why does no one ask to rezone?',p:'<p>Every decided multifamily or mixed-use rezoning from 2020 to 2026 was approved: 37 of 37. But few are filed. A request must fit the surrounding property or risk being spot zoning, so blocks that have not changed produce no requests.</p><p>Until the SB840 code amendments, apartment rules generally allowed 29 units per acre, required 30 to 40% open space and 1.5 parking spaces per unit, which blocked conversions of existing properties.</p>',
-  v:{t:'bars',title:'Multifamily rezoning filings per 100,000 residents a year',sub:'Slower growth may explain part of the gap.',rows:[{l:'El Paso',v:0.9,c:'orange'},{l:'Dallas',v:1.6,c:'gray'},{l:'Fort Worth',v:2.2,c:'gray'},{l:'Austin',v:9.3,c:'blue'}],max:10,left:120}},
+  v:{t:'houses',groups:[{l:'Apartment-zoned side',n:9,c:'green',s:'in 100 older homes hold 3+ units'},{l:'House or duplex side',n:2,c:'orange',s:'in 100 older homes hold 3+ units'}]},title:'Same blocks, different rules',sub:'Each house is 1 of 100 older homes.'},
+ {h:'Older houses show it most',p:'<p>Among houses built before 1950, the ones most likely to be divided, the gap widens: about 11 in 100 on the apartment side and 1 in 100 on the other.</p><p class="m">Exact rates: 10.6% against 1.2%. At 250 feet from the line the first gap holds (about 7% against 2%).</p>',
+  v:{t:'houses',groups:[{l:'Apartment-zoned side',n:10.6,c:'green',s:'in 100 pre-1950 homes'},{l:'House or duplex side',n:1.2,c:'orange',s:'in 100 pre-1950 homes'}]},title:'Pre-1950 homes holding 3+ units',sub:'Each house is 1 of 100 homes.'},
+ {h:'So where is the housing that did not appear?',p:'<p>In the 54 tracts that changed most, roughly <b>380 to 500</b> pre-1950 houses in house-and-duplex zones might hold three or more homes if they were zoned like their apartment-zoned neighbors.</p><p class="m">An extrapolation from the zoning lines, not a count of blocked projects. <a href="#map" data-open-map>Open the interactive tract map ↓</a></p>',
+  v:{t:'stats',items:[{b:'54',s:'tracts where renting rose 10+ points or relative income fell 15%+',c:'k'},{b:'380–500',s:'pre-1950 houses that might hold 3+ homes under nearby apartment zoning',c:'s'},{b:'0.4% vs 2.0%',s:'older homes with 3+ units in changed tracts: house-zoned vs. more apartment zoning',c:'m'}]},title:'The gap, estimated'},
+ {h:'Why does no one ask to rezone?',p:'<p>Every decided multifamily or mixed-use rezoning from 2020 to 2026 was approved: <b>37 of 37</b>. But few are filed. A request must fit the surrounding property or risk being spot zoning, so blocks that have not changed produce no requests.</p><p>Until the SB840 code amendments, apartment rules generally allowed 29 units per acre, required 30 to 40% open space and 1.5 parking spaces per unit, which blocked conversions of existing properties.</p>',
+  v:{t:'lolly',rows:[{l:'El Paso',v:.9,c:'orange'},{l:'Dallas',v:1.6,c:'gray'},{l:'Fort Worth',v:2.2,c:'gray'},{l:'Austin',v:9.3,c:'blue'}],max:10,step:2,L:120},title:'Multifamily rezoning filings per 100,000 residents a year',sub:'Slower growth may explain part of the gap.'},
  {h:'The city saw conversion coming, and held the line',p:'<p>A 1982 city study of the Arizona–Rio Grande area found most of its multifamily units came from large old houses converted to apartments and boarding houses. On December 8, 1981, Council kept low-density zoning on the blocks with the most single-family homes.</p><p>The two tracts covering the area have barely added homes since.</p>',
-  v:{t:'stats',title:'Arizona–Rio Grande tracts, 1970 to 2015–19',items:[{b:'3,297 → 3,320',s:'housing units',c:'blue'},{b:'9,287 → 7,464',s:'residents',c:'orange'},{b:'65% → 66%',s:'renter share',c:'gray'},{b:'61% → 50%',s:'multifamily share',c:'teal'}]}},
- {h:'A look back to 1960',p:'<p>1960 census tables show housing condition. Tracts already worn in 1960 changed least afterward: they were mostly rented and multifamily already. The biggest slide in relative income came in the middle group, neighborhoods aging into transition.</p><p class="m">Correlation from 46 tracts; 1960 tracts were fitted to 2010 boundaries by area. Relative income change: −21.9%, −30.7%, −10.6%.</p>',
-  v:{t:'gbars',title:'Change in renter and multifamily share, 1970 to 2015–19',sub:'Tracts in thirds by 1960 housing in poor condition (3%, 13%, 40% on average).',cats:['Least worn in 1960','Middle','Most worn in 1960'],series:[{n:'Renter share (points)',c:'orange',v:[11.4,12.7,0.5]},{n:'Multifamily share (points)',c:'teal',v:[8.5,7.3,-0.8]}],max:15,plus:true,left:150}}
+  v:{t:'stats',items:[{b:'3,297 → 3,320',s:'housing units, 1970 to 2015–19',c:'k'},{b:'9,287 → 7,464',s:'residents',c:'s'},{b:'65% → 66%',s:'renter share',c:'l'},{b:'61% → 50%',s:'multifamily share',c:'m'}]},title:'Arizona–Rio Grande tracts, 1970 to 2015–19'},
+ {h:'A look back to 1960',p:'<p>1960 census tables show housing condition. Tracts already worn in 1960 changed least afterward: they were mostly rented and multifamily already. The biggest slide in relative income came in the middle group, neighborhoods aging into transition.</p><p class="m">From 46 tracts; 1960 tracts were fitted to 2010 boundaries by area. Relative income change: −21.9%, −30.7%, −10.6%.</p>',
+  v:{t:'dumb',rows:[{l:'Least worn in 1960',a:11.4,b:8.5},{l:'Middle',a:12.7,b:7.3},{l:'Most worn in 1960',a:.5,b:-.8}],names:[{n:'Renter share',c:'orange'},{n:'Multifamily share',c:'green'}],xr:[-4,16],step:4,unit:'',L:150,lw:140,rh:62},title:'Change in renter and multifamily share, 1970 to 2015–19 (points)',sub:'Tracts in thirds by 1960 housing in poor condition (3%, 13%, 40% on average).'}
  ],
- after:()=>{const d=h('div',{id:'map',class:'card',style:'margin-top:24px;padding:16px'},'<h3 style="font-size:22px">Explore every El Paso tract</h3><p class="note" style="margin:4px 0 10px">Switch layers to see where the path ran, where zoning is mostly house or duplex, and where houses might hold more homes.</p>');const b=h('button',{class:'btn',type:'button'},'Load the interactive map');d.appendChild(b);b.onclick=()=>{b.remove();const f=h('iframe',{title:'El Paso tract map'});f.srcdoc=$('mapdata').textContent.replace(/<\\\/script/g,'</script');d.appendChild(f)};return d}},
-{id:'austin',tag:'Where the rules moved',place:'Austin, Texas',lead:'Austin faced the same pressure, and rezoned. East Austin changed socially, West Campus changed by zoning, and the permits show where the apartments went.',
- steps:[
+ after(){const d=document.createElement('div');d.id='map';d.className='card';d.style.cssText='margin-top:30px;padding:18px';d.innerHTML='<h3 style="font-size:1.3rem">Explore every El Paso tract</h3><p class="note" style="margin:6px 0 10px">Switch layers to see where the path ran, where zoning is mostly house or duplex, and where houses might hold more homes.</p>';const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Load the interactive map';d.appendChild(b);b.onclick=()=>{b.remove();const f=document.createElement('iframe');f.className='mapframe';f.title='El Paso tract map';f.srcdoc=$('mapdata').textContent.replace(/<\\\/script/g,'</script');d.appendChild(f)};return d}},
+{id:'austin',n:'02',col:'sky',tag:'Where the rules moved',place:'Austin, Texas',q:'What happens when a city rezones? East Austin changed socially, West Campus changed by zoning, and the permits show where the apartments went.',
+steps:[
  {h:'Apartments, by neighborhood and decade',p:'<p>Units permitted in new buildings of 5 or more units, by ZIP code. West Campus has been zoned for dense apartments since a 1958 plan, with high-rise incentives added in 2004. Central East and Riverside took off later.</p>',
-  v:{t:'gbars',title:'Units permitted in buildings of 5+ units',cats:['Central East\n(78702)','Riverside and\nMontopolis (78741)','West Campus\n(78705)'],series:[{n:'2000–09',c:'gray',v:[951,3108,2800]},{n:'2010–18',c:'blue',v:[3157,2869,1000]},{n:'2019+',c:'teal',v:[6159,5160,1125]}],max:6500,left:150,sh:17}},
+  v:{t:'bubbles',cols:['2000–09','2010–18','2019+'],rows:[{l:'Central East\n(78702)',c:'blue',v:[951,3157,6159]},{l:'Riverside and\nMontopolis (78741)',c:'orange',v:[3108,2869,5160]},{l:'West Campus\n(78705)',c:'green',v:[2800,1000,1125]}]},title:'Units permitted in buildings of 5+ units',sub:'Circle area is proportional to units.'},
  {h:'On land zoned for them',p:'<p>Matched to current zoning, large apartment buildings permitted through 2018 sit almost entirely on commercial, corridor and multifamily land. Almost none went on house-zoned lots.</p><p class="m">Zoning is today\'s, not at the time of the permit; about 85% of permits matched by address.</p>',
-  v:{t:'stats',title:'Where the large apartment buildings went',items:[{b:'≈22',s:'units, through 2018, on single-family-zoned lots (all in one ZIP)',c:'orange'},{b:'448 of ~580',s:'units in Central East 5+ unit buildings, 2019 to early 2024, sat in transit-oriented districts',c:'teal'}]}},
+  v:{t:'stats',items:[{b:'≈22',s:'units, through 2018, on single-family-zoned lots (all in one ZIP)',c:'s'},{b:'448 of ~580',s:'units in Central East 5+ unit buildings, 2019 to early 2024, sat in transit-oriented districts',c:'m'}]},title:'Where the large apartment buildings went'},
  {h:'One project, one rezoning',p:'<p>The large new project at 2511 Montopolis Drive needed land rezoned from commercial to allow housing. City staff had advised against a related land-use change, citing nearby industry. Council approved the rezoning on June 22, 2017, and permits followed in 2019.</p>',
-  v:{t:'stats',title:'Montopolis, 2511 Montopolis Drive',items:[{b:'2017',s:'Council approves rezoning for housing',c:'teal'},{b:'2019',s:'Permits follow',c:'blue'}]}},
+  v:{t:'timeline',y0:2015,y1:2021,ev:[{y:2017.5,c:'green',l:'Jun 2017\nCouncil approves rezoning'},{y:2019,c:'blue',l:'2019\nPermits follow'}]},title:'Montopolis, 2511 Montopolis Drive'},
  {h:'Two neighborhoods, two kinds of change',p:'<p>Central East shows reinvestment: incomes rose sharply with little change in renting. The main Montopolis tract is closer to the textbook path, with renting and multifamily share rising together as relative income slipped.</p>',
-  v:{t:'gbars',title:'Census tracts, 1990 to 2015–19',cats:['Central East:\nincome vs. county','Montopolis:\nincome vs. county','Central East:\nmultifamily share','Montopolis:\nmultifamily share'],series:[{n:'1990',c:'gray',v:[43,55,23,4]},{n:'2015–19',c:'teal',v:[73,50,38,37]}],max:80,unit:'%',left:160}}
+  v:{t:'dumb',rows:[{l:'Central East\nincome vs. county',a:43,b:73},{l:'Montopolis\nincome vs. county',a:55,b:50},{l:'Central East\nmultifamily share',a:23,b:38},{l:'Montopolis\nmultifamily share',a:4,b:37}],names:[{n:'1990',c:'gray'},{n:'2015–19',c:'green'}],xr:[0,80],step:20,unit:'%',L:150,rh:62},title:'Census tracts, 1990 to 2015–19'}
  ]},
-{id:'otr',tag:'The whole cycle',place:'Over-the-Rhine, Cincinnati',lead:'A historic downtown neighborhood that went from crowded rentals to emptiness to reinvestment. Sanborn fire-insurance maps and census records let us see it building by building, from 1900.',
- steps:[
- {h:'1900–1940: crowded, rented, and changing hands',p:'<p>Linking about 4,000 Sanborn map addresses to census households shows a neighborhood that was more than 80% renter in every year, rising to 91% by 1940. Households were large and lodgers common. Cincinnati adopted zoning in 1924.</p><p class="m">Crowding and lodging eased after 1924, but the 1924 federal immigration law also cut the foreign-born share, so these numbers cannot credit zoning.</p>',
-  v:{t:'line',title:'Over-the-Rhine, 1900–1940',x:['1900','1910','1920','1930','1940'],tabs:[{l:'Who lived there',d:1,leg:[],s:{t:'line',x:['1900','1910','1920','1930','1940'],ymax:100,unit:'%',R:110,marks:[{i:2.4,l:'Zoning, 1924'}],series:[{n:'Renting',c:'orange',v:[85.9,82.5,83.2,88.7,90.6]},{n:'Foreign-born',c:'blue',v:[23.2,21.5,15.5,11.7,7.5]},{n:'Lodgers',c:'gold',v:[3.9,9.8,9.0,6.4,3.5]}]}},{l:'Crowding',s:{t:'line',x:['1900','1910','1920','1930','1940'],ymax:5,unit:'',R:110,marks:[{i:2.4,l:'Zoning, 1924'}],series:[{n:'Persons per household',c:'teal',v:[3.88,4.22,3.8,3.09,2.9]}]}}]}},
+{id:'otr',n:'03',col:'lav',tag:'The whole cycle',place:'Over-the-Rhine, Cincinnati',q:'Can one neighborhood show the full cycle? A historic downtown area that went from crowded rentals to emptiness to reinvestment, seen building by building from 1900.',
+steps:[
+ {h:'1900–1940: crowded, rented, changing hands',p:'<p>Linking about 4,000 Sanborn map addresses to census households shows a neighborhood that was more than 80% renter in every year, rising to 91% by 1940. Households were large and lodgers common. Cincinnati adopted zoning in 1924.</p><p class="m">Crowding and lodging eased after 1924, but the 1924 federal immigration law also cut the foreign-born share, so these numbers cannot credit zoning.</p>',
+  v:{t:'tabs',tabs:[{l:'Who lived there',s:{t:'line',x:['1900','1910','1920','1930','1940'],ymax:100,unit:'%',R:130,marks:[{i:2.4,l:'ZONING 1924'}],series:[{n:'Renting',c:'orange',v:[85.9,82.5,83.2,88.7,90.6]},{n:'Foreign-born',c:'blue',v:[23.2,21.5,15.5,11.7,7.5]},{n:'Lodgers',c:'gold',v:[3.9,9.8,9.0,6.4,3.5]}]}},{l:'Crowding',s:{t:'line',x:['1900','1910','1920','1930','1940'],ymax:5,step:1,R:130,marks:[{i:2.4,l:'ZONING 1924'}],series:[{n:'People per household',c:'green',v:[3.88,4.22,3.8,3.09,2.9]}]}}]},title:'Over-the-Rhine, 1900–1940'},
  {h:'1970–1990: income falls and the neighborhood empties',p:'<p>From 1970 on we follow four census tracts that sit almost entirely inside the neighborhood, against Hamilton County. Income relative to the county fell from 28% to 16%. Population dropped from 13,300 to 8,300, and by 2008–12 nearly half of homes stood empty.</p>',
-  v:{t:'line',title:'Over-the-Rhine tracts vs. Hamilton County, 1970–2019',x:OTR70,tabs:[{l:'Income',d:1,s:{t:'line',x:OTR70,ymax:100,unit:'%',ref:100,refl:'County = 100',bands:[{a:0,b:2,l:'Decline',c:'orange'},{a:4,b:5,l:'Reinvestment',c:'teal'}],series:[{n:'Income vs. county',c:'blue',v:[28,23,16,23,37,73]}]}},{l:'Vacancy and renting',s:{t:'line',x:OTR70,ymax:100,unit:'%',bands:[{a:0,b:2,l:'Decline',c:'orange'},{a:4,b:5,l:'Reinvestment',c:'teal'}],series:[{n:'Renters',c:'orange',v:[95,96,97,97,88,75]},{n:'Empty homes',c:'gray',v:[20,24,26,32,46,40]}]}},{l:'Population',s:{t:'line',x:OTR70,ymax:15,unit:'k',bands:[{a:0,b:2,l:'Decline',c:'orange'},{a:4,b:5,l:'Reinvestment',c:'teal'}],series:[{n:'Residents (thousands)',c:'teal',v:[13.3,10.1,8.3,6.5,6.1,5.2]}]}}]}},
+  v:{t:'conn',pts:[{x:28,y:20,l:'1970',c:'blue',t:'1970: income 28% of county, 20% of homes empty'},{x:23,y:24,l:'1980',c:'blue',t:'1980: 23%, 24% empty'},{x:16,y:26,l:'1990',dy:20,dx:-4,c:'blue',t:'1990: 16%, 26% empty'},{x:23,y:32,l:'2000',dx:14,dy:6,c:'blue',t:'2000: 23%, 32% empty'},{x:37,y:46,l:'2008–12',dy:-14,c:'blue',t:'2008–12: 37%, 46% empty'},{x:73,y:40,l:'2015–19',dx:-12,dy:22,a:'end',c:'blue',t:'2015–19: 73%, 40% empty'}],xr:[0,80],yr:[10,50],xs:20,ys:10,xu:'%',yu:'%',xl:'Income relative to Hamilton County (county = 100%)',yl:'Homes standing empty',zones:[{x:10,y:48,l:'DECLINE'},{x:68,y:14,l:'RETURN'}]},title:'Income and empty homes, 1970 → 2015–19',sub:'Follow the arrows: the neighborhood fell, then refilled with higher incomes.'},
  {h:'Then the money arrives',p:'<p>Income relative to the county climbed from 23% in 2000 to 73% by 2015–19, and the renter share fell from 97% to 75%. Prices moved first and farthest: by 2008–12 home values had reached the county level, and by 2015–19 they were well above it.</p><p class="m">Home values rest on very few owners per tract in early years, and the 2000 value is missing from the source. Tracts take in a little more than the neighborhood; the last two periods are survey estimates.</p>',
-  v:{t:'line',title:'Prices turned before incomes did',x:OTR70,ymax:180,unit:'%',ref:100,refl:'County = 100',R:116,bands:[{a:0,b:2,l:'Decline',c:'orange'},{a:4,b:5,l:'Reinvestment',c:'teal'}],series:[{n:'Income',c:'blue',v:[28,23,16,23,37,73]},{n:'Rent',c:'orange',v:[58,48,43,50,65,84]},{n:'Home value',c:'teal',v:[39,17,37,null,91,162]}]}},
+  v:{t:'line',x:OTR,ymax:180,step:45,unit:'%',ref:100,refl:'County = 100',R:132,bands:[{a:0,b:2,l:'Decline',c:'orange'},{a:4,b:5,l:'Return',c:'green'}],series:[{n:'Income',c:'blue',v:[28,23,16,23,37,73]},{n:'Rent',c:'orange',v:[58,48,43,50,65,84]},{n:'Home value',c:'green',v:[39,17,37,null,91,162]}]},title:'Prices turned before incomes did',sub:'Relative to Hamilton County.'},
  {h:'A full cycle, with little change in building type',p:'<p>The neighborhood was almost all renter-occupied multifamily housing throughout, so the turnaround shows up in who lives there, not in what was built: multifamily share slipped only from 96% to 90%.</p><p class="m">This stop does not test zoning.</p>',
-  v:{t:'stats',title:'Over-the-Rhine tracts, 1970 to 2015–19',items:[{b:'28% → 73%',s:'income relative to county',c:'blue'},{b:'13,300 → 5,200',s:'residents',c:'orange'},{b:'97% → 75%',s:'renter share, 1990s peak to today',c:'teal'},{b:'96% → 90%',s:'multifamily share',c:'gray'}]}}
+  v:{t:'stats',items:[{b:'28% → 73%',s:'income relative to county',c:'k'},{b:'13,300 → 5,200',s:'residents',c:'s'},{b:'97% → 75%',s:'renter share, 1990s peak to today',c:'m'},{b:'96% → 90%',s:'multifamily share',c:'g'}]},title:'Over-the-Rhine tracts, 1970 to 2015–19'}
  ]},
-{id:'phl',tag:'A second parcel-level check',place:'Philadelphia, Pennsylvania',lead:'Philadelphia publishes assessor records for every parcel, with zoning, use and an exterior-condition rating. It lets us repeat the El Paso check, and ask whether condition follows zoning.',
- steps:[
+{id:'phl',n:'04',col:'salmon',tag:'A second parcel-level check',place:'Philadelphia, Pennsylvania',q:'Does the El Paso check hold elsewhere, and does condition follow zoning? Philadelphia publishes assessor records for every parcel, with zoning, use and an exterior-condition rating.',
+steps:[
  {h:'Renting without new homes',p:'<p>Screening 122 tracts the same way finds 9 with the full sequence, like Bustleton, where renting and multifamily share rose together. Others rent without adding multifamily housing: Oxford Circle, West Oak Lane and Upper Kensington. That is the signature the El Paso analysis looks for.</p>',
-  v:{t:'gbars',title:'Change in share of homes, 1970 to 2015–19',cats:['Bustleton','Oxford Circle','Upper Kensington','West Oak Lane'],series:[{n:'Renter share (points)',c:'orange',v:[17.7,24.3,26.6,8.3]},{n:'Multifamily share (points)',c:'teal',v:[20.4,-0.9,0,-1.4]}],max:30,plus:true,left:140}},
+  v:{t:'dumb',rows:[{l:'Bustleton',a:17.7,b:20.4},{l:'Oxford Circle',a:24.3,b:-.9},{l:'Upper Kensington',a:26.6,b:0},{l:'West Oak Lane',a:8.3,b:-1.4}],names:[{n:'Renter share',c:'orange'},{n:'Multifamily share',c:'green'}],xr:[-5,30],step:5,L:140,lw:140,rh:62},title:'Change in share of homes, 1970 to 2015–19 (points)'},
  {h:'Zoning shows up at the parcel level',p:'<p>Among house-size buildings built before 1950, the assessor codes about 4 in 100 as multifamily in single-family and rowhouse zones (245,072 parcels), against about 9 in 100 in multifamily zones (49,975). A gap in the same direction as El Paso\'s.</p><p class="m">Exact rates: 4.3% and 8.7%. Assessor categories record how a parcel is classified, not meter-verified units, and the comparison is not boundary-controlled.</p>',
-  v:{t:'picto',title:'Pre-1950 house-size parcels coded multifamily',sub:'Each square is 1 of 100 parcels.',groups:[{l:'Single-family and rowhouse zones',n:4.3,c:'orange',s:'in 100 parcels'},{l:'Multifamily zones',n:8.7,c:'teal',s:'in 100 parcels'}]}},
+  v:{t:'houses',groups:[{l:'Single-family and rowhouse zones',n:4.3,c:'orange',s:'in 100 parcels'},{l:'Multifamily zones',n:8.7,c:'green',s:'in 100 parcels'}]},title:'Pre-1950 house-size parcels coded multifamily',sub:'Each house is 1 of 100 parcels.'},
  {h:'But condition does not follow zoning',p:'<p>Older parcels with an exterior rating worse than the typical one are 7.0% in single-family zones and 9.4% in multifamily zones. The worn ones cluster in poorer neighborhoods like Strawberry Mansion (24% of older single-family-zoned parcels), whatever the zone.</p><p class="m">The condition scale is the assessor\'s own; codes above the most common one are read as "worse than typical" and have not been checked against the city\'s definitions.</p>',
-  v:{t:'bars',title:'Older parcels with worse-than-typical exterior condition',rows:[{l:'Single-family zones',v:7.0,c:'orange'},{l:'Multifamily zones',v:9.4,c:'teal'},{l:'Strawberry Mansion\n(single-family zoned)',v:23.7,c:'gray'}],max:30,unit:'%',left:170}}
+  v:{t:'lolly',rows:[{l:'Single-family zones',v:7.0,c:'orange'},{l:'Multifamily zones',v:9.4,c:'green'},{l:'Strawberry Mansion\n(single-family zoned)',v:23.7,c:'gray'}],max:30,step:10,unit:'%',L:170},title:'Older parcels with worse-than-typical exterior condition'}
  ]},
-{id:'mpls',tag:'A reform with a date',place:'Minneapolis, Minnesota',lead:'In 2020 Minneapolis allowed up to three homes on lots that had been single-family only. Permits show what happened next.',
- steps:[
+{id:'mpls',n:'05',col:'gold',tag:'A reform with a date',place:'Minneapolis, Minnesota',q:'What did a big zoning reform actually produce? In 2020 Minneapolis allowed up to three homes on lots that had been single-family only.',
+steps:[
  {h:'A visible response, a small one',p:'<p>In the lowest-density zone, permits for two- and three-unit buildings rose from 11 units in 2016–19 to 85 in 2020–26.</p><p class="m">Zoning is today\'s layer; the permit file starts in 2016 and misses conversions done without a permit.</p>',
-  v:{t:'cols',title:'Units in 2- and 3-unit permits, lowest-density zone',x:['2016–19','2020–26'],v:[11,85],ymax:100,cs:['gray','teal'],mark:1,markl:'Reform, 2020'}},
+  v:{t:'squares',cols:10,cell:19,groups:[{l:'2016–19',total:11,parts:[{n:11,c:'gray'}],big:'11',s:'units',c:'gray'},{l:'2020–26 (after the reform)',total:85,parts:[{n:85,c:'green'}],big:'85',s:'units',c:'green'}]},title:'Units in 2- and 3-unit permits, lowest-density zone',sub:'Each square is one home.'},
  {h:'The big buildings are elsewhere',p:'<p>About 25,000 of the roughly 27,100 housing units permitted since 2016 were in buildings of 10 or more units, mostly in mixed-use, corridor and downtown districts.</p>',
-  v:{t:'stats',title:'Units permitted in Minneapolis since 2016',items:[{b:'24,900',s:'in buildings of 10+ units',c:'blue'},{b:'2,200',s:'in smaller buildings',c:'teal'}]}},
- {h:'Could rental licenses reveal hidden conversions?',p:'<p>We matched 23,332 active rental licenses to assessor parcels. Licenses and the assessor agree: they do not reveal hidden extra units.</p><p class="m">About 71% of licenses matched a parcel by address; owner details were left out.</p>',
-  v:{t:'stats',title:'Older houses, licensed rental units',items:[{b:'0.05%',s:'of older single-unit houses are licensed for 2+ rental units (56,775 houses)',c:'orange'},{b:'0.6%',s:'of older duplexes are licensed for 3+ units',c:'teal'}]}}
+  v:{t:'squares',cols:10,cell:21,groups:[{l:'All units permitted since 2016',total:100,parts:[{n:92,c:'blue'},{n:8,c:'orange'}],big:'92 in 100',s:'are in buildings of 10+ units\n(24,900 of ~27,100)',c:'blue'}]},title:'Where Minneapolis added homes',sub:'Each square is 1 in 100 units permitted.'},
+ {h:'Could rental licenses reveal hidden conversions?',p:'<p>We matched 23,332 active rental licenses to assessor parcels. Licenses and the assessor agree: they do not reveal hidden extra units. Only 0.05% of older single-unit houses are licensed for 2+ rental units (56,775 houses), and 0.6% of older duplexes for 3+.</p><p class="m">About 71% of licenses matched a parcel by address; owner details were left out.</p>',
+  v:{t:'dotfield',cols:60,n:2271,hl:[1503],hlabel:'about 1 dot = the ~28 older houses\nlicensed for 2+ rental units',cap:'Each dot = 25 older single-unit houses in Minneapolis (56,775 houses).'},title:'Hidden conversions would show up here. Almost none do.'}
  ]},
-{id:'sea',tag:'The fastest response',place:'Seattle, Washington',lead:'In July 2019 Seattle let owners in its house zones build two accessory units per lot, such as backyard cottages and basement apartments. The permits answered quickly.',
- steps:[
+{id:'sea',n:'06',col:'green',tag:'The fastest response',place:'Seattle, Washington',q:'How fast do builders respond when the rule changes? In July 2019 Seattle let owners in its house zones build two accessory units per lot, such as backyard cottages and basement apartments.',
+steps:[
  {h:'Multi-unit permits take over the house zones',p:'<p>Before 2019, the permits that added several units supplied a small share of the new homes in house-zoned areas. After the rule took effect, they supplied most of them.</p><p class="m">Seattle adopted the reform on July 1, 2019; it took effect August 8, 2019.</p>',
-  v:{t:'cols',title:'Share of new units from multi-unit permits, house zones',x:['2010–14','2015–18','2019','2020','2021–25'],v:[8,17,23,39,63],unit:'%',ymax:80,cs:['gray','gray','blue','teal','teal'],mark:2,markl:'ADU reform adopted, 2019'}},
+  v:{t:'line',x:['2010–14','2015–18','2019','2020','2021–25'],ymax:80,step:20,unit:'%',area:true,R:150,marks:[{i:2,l:'REFORM 2019'}],series:[{n:'Multi-unit permits',c:'green',v:[8,17,23,39,63]}]},title:'Share of new units from multi-unit permits, house zones'},
  {h:'Mostly accessory units',p:'<p>About 9 in 10 of those units were accessory dwelling units: backyard cottages and basement or in-law apartments added to lots that already had a house.</p><p class="m">Zoning is as recorded in the permit file, and many recent permits have no zoning recorded, so this covers only permits with a house zone. 2025 is a partial year.</p>',
-  v:{t:'stats',title:'Units from multi-unit permits in house zones, 2021–25',items:[{b:'4,719',s:'units in permits adding 2+ units',c:'blue'},{b:'4,184',s:'of them accessory dwelling units (about 9 in 10)',c:'teal'}]}}
+  v:{t:'houses',cols:5,cell:46,total:10,groups:[{l:'Units from multi-unit permits in house zones, 2021–25',n:9,c:'green',s:'in 10 were accessory units (4,184 of 4,719)'}]},title:'What got built',sub:'Each house is 1 in 10 of those units.'}
  ]}
 ];
+const STAGE_FN={slope,scatter,houses,lolly,dumb,bubbles,squares,dotfield,conn,timeline,rings,line};
+function drawV(st,box){ // st: step spec
+ const v=st.v;let h='';
+ const head=`<div class="ttl">${st.title||''}</div>${st.sub?`<div class="sub">${st.sub}</div>`:''}`;
+ if(v.t=='tabs'){h=`<div class="ttl">${st.title}</div><div class="pills tabs" id="tb_${box.id}">${v.tabs.map((t,i)=>`<button data-i="${i}" class="${i==0?'on':''}">${t.l}</button>`).join('')}</div><div class="tbody"></div>`;box.innerHTML=h;
+  const go=i=>{box.querySelector('.tbody').innerHTML=line(v.tabs[i].s);box.querySelectorAll('.tabs button').forEach((b,k)=>b.classList.toggle('on',k==i))};go(0);box.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(+b.dataset.i));return}
+ if(v.t=='stats')h=head+stats(v);else h=head+STAGE_FN[v.t](v);
+ if(st.leg)h+=`<div class="legend">${st.leg.map(l=>`<span><i style="background:${CL[l[0]]}"></i>${l[1]}</span>`).join('')}</div>`;
+ if(v.t=='dumb')h+=''; box.innerHTML=h}
+function buildStop(S){
+ const sec=document.createElement('section');sec.className='sec stop';sec.id=S.id;
+ sec.innerHTML=`<div class="wrap"><div class="band" style="background:var(--${S.col})"></div><div class="stopbar"><span class="num">${S.n}</span><div><span class="sticker">${S.tag}</span><h2>${S.place}</h2><p class="q">${S.q}</p></div></div><div class="scrolly"><div class="steps"></div><div class="card stage"></div></div></div>`;
+ const steps=sec.querySelector('.steps'),stage=sec.querySelector('.stage');stage.id='st_'+S.id;
+ S.steps.forEach((st,i)=>{const d=document.createElement('div');d.className='step';d.innerHTML=`<div class="card"><span class="no">${S.n} · ${i+1} OF ${S.steps.length}</span><h3>${st.h}</h3>${st.p}</div>`;steps.appendChild(d)});
+ $('stops').appendChild(sec);
+ let cur=-1;const set=i=>{if(i==cur)return;cur=i;steps.querySelectorAll('.step').forEach((d,k)=>d.classList.toggle('on',k==i));drawV(S.steps[i],stage)};
+ set(0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set([...steps.children].indexOf(e.target))}),{rootMargin:matchMedia('(max-width:900px)').matches?'-62% 0px -12% 0px':'-40% 0px -45% 0px'});
+ [...steps.children].forEach(d=>io.observe(d));
+ if(S.after)sec.querySelector('.wrap').appendChild(S.after());
+}
 STOPS.forEach(buildStop);
-/* ---------- route map ---------- */
+
+/* ===== hero map ===== */
 const GEO={elpaso:[31.76,-106.49,'El Paso'],austin:[30.27,-97.74,'Austin'],otr:[39.10,-84.51,'Cincinnati'],phl:[39.95,-75.17,'Philadelphia'],mpls:[44.98,-93.27,'Minneapolis'],sea:[47.61,-122.33,'Seattle']};
 const OUT=[[48.9,-123],[49,-95],[48.5,-93],[47.5,-90],[46.7,-84.5],[45.8,-83.5],[43.6,-82.5],[42.9,-82.4],[42,-83.1],[41.7,-81],[42.5,-79],[43.3,-79],[43.6,-76.5],[45,-74.7],[45,-71.5],[47.3,-69],[47.4,-68],[45.3,-67],[44.5,-67],[43.5,-70.3],[42,-70.5],[41.5,-70],[41.2,-72],[40.5,-74],[39,-74.8],[38,-75.3],[37,-76],[35.2,-75.5],[34.5,-77],[33,-79],[32,-80.8],[30.7,-81.4],[28.5,-80.5],[25.5,-80.3],[25.3,-81.1],[27,-82.5],[29,-83],[30,-84],[29.9,-85.5],[30.3,-87],[30.2,-89.5],[29.2,-90],[29.5,-92],[29.7,-93.8],[28.5,-96.5],[26,-97.2],[26,-99.2],[27.5,-99.5],[29,-100.8],[29.8,-102.3],[29.5,-103.2],[31,-104.5],[31.8,-106.5],[31.3,-108.2],[31.3,-111],[32.5,-114.8],[32.5,-117.1],[34.4,-120.5],[36.6,-121.9],[38,-123],[40.4,-124.4],[42,-124.2],[46.2,-124],[48.4,-124.7]];
-(function(){const r=$('route'),W=640,H=250,P=(la,lo)=>[20+(lo+125)/59*600,22+(50-la)/25.5*215];
- r.innerHTML='<div class="rin"><div class="rmap"></div><div class="rchips"></div></div>';const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);r.querySelector('.rmap').appendChild(s);const chips=r.querySelector('.rchips');
- el(s,'path',{d:'M'+OUT.map(p=>P(p[0],p[1]).join(' ')).join('L')+'Z',fill:'var(--soft)',stroke:'var(--line)','stroke-width':2});
- const ids=STOPS.map(x=>x.id),pts=ids.map(i=>P(GEO[i][0],GEO[i][1])),arcs=[];
- for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-40-Math.abs(a[0]-b[0])*.1;arcs.push(el(s,'path',{d:`M${a[0]} ${a[1]}Q${mx} ${my} ${b[0]} ${b[1]}`,fill:'none',stroke:'var(--ink)','stroke-width':3,'stroke-dasharray':'3 8',opacity:.35}))}
- const dots={},cs={};ids.forEach((id,i)=>{dots[id]=el(s,'circle',{cx:pts[i][0],cy:pts[i][1],r:9,fill:'var(--card)',stroke:'var(--ink)','stroke-width':3.5});
-  const c=h('button',{class:'chip',type:'button'},`${i+1} · ${GEO[id][2]}`);c.onclick=()=>document.getElementById(id).scrollIntoView();chips.appendChild(c);cs[id]=c});
- const plane=el(s,'g',{style:`transition:transform 1.1s cubic-bezier(.4,.1,.2,1);transform:translate(${pts[0][0]}px,${pts[0][1]}px)`});el(plane,'path',{d:'M-17 5L19 -2L-17 -12L-10 -3Z',fill:'var(--orange)',stroke:'var(--card)','stroke-width':2.5,transform:'translate(0,-26)'});
- const act=id=>{const i=ids.indexOf(id);plane.style.transform=`translate(${pts[i][0]}px,${pts[i][1]}px)`;ids.forEach((k,j)=>{dots[k].setAttribute('fill',j<=i?'var(--ink)':'var(--card)');cs[k].classList.toggle('on',j==i);cs[k].classList.toggle('seen',j<i);if(j>0){arcs[j-1].setAttribute('opacity',j<=i?.9:.35);arcs[j-1].setAttribute('stroke-dasharray',j<=i?'':'3 8')}});if(chips.scrollWidth>chips.clientWidth)chips.scrollTo({left:cs[id].offsetLeft-60,behavior:'smooth'})};
- act('elpaso');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)act(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});ids.forEach(id=>{const t=document.getElementById(id);t&&io.observe(t)})})();
-/* ---------- lifecycle street ---------- */
-const STG=[
- {t:'1 · Single-family',p:'A neighborhood of owner-occupied houses, built for families.',inc:100,ren:15,mul:5},
- {t:'2 · Income slips',p:'As homes age, they pass to buyers and renters with lower incomes than the county. This is the earliest signal.',inc:80,ren:15,mul:5},
- {t:'3 · Renting rises',p:'Owners sell to landlords. Houses are rented, but the number of homes stays the same.',inc:75,ren:60,mul:5},
- {t:'4 · More units',a:'Where zoning allows, apartments are built and large houses divided.',b:'Where zoning blocks it, no new units appear. Hypothesis: households double up in the same houses.',ia:75,ib:72,ra:55,rb:62,ma:35,mb:5},
- {t:'5 · The outcome',a:'Renewal and reinvestment on the same land. Some owners return.',b:'Hypothesis: houses wear down with little reason to invest. Not tested here.',ia:90,ib:62,ra:45,rb:66,ma:40,mb:5}];
-const LOT=(st,z)=>{const O='o',R='r',A='a',W='w';if(st==0||st==1)return Array(10).fill(O);const base=[O,O,R,R,O,R,O,R,R,O];if(st==2)return[R,O,R,R,O,R,O,R,R,O];
- if(st==3)return z=='allow'?[R,O,A,R,O,A,O,R,A,O]:[R,O,R,R,O,R,O,R,R,O];
- return z=='allow'?[O,O,A,A,O,A,O,R,A,O]:[R,O,W,R,O,W,O,R,W,O]};
-let stage=0,zone='allow';
-function street(){const s=$('street');s.innerHTML='';const lots=LOT(stage,zone),dbl=stage==3&&zone=='block'||stage==4&&zone=='block';
- el(s,'line',{x1:0,x2:600,y1:160,y2:160,stroke:'var(--ink)','stroke-width':2});
- lots.forEach((k,i)=>{const g=el(s,'g',{transform:`translate(${i*60+4},0)`,class:'fade',style:`animation-delay:${i*30}ms`});
-  const col=k=='o'?C.teal:k=='r'?C.orange:k=='a'?C.blue:C.gray,fillB=k=='w'?'var(--gray)':'var(--card)';
-  if(k=='a'){el(g,'rect',{x:2,y:50,width:48,height:110,rx:4,fill:fillB,stroke:col,'stroke-width':3});for(let r=0;r<4;r++)for(let c=0;c<3;c++)el(g,'rect',{x:9+c*14,y:60+r*24,width:9,height:13,rx:2,fill:col,opacity:.55})}
-  else{el(g,'rect',{x:5,y:112,width:42,height:48,rx:3,fill:fillB,stroke:col,'stroke-width':3});el(g,'path',{d:'M1 114L26 88L51 114Z',fill:col,opacity:k=='w'?.7:1});el(g,'rect',{x:21,y:134,width:11,height:26,rx:2,fill:col});
-   if(k=='r'){el(g,'line',{x1:50,x2:50,y1:128,y2:160,stroke:'var(--ink)','stroke-width':2});el(g,'rect',{x:42,y:122,width:20,height:11,rx:2,fill:'var(--orange)'})}
-   if(k=='w'){el(g,'path',{d:'M9 120l12 12M21 120L9 132M33 120l8 8',stroke:'var(--ink)','stroke-width':2.2})}}
-  const n=k=='a'?4:dbl&&k!='o'?2:1;for(let d=0;d<n;d++)el(g,'circle',{cx:(k=='a'?14:20)+d*(k=='a'?10:11),cy:182,r:4.6,fill:k=='a'?C.blue:'var(--ink)',opacity:.85})});
- const S=STG[stage],a=stage>=3;$('lifeT').textContent=S.t;$('lifeP').textContent=a?(zone=='allow'?S.a:S.b):S.p;
- const v=a?[zone=='allow'?S.ia:S.ib,zone=='allow'?S.ra:S.rb,zone=='allow'?S.ma:S.mb]:[S.inc,S.ren,S.mul];['i','r','m'].forEach((k,j)=>{$('b'+k).style.width=v[j]+'%';$('m'+k).textContent=v[j]+'%'});
- document.querySelectorAll('#stages button').forEach((b,i)=>b.classList.toggle('on',i==stage));document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z==zone))}
-(function(){const sb=$('stages');['Single-family','Income slips','Renting rises','More units','Outcome'].forEach((t,i)=>{const b=h('button',{type:'button'},`<b>${i+1}</b>${t}`);b.onclick=()=>{stage=i;street()};sb.appendChild(b)});document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{zone=b.dataset.z;if(stage<3)stage=3;street()});street()})();
-/* ---------- across the country ---------- */
-(function(){const a=h('div',{});$('across1').appendChild(bars({rows:[{l:'El Paso',v:97},{l:'Albuquerque',v:96},{l:'Austin',v:90},{l:'Tucson',v:86},{l:'Houston',v:77},{l:'Minneapolis\n(Hennepin)',v:74}].map(r=>({...r,c:'teal'})),max:100,unit:'%',left:120,rh:44}));
- $('across2').appendChild(gbars({cats:['Philadelphia','Houston','Tucson','Minneapolis\n(Hennepin)','All seven\ncounties'],series:[{n:'Multifamily rose 10+ points',c:'teal',v:[1.09,.67,1.11,1.58,1.0]},{n:'Multifamily rose under 5',c:'orange',v:[.14,.13,.61,.92,.27]}],max:2,left:110,sh:16}));
- $('across2').insertAdjacentHTML('beforeend','<div class="legend" style="margin-top:6px"><span><i style="background:var(--teal)"></i>Multifamily rose 10+ points</span><span><i style="background:var(--orange)"></i>Rose under 5</span></div><p class="note" style="margin:6px 2px 0">Seven counties (214 and 96 tracts). Consistent with housing pressure absorbed inside existing homes, but it does not isolate zoning, and El Paso is too small a group to test this way.</p>')})();
-/* ---------- rents and values ---------- */
-(function(){const X=OTR70,W={t:'line',x:X,ymax:180,ref:100,refl:'County = 100',unit:'%',R:116};
- const tabs={ep:{l:'El Paso (30 changed tracts)',leg:[],s:{...W,ymax:180,series:[{n:'Rent',c:'orange',v:[165.3,118.9,105.7,99.2,89.6,88.1]},{n:'Home value',c:'teal',v:[94.5,83.4,78.1,73.2,71.9,69.8]},{n:'Income',c:'blue',v:[117.4,99.9,88.4,80.3,73.0,72.0]}],note:'Median tract, relative to the county (= 100), among the 30 tracts where income fell and renting rose.'}},
- otr:{l:'Over-the-Rhine',s:{...W,series:[{n:'Rent',c:'orange',v:[58,48,43,50,65,84]},{n:'Home value',c:'teal',v:[39,17,37,null,91,162]},{n:'Income',c:'blue',v:[28,23,16,23,37,73]}],note:'Four tracts relative to Hamilton County (= 100). Home values rest on very few owners; the 2000 value is missing from the source.'}}};
- const T=$('moneyTabs'),draw=k=>{[...T.children].forEach(b=>b.classList.toggle('on',b.dataset.k==k));$('moneyChart').innerHTML='';$('moneyLeg').innerHTML='';$('moneyChart').appendChild(line(tabs[k].s));if(tabs[k].s.note)$('moneyChart').appendChild(h('p',{class:'note',style:'margin:4px 6px'},tabs[k].s.note))};
- Object.keys(tabs).forEach(k=>{const b=h('button',{class:'pill',type:'button','data-k':k},tabs[k].l);b.onclick=()=>draw(k);T.appendChild(b)});
- let done=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!done){done=true;draw('ep')}},{rootMargin:'150px'}).observe($('money'))})();
-document.addEventListener('click',e=>{const a=e.target.closest('[data-open-map]');if(a){e.preventDefault();const m=$('map');m.scrollIntoView();const b=m.querySelector('button.btn');b&&b.click()}});
+(function(){const P=(la,lo)=>[24+(lo+125)/59*590,16+(50-la)/25.5*250];const ids=STOPS.map(s=>s.id),pts=ids.map(i=>P(GEO[i][0],GEO[i][1]));
+ let o=`<path d="M${OUT.map(p=>P(p[0],p[1]).join(' ')).join('L')}Z" fill="${PA.gold}" stroke="#111" stroke-width="3" stroke-linejoin="round"/>`;let path='';
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-40-Math.abs(a[0]-b[0])*.12;const d=`M${a[0]} ${a[1]}Q${mx} ${my} ${b[0]} ${b[1]}`;path+=(i==1?d:d.replace(/^M[\d.]+ [\d.]+/,''));o+=`<path d="${d}" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>`}
+ ids.forEach((id,i)=>{const [x,y]=pts[i],lab=GEO[id][2],dx=id=='phl'?10:id=='otr'?-10:id=='elpaso'?-8:10,an=id=='otr'||id=='elpaso'?'end':'start',dy=id=='phl'?20:id=='otr'?18:id=='sea'?-12:id=='mpls'?-12:id=='elpaso'?22:18;
+  o+=`<a href="#${id}"><circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="#111" stroke-width="3"/>`+`<text x="${x}" y="${y+5}" text-anchor="middle" style="font:400 13px 'Archivo Black'">${i+1}</text>`+`<text x="${x+dx}" y="${y+dy}" text-anchor="${an}" style="font:700 11px 'IBM Plex Mono';text-transform:uppercase;paint-order:stroke;stroke:#fce083;stroke-width:4px">${lab}</text></a>`});
+ o+=`<g><path d="M-14 6L16 -1L-14 -10L-8 -2Z" fill="${CL.orange}" stroke="#111" stroke-width="2.5"><animateMotion dur="16s" repeatCount="indefinite" rotate="auto" path="${path}"/></path></g>`;
+ $('heromap').innerHTML=o})();
+
+/* ===== zooming out + prices ===== */
+$('across1').innerHTML=rings({items:[{l:'El Paso',v:97,c:'green'},{l:'Albuquerque',v:96,c:'green'},{l:'Austin',v:90,c:'green'},{l:'Tucson',v:86,c:'blue'},{l:'Houston',v:77,c:'blue'},{l:'Minneapolis\n(Hennepin)',v:74,c:'orange'}]});
+$('across2').innerHTML=dumb({rows:[{l:'Philadelphia',a:.14,b:1.09},{l:'Houston',a:.13,b:.67},{l:'Tucson',a:.61,b:1.11},{l:'Minneapolis\n(Hennepin)',a:.92,b:1.58},{l:'All seven\ncounties',a:.27,b:1.0}],names:[{n:'Multifamily up <5 pts',c:'orange'},{n:'Up 10+ pts',c:'green'}],xr:[0,2],step:.5,unit:'',L:120,lw:200,rh:56})+'<p class="note" style="margin:6px 2px 0">Persons per household fell more where multifamily rose: consistent with housing pressure absorbed inside existing homes where it could not be added. Seven counties, 214 and 96 tracts.</p>';
+const MONEY={ep:{l:'El Paso (30 changed tracts)',s:{x:OTR,ymax:180,step:45,unit:'%',ref:100,refl:'County = 100',R:132,between:[0,1],betweenC:'gold',series:[{n:'Rent',c:'orange',v:[165.3,118.9,105.7,99.2,89.6,88.1]},{n:'Income',c:'blue',v:[117.4,99.9,88.4,80.3,73.0,72.0]},{n:'Home value',c:'green',v:[94.5,83.4,78.1,73.2,71.9,69.8]}]},note:'Median tract, relative to the county (= 100), among the 30 tracts where income fell and renting rose.'},
+ otr:{l:'Over-the-Rhine',s:{x:OTR,ymax:180,step:45,unit:'%',ref:100,refl:'County = 100',R:132,series:[{n:'Rent',c:'orange',v:[58,48,43,50,65,84]},{n:'Income',c:'blue',v:[28,23,16,23,37,73]},{n:'Home value',c:'green',v:[39,17,37,null,91,162]}]},note:'Four tracts vs. Hamilton County. The 2000 home value is missing from the source.'}};
+(function(){const tb=$('moneyTabs'),box=$('moneyChart');const go=k=>{box.innerHTML=line(MONEY[k].s)+`<p class="note">${MONEY[k].note}</p>`;tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==k))};
+ tb.innerHTML=Object.keys(MONEY).map((k,i)=>`<button data-k="${k}" class="${i?'':'on'}">${MONEY[k].l}</button>`).join('');tb.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.k));go('ep');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(tb.querySelector('.on').dataset.k);io.disconnect()}}),{threshold:.3});io.observe(box)})();
+
+/* ===== nav, tooltip, map link ===== */
+buildLife();
+(function(){const chips=[...document.querySelectorAll('.nav .chip')],secs=chips.map(c=>document.getElementById(c.dataset.k));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=e.target.id;let hit=false;chips.forEach(c=>{const on=c.dataset.k==k;c.classList.toggle('on',on);if(on){hit=true;c.scrollIntoView({block:'nearest',inline:'center'})}else c.classList.toggle('seen',!hit&&false)});}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&io.observe(s))})();
+const tip=$('tip');document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(innerWidth-250,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}else tip.style.opacity=0});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open-map]');if(a){e.preventDefault();const m=$('map');m.scrollIntoView();const b=m.querySelector('button');b&&b.click()}});
 </script></body></html>

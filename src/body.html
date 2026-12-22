@@ -1,0 +1,65 @@
+<nav class="nav" id="nav"><div class="in"><span class="logo">Neighborhood life cycles</span><a class="chip" href="#life" data-k="life">The story</a><a class="chip" href="#elpaso" data-k="elpaso">1 El Paso</a><a class="chip" href="#austin" data-k="austin">2 Austin</a><a class="chip" href="#otr" data-k="otr">3 Cincinnati</a><a class="chip" href="#phl" data-k="phl">4 Philadelphia</a><a class="chip" href="#mpls" data-k="mpls">5 Minneapolis</a><a class="chip" href="#sea" data-k="sea">6 Seattle</a><a class="chip" href="#money" data-k="money">Prices</a><a class="chip" href="#adds-up" data-k="adds-up">Takeaways</a></div></nav>
+
+<header class="hero"><div class="wrap"><div class="grid"><div>
+<span class="sticker">A field guide</span>
+<h1 style="margin-top:14px">The life of a <span class="hl">neighborhood</span> and what the rules do to it</h1>
+<p class="lede">Older neighborhoods tend to follow a path. Incomes slip, homes turn into rentals, and apartments follow, unless zoning says no. No single city shows the whole story, so we fly to six, each with the best evidence for one part of it.</p>
+<p style="margin-top:22px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#life">Start with one street ↓</a><a class="btn w" href="#adds-up">Skip to the takeaways</a></p></div>
+<div class="card mapcard"><svg id="heromap" viewBox="0 0 640 300" role="img" aria-label="Flight path across six US cities"></svg><div class="eyebrow" style="padding:2px 6px 8px">Flight plan · tap a stop</div></div></div>
+<div class="stats3">
+<div class="sb m"><b>43 of 45</b><span>El Paso tracts that began as mostly owner-occupied houses lost income relative to the county</span></div>
+<div class="sb g"><b>9 vs 2</b><span>older houses per 100 holding 3+ units, on either side of the same El Paso zoning line</span></div>
+<div class="sb s"><b>8% → 63%</b><span>Seattle: share of new homes in house zones coming from multi-unit permits after the 2019 reform</span></div>
+</div></div></header>
+
+<section class="sec" id="life"><div class="wrap">
+<div class="eyebrow">The story, in one street</div>
+<h2>Who lives here <span class="hl l">changes first.</span> The buildings change later, if they're allowed to.</h2>
+<p class="dek">Researchers have described this path since the 1930s. Scroll through five steps on one imaginary block, and watch both the people and the buildings. Then flip the switch: what if the rules block change?</p>
+<div class="scrolly"><div class="steps" id="lifesteps"></div>
+<div class="card stage lifebox"><div class="top"><span class="ttl" id="lifettl"></span>
+<div class="pills" id="zsw"><button class="on" data-z="allow">Rules allow change</button><button data-z="block">Rules block change</button></div></div>
+<svg class="street" id="street" viewBox="0 0 960 330" role="img" aria-label="Eight lots on a street changing over five stages"></svg>
+<div class="legend"><span><i style="background:var(--mint)"></i>Owner lives here</span><span><i style="background:var(--lav)"></i>Rented</span><span><i style="background:var(--sky)"></i>Apartments</span><span><i style="background:var(--gold)"></i>Shop</span><span>● = one person</span></div>
+<div class="meters"><div class="mgrp"><h4>Who lives here</h4><div id="m_occ"></div></div><div class="mgrp"><h4>What's built</h4><div id="m_house"></div></div></div>
+<p class="note">Illustration: the numbers are invented to show the logic. The rest of the page tests it with real data.</p></div></div>
+</div></section>
+
+<div id="stops"></div>
+
+<section class="sec" id="across"><div class="wrap">
+<div class="eyebrow">Zooming out</div><h2>The path is <span class="hl m">common.</span> Zoning is the variable.</h2>
+<p class="dek">Using one rule in six metro counties (tracts that were mostly owner-occupied houses in 1970), we asked: where income fell and renting rose, did multifamily housing rise too? Census data cannot separate zoning from demand, but it shows how widespread the path is.</p>
+<div class="two"><div class="card"><div class="ttl" style="font:700 15px 'IBM Plex Sans'">Where income fell and renting rose, how often did multifamily rise too?</div><div id="across1"></div></div>
+<div class="card"><div class="ttl" style="font:700 15px 'IBM Plex Sans'">How much did households shrink?</div><div class="note" style="margin:2px 0 4px">Fall in persons per household, 1970 to 2015–19, in tracts that changed. If people keep arriving but homes are not added, households should shrink less.</div><div id="across2"></div></div></div>
+</div></section>
+
+<section class="sec" id="money"><div class="wrap">
+<div class="eyebrow">One last signal</div><h2>Do rents and home values <span class="hl">tell the story?</span></h2>
+<p class="dek">Partly. In both places we could test, rents and home values moved with income and marked the turn. They did not forecast whether apartments would follow.</p>
+<div class="card stage" style="position:relative;top:0;min-height:0;margin-top:14px"><div class="pills" id="moneyTabs"></div><div id="moneyChart" style="margin-top:6px"></div></div>
+<div class="two">
+<div class="card" style="background:var(--mint)"><h3 style="font-size:1.05rem;margin-bottom:6px">What prices add</h3><p style="margin:0">In El Paso's changed tracts, home values slid from 94% to 70% of the county's and rents from 165% to 88% as income slid. In Over-the-Rhine, rents bottomed in 1990 along with income, and by 2008–12 home values had reached the county level while resident incomes were still about a third of it.</p></div>
+<div class="card" style="background:var(--salmon)"><h3 style="font-size:1.05rem;margin-bottom:6px">What they do not</h3><p style="margin:0">Across 45 El Paso tracts, a tract's 1970 rent or value level barely related to how much its renting or multifamily share rose later (rank correlations 0.1 to 0.2). Pricier tracts did lose more relative income (−0.5 to −0.6), which may be regression to the middle. Over-the-Rhine's home values rest on very few owners per tract.</p></div></div>
+</div></section>
+
+<section class="sec" id="adds-up"><div class="wrap">
+<div class="eyebrow">Putting it together</div><h2>What the tour <span class="hl l">adds up to</span></h2>
+<div class="take">
+<div class="card" style="background:var(--mint)"><svg viewBox="0 0 48 48"><path d="M6 40h36M10 40V22l10-8 10 8v18M26 40V26h12v14" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg><b>The path is real</b><p>Falling relative income, then more renting, then more multifamily housing shows up across El Paso, Austin, Houston, Tucson, Albuquerque and Minneapolis.</p></div>
+<div class="card" style="background:var(--sky)"><svg viewBox="0 0 48 48"><path d="M8 40V14h14v26M26 40V24h14v16M12 20h6M12 26h6M12 32h6M30 30h6M30 36h6" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg><b>Rules shape the last step</b><p>On El Paso's zoning lines, 3+ unit homes are several times as common on the apartment side. Austin's large apartment buildings sit almost entirely on commercial, corridor or multifamily land.</p></div>
+<div class="card" style="background:var(--gold)"><svg viewBox="0 0 48 48"><path d="M6 36c8 0 6-18 14-18s6 18 14 18M34 36h8M38 32v8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg><b>When rules move, buildings follow</b><p>Seattle's cottage reform and Minneapolis's end of single-family-only zoning both produced more small multi-unit permits, quickly in one case and modestly in the other.</p></div>
+<div class="card" style="background:var(--salmon)"><svg viewBox="0 0 48 48"><path d="M6 36 18 24l8 8 16-18M34 14h8v8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Cycles can reverse</b><p>Over-the-Rhine went from crowded rentals to emptiness to reinvestment. Prices and rents confirm a turn but do not predict the building types.</p></div>
+</div>
+<h2 style="font-size:1.5rem;margin-top:44px">What we <span class="hl s">cannot say</span></h2>
+<ul class="lim"><li>The census counts duplexes with apartments and cannot separate zoning from demand. The zoning-line and permit work is what points to zoning.</li>
+<li>El Paso's electric-meter records show units, not when they were added or whether they are legal. Some apartment zoning may have been drawn around buildings that were already divided, which would overstate the gap.</li>
+<li>The estimate of 380 to 500 El Paso houses is an extrapolation from zoning lines, not a count of blocked projects.</li>
+<li>Austin permits are matched to today's zoning, not zoning at the time. Seattle's file leaves zoning blank for many recent permits. Minneapolis's permit file starts in 2016.</li>
+<li>That blocked change leads to deterioration is a hypothesis. In Philadelphia, condition tracks neighborhood poverty more than zoning, and census "substandard housing" measures did not track El Paso code violations.</li>
+<li>Census years are a decade apart, which hides the order of fast changes. Tract boundaries are fitted to 2010 and older tracts are allocated by area.</li></ul>
+<details><summary>Data and method notes</summary><p class="note">Census: Brown University Longitudinal Tract Database (1970 to 2015–19, 2010 boundaries); IPUMS NHGIS (1960 El Paso tracts). El Paso: EPCAD 2026 parcels and improvement records, El Paso Electric meter classes matched by address (about 77% of residential parcels), City zoning layer with history field, Legistar rezoning records 2020–2026. Zoning-line method follows Kulka, Sood and Chiumenti's Boston study. Austin: City of Austin issued construction permits and zoning by address (about 85% matched). Philadelphia: Office of Property Assessment parcels with zoning, category and exterior condition. Minneapolis: permits, assessor parcels, zoning and active rental licenses (owner details excluded). Seattle: issued permits with units added since 2000. Over-the-Rhine: Sanborn map addresses linked to census households, 1900–1940; four census tracts for 1970–2019. Illustrations are schematic. Stage theory: Hoyt (1939); Hoover and Vernon (1959); Metzger (2000) for the critique. Data tables are in this repository.</p></details>
+</div></section>
+<footer><div class="wrap">Every number on this page has a data table in the repository. The El Paso tract map is embedded in stop 1.</div></footer>
+<div class="tip" id="tip"></div>
+<script type="text/plain" id="mapdata">__MAP__</script>
