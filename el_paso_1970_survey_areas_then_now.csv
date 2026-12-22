@@ -1,0 +1,5 @@
+area,tracts_2010,homes_1970,homes_2015_19,pct_change_homes,renter_pct_1970,renter_pct_2015_19,multifamily_pct_1970,multifamily_pct_2015_19,rel_income_1970,rel_income_2015_19,vacancy_pct_1970,vacancy_pct_2015_19,tracts_2020,violations_per_1000_mean,crowded_share_2019_23_mean,pct_built_pre1960_mean,parcels_2026,pct_parcels_single_family,pct_parcels_multifamily,pct_parcels_commercial,pct_parcels_exempt,pct_parcels_zoned_house,pct_parcels_zoned_apartment,pct_parcels_zoned_commercial,pct_residential_parcels_pre1950
+A South El Paso (Downtown),17;18;19;20;21,7252,4062,-44.0,90.2,88.9,84.4,79.6,38.5,30.1,6.2,21.5,5,96.4,0.076,55.5,2283,26.4,11.8,41.4,15.4,0.3,25.8,37.4,73.6
+B Piedras-Alameda,28;29;30;32,6147,4781,-22.2,59.7,62.8,39.6,44.0,59.3,41.5,5.7,15.2,4,160.9,0.097,31.7,3996,60.2,6.4,17.1,11.0,35.5,22.5,17.2,40.0
+C San Juan,36.01;36.02,2376,2485,4.6,40.3,49.9,27.1,25.2,86.0,54.6,4.9,10.9,2,60.0,0.09,18.3,1849,76.3,6.1,7.1,8.1,75.7,5.1,12.3,33.9
+D Ysleta,39.01;39.02;39.03,1990,4400,121.1,33.8,52.1,12.5,26.3,71.6,50.9,6.2,10.8,4,69.6,0.067,8.4,3700,73.4,2.8,4.5,11.3,75.8,6.5,5.4,12.8

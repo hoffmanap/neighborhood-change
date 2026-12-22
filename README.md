@@ -8,3 +8,10 @@ Interactive, scroll-driven explainer on neighborhood life cycles and zoning. It 
 - Data tables behind the charts: `el_paso_tracts_1970_2019.csv`, `el_paso_rent_value_by_path.csv`, `otr_tracts_1970_2019.csv`, `otr_cincinnati_1900_1940.csv`, `austin_new_units_by_zip_period.csv`, `seattle_house_zone_units_by_period.csv`, `cities_census.csv`, `philadelphia_tract_screen_1970_2019.csv` and others
 
 Draft. Zoning-line and meter-record estimates are extrapolations; see "What we cannot say" in the page. The El Paso tract charts use the 45 tracts that were mostly owner-occupied houses in 1970 (renter share 40% or less, multifamily share 20% or less).
+
+## 1970 field survey data
+
+- `el_paso_1970_field_survey_areas.csv`: Table I values for the four statistical areas and the control stratum, transcribed from the City's 1971 Community Renewal Program survey (2,565 interviews, July to November 1970).
+- `el_paso_1970_survey_areas_then_now.csv`: the same four areas matched to 2010 census tracts (by eye from the report's Figure 2), with census change from 1970 to 2015-19, 2020s code-violation and crowding measures, and 2026 parcel land use and zoning.
+
+Tract sets: A = 17, 18, 19, 20, 21; B = 28, 29, 30, 32; C = 36.01, 36.02; D = 39.01, 39.02, 39.03. The match is approximate and was checked against the survey's household counts and renter shares.

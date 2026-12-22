@@ -1,0 +1,6 @@
+area,est_households,interviews,pct_mexican,pct_noncitizen,pct_head_no_formal_school,pct_head_9_to_12_years,mean_family_size,avg_household_income_usd,avg_per_capita_income_usd,pct_renters,avg_rent_usd,people_per_room,pct_poor_exterior,pct_poor_site,pct_litter,pct_no_auto,pct_welfare
+A South El Paso (Downtown),6102,311,97.42,27.16,27.42,17.1,4.44,3859.99,869.7,84.19,36.44,1.38,38.4,36.4,40.0,56.77,29.0
+B Piedras-Alameda,5274,237,93.89,19.58,13.97,27.07,4.35,4269.81,983.01,59.39,45.1,1.08,31.9,27.5,19.6,29.69,26.6
+C San Juan,2802,130,84.25,12.75,9.45,33.07,4.26,4149.36,958.82,39.37,57.45,0.93,18.9,19.7,21.2,25.98,12.6
+D Ysleta,2163,119,95.2,14.18,20.8,26.4,5.42,5104.74,941.95,28.0,38.22,1.25,29.6,28.0,38.4,27.2,45.6
+Control (stratum 9),6627,322,43.44,6.79,4.06,49.38,4.24,7261.83,1649.18,21.01,101.29,0.74,0.6,0.6,6.2,5.94,2.5
