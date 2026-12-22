@@ -153,6 +153,11 @@ $(&#x27;view&#x27;).onchange=draw;city();draw();
 <figure><svg class="c" id="c12"></svg><figcaption>Share of residents who were foreign-born, and share of residents who were lodgers, by census year.</figcaption></figure>
 <div class="call">More than eight in ten residents rented in every census year, rising to 91% by 1940. What changed was who lived there and how tightly: foreign-born residents fell from 23% to 7%, and persons per household fell from about 4 to 2.9. Cincinnati adopted zoning in 1924, so 1900–1920 is before and 1930–1940 after. Crowding and lodging eased after 1924, but the 1924 federal immigration law also cut the foreign-born share, so these numbers cannot credit zoning. They show a neighborhood already deep in the renter stage before it.</div>
 <p class="m">Counts of households per address depend on how many records matched in each year, so only shares and per-household averages are shown. 1910 and 1920 have the thinnest matches. Black residents were about 1% of matched residents in every year. Census data here stop at 1940.</p>
+<h2>Seattle: what happened after backyard-cottage rules changed</h2>
+<p>Seattle's permit file records units added and the zone each permit sits in. In July 2019 the city allowed two accessory dwelling units (backyard cottages and basement apartments) on lots in its house zones; the rule took effect in August 2019.</p>
+<figure><svg class="c" id="c13"></svg><figcaption>Share of units added in house-zoned permits that came from permits adding 2 or more units. House zones are single-family (SF), residential small lot and neighborhood residential (NR) zones.</figcaption></figure>
+<div class="call">The share of new units in house zones that came from multi-unit permits rose from 8% in 2010–14 and 17% in 2015–18 to 63% in 2021–25. About 9 in 10 of those units were accessory dwelling units.</div>
+<p class="m">Zoning is as recorded in the permit file, and a large number of recent permits have no zoning recorded, so these shares cover only permits with a house zone. The file records permits that add units, not conversions done without a permit. 2025 is a partial year.</p>
 <h2>Minneapolis: what happened after single-family zoning ended</h2>
 <p>Minneapolis allowed up to three homes on lots that were single-family only from 2020. Its permit file starts in 2016 and records dwelling units added by each permit.</p>
 <figure><svg class="c" id="c10"></svg><figcaption>Dwelling units added in 2-unit and 3-unit permits in the lowest-density zone (Urban Neighborhood 1), before and after 2020. Zoning is today's zoning layer.</figcaption></figure>
@@ -191,6 +196,7 @@ bars('c9',{cats:['Houston','Minneapolis (Hennepin)','Tucson','Philadelphia','All
 bars('c10',{cats:['2016–19','2020–26'],series:[{name:'Units in 2–3 unit permits',v:[11,85]}],max:100,left:120});
 bars('c11',{cats:['1900','1910','1920','1930','1940'],series:[{name:'Persons per household',v:[3.88,4.22,3.8,3.09,2.9]}],max:5,left:80});
 bars('c12',{cats:['1900','1910','1920','1930','1940'],series:[{name:'Foreign-born %',v:[23.2,21.5,15.5,11.7,7.5]},{name:'Lodgers %',v:[3.9,9.8,9.0,6.4,3.5]}],max:25,unit:'%',left:80});
+bars('c13',{cats:['2010–14','2015–18','2019','2020','2021–25'],series:[{name:'Units from multi-unit permits',v:[8,17,23,39,63]}],max:100,unit:'%',left:100});
 function stack(id,o){const s=$(id),W=800,H=300,L=60,B=40,max=o.max,y=v=>H-B-(H-B-30)*v/max,gw=(W-L-20)/o.groups.length;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
  o.series.forEach((q,i)=>{el(s,'rect',{x:L+i*210,y:4,width:12,height:12,rx:3,fill:COL[i]});el(s,'text',{x:L+i*210+18,y:14},q.name)});
  for(let t=0;t<=4;t++){const v=max*t/4;el(s,'line',{x1:L,x2:W-10,y1:y(v),y2:y(v),stroke:'var(--line)'});el(s,'text',{x:L-6,y:y(v)+4,'text-anchor':'end',class:'mu'},v.toLocaleString())}
