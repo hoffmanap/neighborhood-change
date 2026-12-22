@@ -96,7 +96,7 @@ section.stop{scroll-margin-top:var(--nh)}
 .lim{margin:10px 0 0;padding-left:20px}.lim li{margin:7px 0}
 details{border:3px solid var(--ink);background:#fff;padding:10px 16px;margin-top:22px}summary{font:700 13px 'IBM Plex Mono';text-transform:uppercase;cursor:pointer}
 footer{padding:30px 0 60px;font:400 13px 'IBM Plex Mono';color:var(--soft)}
-.mapframe{width:100%;height:560px;border:3px solid var(--ink);display:block;margin-top:12px;background:#fff}
+.mapframe{width:100%;height:900px;border:0;display:block;margin-top:12px;background:#fff}
 @media(max-width:900px){
  :root{--nh:56px}
  .hero .grid,.scrolly,.two{grid-template-columns:1fr}.stats3{grid-template-columns:1fr}.take{grid-template-columns:1fr 1fr}
@@ -184,18 +184,30 @@ footer{padding:30px 0 60px;font:400 13px 'IBM Plex Mono';color:var(--soft)}
 <script type="text/plain" id="mapdata"><!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Paso Neighborhood Change</title>
 <meta name="claude:search" content="Interactive census tract map of El Paso County neighborhood change from 1970 to 2015-19. Switch between each tract's overall path and renter share, multifamily share, vacancy, income, home value and rent by census, and tap a tract for its history.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#17181a;--mute:#62656b;--line:#d9dbdf;--na:#e7e8ea;--a:#2a78d6;--b:#eb6834;--h:#1baf7a;--mid:#eeeeec;--hi:#c23b3b}
-@media(prefers-color-scheme:dark){:root{--bg:#191919;--ink:#ececec;--mute:#a4a6ab;--line:#3a3b3e;--na:#333437;--a:#3987e5;--b:#d95926;--h:#199e70;--mid:#4a4a48;--hi:#e06060}}
-body{margin:0 auto;max-width:880px;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 6px}p{margin:6px 0}.m{color:var(--mute);font-size:13px}
-[hidden]{display:none!important}button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
-svg{width:100%;height:62vh;min-height:360px;border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:grab}
-path{stroke:var(--bg);stroke-width:1;vector-effect:non-scaling-stroke}path.sel{stroke:var(--ink);stroke-width:3}
-text{fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
-.k{display:inline-flex;gap:6px;align-items:center;font-size:13px;margin-right:12px}.k i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right}td:first-child,th:first-child{text-align:left}
+:root{--bg:#fff;--paper:#f7f4ec;--ink:#111;--mute:#5c584f;--line:#d9d4c4;--na:#e6e1d3;--a:#4361ee;--b:#f0653a;--h:#0e8f5e;--mid:#efe9d9;--hi:#c2331a}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:880px;padding:4px 6px 10px;background:var(--bg);color:var(--ink);font:15px/1.55 'IBM Plex Sans',system-ui,sans-serif}
+h1{font:400 1.15rem/1.2 'Archivo Black',system-ui,sans-serif;text-transform:uppercase;margin:0 0 4px}
+h2{font:400 1rem/1.2 'Archivo Black',system-ui,sans-serif;text-transform:uppercase;margin:26px 0 6px}
+h3{font:400 .95rem/1.2 'Archivo Black',system-ui,sans-serif;text-transform:uppercase;margin:16px 0 6px}
+p{margin:6px 0}.m{color:var(--mute);font-size:13px}
+[hidden]{display:none!important}
+button,select{font:700 12px 'IBM Plex Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:50px;padding:7px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;max-width:100%}
+select{border-radius:8px;text-transform:none;font-size:14px;padding:8px 10px;letter-spacing:0}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+svg{display:block;width:100%;height:460px;background:var(--mid);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);touch-action:none;cursor:grab;margin:12px 0 8px}
+path{stroke:#fff;stroke-width:.8;vector-effect:non-scaling-stroke}path.sel{stroke:var(--ink);stroke-width:3}
+text{fill:var(--ink);font-family:'IBM Plex Mono',monospace;font-weight:700;paint-order:stroke;stroke:var(--mid);stroke-width:3px;pointer-events:none}
+.k{display:inline-flex;gap:6px;align-items:center;font:600 12px 'IBM Plex Mono',monospace;margin:0 12px 4px 0}.k i{width:14px;height:14px;border:2px solid var(--ink);display:inline-block}
+.lt{font:700 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.03em;margin:6px 0 4px}
+#detail{border:3px solid var(--ink);background:var(--paper);padding:4px 14px 12px;box-shadow:5px 5px 0 var(--ink);margin:14px 5px 0 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font:12.5px 'IBM Plex Mono',monospace;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1.5px solid var(--line);padding:4px 8px;text-align:right}th{border-bottom:2px solid var(--ink)}td:first-child,th:first-child{text-align:left}
+@media(max-width:600px){svg{height:340px}h1{font-size:1rem}}
 </style></head><body>
 <h1>El Paso neighborhoods, 1970 to 2015–19</h1>
 <p class="m">161 census tracts in 2010 boundaries. Tap a tract to see its history.</p>
@@ -240,9 +252,9 @@ function color(v,x){if(x==null)return'var(--na)';let f=Math.max(0,Math.min(1,(x-
 function gapv(t,k){const z=t.z;return !z||!z.c?null:k==='gap'?(z.lo+z.hi)/2:(z.la+z.ha)/2}
 function draw(){const v=V[$('view').value],path=v[0]==='path',gap=String(v[0]).startsWith('gap');$('years').hidden=path||gap;
  if(gap){const top=v[0]==='gap'?30:100;D.tracts.forEach((t,i)=>{const x=gapv(t,v[0]);P[i].style.fill=!t.z?'var(--na)':x==null?'color-mix(in oklab,var(--na),var(--a) 30%)':`color-mix(in oklab,var(--na),var(--b) ${Math.round(15+85*Math.min(1,x/top))}%)`;
-   P[i].firstChild.textContent=`Tract ${t.n}: ${!t.z?'not assessed':x==null?'little demographic change':'about '+Math.round(x)+' missing'}`});
+   P[i].firstChild.textContent=`Tract ${t.n}: ${!t.z?'not assessed':x==null?'little demographic change':'about '+Math.round(x)+' older houses that might hold 3+ homes'}`});
   const k2=(c,s)=>`<span class="k"><i style="background:${c}"></i>${s}</span>`,m=p=>`color-mix(in oklab,var(--na),var(--b) ${p}%)`;
-  $('legend').innerHTML=k2(m(15),'near 0')+k2(m(57),String(top/2))+k2(m(100),top+' or more')+k2('color-mix(in oklab,var(--na),var(--a) 30%)','Little demographic change')+k2('var(--na)','Not assessed')+'<p class="m">Estimated older houses that might now hold 3+ homes if zoned like nearby apartment blocks, in tracts where renting rose 10+ points or relative income fell 15+. An extrapolation, not a count of blocked projects.</p>';return}
+  $('legend').innerHTML='<div class="lt">Older houses per tract that might hold 3+ homes (count)</div>'+k2(m(15),'about 0')+k2(m(57),'about '+top/2)+k2(m(100),top+' or more')+k2('color-mix(in oklab,var(--na),var(--a) 30%)','Little demographic change')+k2('var(--na)','Not assessed')+'<p class="m">Estimated older houses that might now hold 3+ homes if zoned like nearby apartment blocks, in tracts where renting rose 10+ points or relative income fell 15+. An extrapolation, not a count of blocked projects. Darker means more houses, not a higher percentage.</p>';return}
  D.tracts.forEach((t,i)=>{const x=path?null:t.v[yi][v[0]];P[i].style.fill=path?C[t.c][1]:color(v,x);
   P[i].firstChild.textContent=`Tract ${t.n}: ${path?C[t.c][0]:(x??'no estimate')}`});
  const key=(c,s)=>`<span class="k"><i style="background:${c}"></i>${s}</span>`;
@@ -515,7 +527,7 @@ steps:[
  {h:'Did the worn areas stay worn?',p:'<p>Roughly, yes. Piedras-Alameda, rated 32% poor in 1970, now has the most code violations of the four, 161 per 1,000 homes against 74 for the average El Paso tract. South El Paso is next at 96. San Juan, the best of the four in 1970, has the fewest at 60.</p><p class="m">Four areas are too few to call it a rule, and the violation counts are 2020s city case records, a different measure from the 1970 ratings.</p>',
   v:{t:'stats',items:[{b:'161 vs 74',s:'code violations per 1,000 homes: Piedras-Alameda vs. the average El Paso tract',c:'s'},{b:'96',s:'South El Paso, rated 38% poor in 1970',c:'k'},{b:'70',s:'Ysleta, rated 30% poor in 1970',c:'l'},{b:'60',s:'San Juan, rated 19% poor in 1970',c:'m'}]},title:'Code violations today, by 1970 survey area'}
  ],
- after(){const d=document.createElement('div');d.id='map';d.className='card';d.style.cssText='margin-top:30px;padding:18px';d.innerHTML='<h3 style="font-size:1.3rem">Explore every El Paso tract</h3><p class="note" style="margin:6px 0 10px">Switch layers to see where the path ran, where zoning is mostly house or duplex, and where houses might hold more homes.</p>';const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Load the interactive map';d.appendChild(b);b.onclick=()=>{b.remove();const f=document.createElement('iframe');f.className='mapframe';f.title='El Paso tract map';f.srcdoc=$('mapdata').textContent.replace(/<\\\/script/g,'</script');d.appendChild(f)};return d}},
+ after(){const d=document.createElement('div');d.id='map';d.className='card';d.style.cssText='margin-top:30px;padding:18px';d.innerHTML='<h3 style="font-size:1.3rem">Explore every El Paso tract</h3><p class="note" style="margin:6px 0 10px">Switch layers to see where the path ran, where zoning is mostly house or duplex, and where houses might hold more homes.</p>';const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Load the interactive map';d.appendChild(b);b.onclick=()=>{b.remove();const f=document.createElement('iframe');f.className='mapframe';f.title='El Paso tract map';f.scrolling='no';f.onload=()=>{const m=f.contentDocument,r=()=>{f.style.height=m.documentElement.scrollHeight+'px'};new ResizeObserver(r).observe(m.body);r()};f.srcdoc=$('mapdata').textContent.replace(/<\\\/script/g,'</script');d.appendChild(f)};return d}},
 {id:'austin',n:'02',col:'sky',tag:'Where the rules moved',place:'Austin, Texas',q:'What happens when a city rezones? East Austin changed socially, West Campus changed by zoning, and the permits show where the apartments went.',
 steps:[
  {h:'Apartments, by neighborhood and decade',p:'<p>Units permitted in new buildings of 5 or more units, by ZIP code. West Campus has been zoned for dense apartments since a 1958 plan, with high-rise incentives added in 2004. Central East and Riverside took off later.</p>',
