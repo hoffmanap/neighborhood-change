@@ -28,3 +28,7 @@ Tract sets: A = 17, 18, 19, 20, 21; B = 28, 29, 30, 32; C = 36.01, 36.02; D = 39
 `arizona_rio_grande_blocks_2000_2010.csv`: the 99 (2000) and 100 (2010) census blocks inside an approximate outline of the Arizona-Rio Grande plan area (Missouri Ave on the south, Campbell St on the west, Cotton St on the east, institutions to the north; the outline is drawn by eye from street positions), with each block's majority zoning today. Zoning is as of 2026, not as of 2000 or 2010.
 
 `arizona_rio_grande_blocks_1950.csv`: 112 blocks of the 1950 census block statistics inside the same approximate plan-area outline, from a block layer digitized by the project owner (2,278 El Paso blocks). Columns are the 1950 published counts (units, tenure, condition and plumbing, crowding, rent) plus the block's majority zoning today.
+
+## 1930 zoning and 1950 blocks
+
+`el_paso_1950_blocks_zoning_1930.csv`: 865 blocks from the 1950 block statistics (project-owner digitization) that have enough homes and parcels and a clear 1930 zone. Columns give the 1930 zone (the zone most parcels sat in on the City's 1930 zoning map, house or apartment), today's block zone, 1950 renter share, share of homes run-down, homes per acre, the 1930 census renter share of the tract the block sits in, and new multifamily parcels (appraisal use code B, built 1950 or later) per 100 parcels. Parcels, not units. Used for the 1930-zone steps in the El Paso stop. Inputs: City of El Paso 1930 zoning and 1930 census layers; 1948 Sanborn address points digitized by the project owner (not in this repo).
